@@ -1,0 +1,958 @@
+"""Flask app for the Villa Durmiente de Cordelia replica."""
+import math
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote as url_quote
+
+from flask import (
+    Flask, render_template, request, jsonify, send_from_directory,
+    redirect, make_response, Response,
+)
+import villa_data
+from villa_data import (
+    get_content, get_content_api, get_theme, get_site_settings, get_villas,
+    get_villa, get_reviews, get_location_groups, get_public_payment_settings,
+    get_language, tr, query_one,
+)
+from auth import login as auth_login, logout as auth_logout, current_user, can_access
+from pricing import HttpError, public_pricing
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "static"),
+)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret")
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+class ApiError(Exception):
+    def __init__(self, status, message, code=None, details=None):
+        super().__init__(message)
+        self.status = status
+        self.message = message
+        self.code = code
+        self.details = details
+
+
+# ---------------------------------------------------------------- formato / helpers
+
+ES_MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
+EN_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
+
+
+def format_euros(cents, lang=None):
+    """Equivalente a Intl.NumberFormat(locale, currency EUR) del original."""
+    if cents is None:
+        cents = 0
+    if lang is None:
+        lang = get_language()
+    cents = int(cents)
+    integer = cents // 100
+    frac = cents % 100
+    if lang == "en":
+        int_str = f"{integer:,}"
+        return f"€{int_str}.{frac:02d}" if frac else f"€{int_str}"
+    # es-ES: minGroupingDigits=2 -> separador de miles solo desde 5 cifras
+    if integer >= 10000:
+        int_str = f"{integer:,}".replace(",", ".")
+    else:
+        int_str = str(integer)
+    return f"{int_str},{frac:02d}\u00a0€" if frac else f"{int_str}\u00a0€"
+
+
+def format_date_label(value, lang=None):
+    if lang is None:
+        lang = get_language()
+    try:
+        d = datetime.strptime(value, "%Y-%m-%d")
+    except (ValueError, TypeError):
+        return value or ""
+    months = EN_MONTHS_SHORT if lang == "en" else ES_MONTHS_SHORT
+    return f"{d.day} {months[d.month - 1]} {d.year}"
+
+
+def format_date_range(rule, lang=None):
+    start = rule.get("startDate") or rule.get("start_date") or ""
+    end = rule.get("endDate") or rule.get("end_date") or ""
+    return f"{format_date_label(start, lang)} – {format_date_label(end, lang)}"
+
+
+def build_srcset(media):
+    if not media:
+        return ""
+    variants = media.get("variants") or []
+    return ", ".join(f"{v['url']} {v['width']}w" for v in variants if v.get("url") and v.get("width"))
+
+
+def round_js(value):
+    try:
+        return int(math.floor(float(value) + 0.5))
+    except (TypeError, ValueError):
+        return 0
+
+
+def season_price(rule, rooms, pricing):
+    if rooms == 4:
+        return rule.get("priceCents") or 0
+    explicit = rule.get("price%dRoomCents" % rooms)
+    if explicit:
+        return explicit
+    villa_prices = (pricing or {}).get("villa", {}).get("roomPrices", {})
+    base = villa_prices.get(4, villa_prices.get("4")) or 0
+    room = villa_prices.get(rooms, villa_prices.get(str(rooms))) or 0
+    if base:
+        return round_js((rule.get("priceCents") or 0) * room / base)
+    return rule.get("priceCents") or 0
+
+
+def pricing_room_price(pricing, rooms):
+    prices = ((pricing or {}).get("villa") or {}).get("roomPrices") or {}
+    return prices.get(rooms, prices.get(str(rooms), 0)) or 0
+
+
+def pricing_room_max_guests(pricing, rooms):
+    limits = ((pricing or {}).get("villa") or {}).get("roomMaxGuests") or {}
+    return limits.get(rooms, limits.get(str(rooms), 0)) or 0
+
+
+app.jinja_env.globals.update(
+    tr=tr,
+    t=tr,
+    role_label=role_label,
+    euros=format_euros,
+    date_label=format_date_label,
+    date_range=format_date_range,
+    srcset=build_srcset,
+    round_js=round_js,
+    season_price=season_price,
+    room_price=pricing_room_price,
+    room_max_guests=pricing_room_max_guests,
+)
+
+
+def current_lang():
+
+def role_label(user):
+    """Role label for display in admin panel."""
+    if not user:
+        return ''
+    if user.get('role') == 'admin':
+        return tr('role_admin')
+    if user.get('role') == 'owner':
+        return tr('role_owner')
+    return tr('role_client')
+    return get_language()
+
+
+def public_user(user):
+    """Mismo contrato que userRow() del original (nunca exponer password_hash)."""
+    if not user:
+        return None
+    data = dict(user)
+    permissions = []
+    if data.get("role") == "owner":
+        perms = villa_data.query(
+            "SELECT permission FROM owner_permissions WHERE user_id = ?", (data["id"],)
+        )
+        permissions = [r["permission"] for r in perms]
+    return {
+        "id": data.get("id"),
+        "email": data.get("email"),
+        "name": data.get("name"),
+        "role": data.get("role"),
+        "active": bool(data.get("active")),
+        "permissions": permissions,
+        "createdAt": data.get("created_at"),
+    }
+
+
+def build_context():
+    lang = get_language()
+    gallery = villa_data.get_media_by_collection("gallery")
+    heroes = villa_data.get_media_by_collection("home_hero")
+    villas = get_villas()
+    villa = villas[0] if villas else None
+    reviews = get_reviews()
+    review_count = len(reviews)
+    average = (sum(r["rating"] for r in reviews) / review_count) if review_count else 0.0
+    average_label = f"{average:.1f}"
+    average_stars = round_js(average)
+    settings = get_site_settings()
+    location = get_location_groups()
+    payment = get_public_payment_settings()
+    hero = heroes[0] if heroes else None
+    hero_images = heroes if heroes else (gallery[:5] if gallery else ([] if not hero else [hero]))
+
+    address = settings["addressEn"] if lang == "en" else settings["addressEs"]
+    coords = ""
+    if settings.get("latitude") is not None and settings.get("longitude") is not None:
+        lat = abs(float(settings["latitude"]))
+        lng = abs(float(settings["longitude"]))
+        coords = (
+            f"{lat:.4f}° {'N' if settings['latitude'] >= 0 else 'S'} · "
+            f"{lng:.4f}° {'E' if settings['longitude'] >= 0 else 'O' if lang == 'es' else 'W'}"
+        )
+        # El original usa siempre W/E en inglés y W/E también en español (X° W)
+        coords = (
+            f"{lat:.4f}° {'N' if settings['latitude'] >= 0 else 'S'} · "
+            f"{lng:.4f}° {'E' if settings['longitude'] >= 0 else 'W'}"
+        )
+    map_query = settings.get("mapsQuery") or settings.get("addressEs") or ""
+    map_url = "https://www.google.com/maps?q=" + url_quote(map_query, safe="") + "&output=embed"
+    maps_link = "https://www.google.com/maps/search/?api=1&query=" + url_quote(map_query, safe="")
+
+    users = villa_data.query("SELECT id, email, name, role, active FROM users ORDER BY id")
+    bookings = villa_data.query("SELECT * FROM bookings ORDER BY check_in, id")
+    rate_rules = villa_data.query("SELECT * FROM rate_rules ORDER BY start_date, id")
+    media = villa_data.get_media()
+    ical_feeds = villa_data.query("SELECT * FROM ical_feeds ORDER BY id")
+    gc_settings = villa_data.query_one("SELECT * FROM google_calendar_settings WHERE id = 1")
+    pay_settings = villa_data.query_one("SELECT * FROM payment_settings WHERE id = 1")
+    all_reviews = villa_data.get_all_reviews()
+
+    return {
+        "lang": lang,
+        "settings": settings,
+        "theme": get_theme(),
+        "villas": villas,
+        "villa": villa,
+        "gallery": gallery,
+        "heroes": heroes,
+        "hero": hero,
+        "heroImages": hero_images,
+        "location": location,
+        "reviews": reviews,
+        "average": average,
+        "average_label": average_label,
+        "average_stars": average_stars,
+        "review_count": review_count,
+        "topReviews": reviews[:3],
+        "amenities": villa["amenities"] if villa else [],
+        "payment": payment,
+        "content": get_content(),
+        "address": address,
+        "coords": coords,
+        "mapQuery": map_query,
+        "mapUrl": map_url,
+        "mapsLink": maps_link,
+        "tr": tr,
+        # datos para el panel admin / compatibilidad
+        "users": users,
+        "bookings": bookings,
+        "rateRules": rate_rules,
+        "media": media,
+        "icalFeeds": ical_feeds,
+        "googleCalendar": gc_settings,
+        "paymentSettings": pay_settings,
+        "allReviews": all_reviews,
+    }
+
+
+def public_bootstrap():
+    ctx = build_context()
+    user = current_user()
+    villas = []
+    for v in ctx["villas"]:
+        item = dict(v)
+        item["web_discount_percent"] = v.get("webDiscountPercent", 0)
+        villas.append(item)
+    return {
+        "content": get_content_api(),
+        "theme": ctx["theme"],
+        "settings": ctx["settings"],
+        "payment": ctx["payment"],
+        "villas": villas,
+        "gallery": ctx["gallery"],
+        "heroes": ctx["heroes"],
+        "hero": ctx["hero"],
+        "location": ctx["location"],
+        "reviews": ctx["reviews"],
+        "user": public_user(user) if user else None,
+    }
+
+
+# ---------------------------------------------------------------- guard de admin/owner
+@app.before_request
+def require_admin_auth():
+    path = request.path
+    if path.startswith('/api/admin') or path.startswith('/api/owner'):
+        user = current_user()
+        if not user:
+            return jsonify({"error": "No autenticado", "code": "unauthorized"}), 401
+        if path.startswith('/api/admin') and user["role"] != "admin":
+            return jsonify({"error": "Se requiere rol admin", "code": "forbidden"}), 403
+
+
+# ---------------------------------------------------------------- páginas
+
+@app.route("/")
+def home():
+    return render_template("index.html", **build_context())
+
+
+@app.route("/reservas")
+def reservas():
+    ctx = build_context()
+    today = datetime.now(timezone.utc).date()
+    check_in = (today + timedelta(days=30)).isoformat()
+    check_out = (today + timedelta(days=33)).isoformat()
+    rooms = 4
+    raw_rooms = request.args.get("rooms")
+    if raw_rooms in ("1", "2", "3", "4"):
+        rooms = int(raw_rooms)
+    adults = 2
+    children = 0
+    villa = ctx.get("villa")
+    if villa:
+        limits = villa.get("roomMaxGuests") or {1: 3, 2: 6, 3: 9, 4: 12}
+        max_guests = limits.get(rooms) or limits.get(str(rooms)) or rooms * 3
+        if adults + children > max_guests:
+            adults = max(1, min(adults, max_guests))
+            children = max(0, max_guests - adults)
+    ctx.update({
+        "initial_check_in": check_in,
+        "initial_check_out": check_out,
+        "initial_rooms": rooms,
+        "initial_adults": adults,
+        "initial_children": children,
+    })
+    return render_template("reservas.html", **ctx)
+
+
+@app.route("/cabinas")
+def cabinas_redirect():
+    return redirect("/reservas")
+
+
+@app.route("/galeria")
+def galeria():
+    return render_template("galeria.html", **build_context())
+
+
+@app.route("/resenas")
+def resenas():
+    return render_template("resenas.html", **build_context())
+
+
+@app.route("/donde-estamos")
+def ubicacion():
+    return render_template("ubicacion.html", **build_context())
+
+
+@app.route("/tarifas")
+def tarifas():
+    ctx = build_context()
+    try:
+        ctx["pricing"] = public_pricing()
+    except HttpError:
+        ctx["pricing"] = None
+    return render_template("tarifas.html", **ctx)
+
+
+@app.route("/normas")
+def normas():
+    return render_template("normas.html", **build_context())
+
+
+@app.route("/contacto")
+def contacto():
+    return render_template("contacto.html", **build_context())
+
+
+@app.route("/contact")
+def contact_redirect():
+    return redirect("/contacto")
+
+
+@app.route("/login")
+def login():
+    return render_template("login.html", **build_context())
+
+
+@app.route("/admin/login")
+def admin_login_redirect():
+    return redirect("/login")
+
+
+@app.route("/admin")
+def admin():
+    user = current_user()
+    if not user or not can_access("dashboard", user):
+        return redirect("/login")
+    return render_template("admin.html", tab="dashboard", user=user, **build_context())
+
+
+@app.route("/admin/<tab>")
+def admin_tab(tab):
+    user = current_user()
+    if not user or not can_access(tab, user):
+        return redirect("/login")
+    return render_template("admin.html", tab=tab, user=user, **build_context())
+
+
+@app.errorhandler(404)
+def not_found(e):
+    return render_template("notfound.html", **build_context()), 404
+
+
+# ---------------------------------------------------------------- utilidades API
+
+def error_payload(message, code=None, details=None):
+    payload = {"error": message}
+    if code is not None:
+        payload["code"] = code
+    if details is not None:
+        payload["details"] = details
+    return payload
+
+
+def api_error_response(err):
+    if isinstance(err, HttpError):
+        return jsonify(error_payload(err.message, err.code, getattr(err, "details", None))), err.status
+    if isinstance(err, ApiError):
+        return jsonify(error_payload(err.message, err.code, getattr(err, "details", None))), err.status
+    return jsonify({"error": str(err)}), 500
+
+
+def handle_api_exception(e):
+    return api_error_response(e)
+
+
+@app.errorhandler(Exception)
+def handle_exception(e):
+    from flask import jsonify
+    if isinstance(e, (ApiError, HttpError)):
+        return api_error_response(e)
+    return jsonify({"error": str(e)}), 500
+
+
+# ---------------------------------------------------------------- API pública
+
+@app.route("/api/bootstrap")
+def api_bootstrap():
+    return jsonify(public_bootstrap())
+
+
+@app.route("/api/content")
+def api_content():
+    return jsonify(get_content_api())
+
+
+@app.route("/api/theme")
+def api_theme():
+    return jsonify(get_theme())
+
+
+@app.route("/api/settings")
+def api_settings():
+    return jsonify(get_site_settings())
+
+
+@app.route("/api/villas")
+def api_villas():
+    return jsonify(get_villas())
+
+
+@app.route("/api/villas/<int:villa_id>")
+def api_villa(villa_id):
+    v = villa_data.get_villa(villa_id)
+    if not v:
+        raise ApiError(404, "Villa no encontrada.", "villa_not_found")
+    return jsonify(v)
+
+
+def validation_error(details):
+    return ApiError(400, "Datos inválidos.", "validation_error", details)
+
+
+@app.route("/api/villas/<int:villa_id>/quote")
+def api_quote(villa_id):
+    from pricing import quote
+    check_in = request.args.get("checkIn") or request.args.get("check_in") or ""
+    check_out = request.args.get("checkOut") or request.args.get("check_out") or ""
+    details = []
+    if not DATE_RE.match(str(check_in)):
+        details.append({"path": "checkIn", "message": "Invalid date"})
+    if not DATE_RE.match(str(check_out)):
+        details.append({"path": "checkOut", "message": "Invalid date"})
+    try:
+        guests = int(request.args.get("guests", 1))
+    except (TypeError, ValueError):
+        guests = 0
+        details.append({"path": "guests", "message": "Expected number"})
+    if guests < 1:
+        details.append({"path": "guests", "message": "Number must be greater than 0"})
+    try:
+        rooms = int(request.args.get("rooms", 4))
+    except (TypeError, ValueError):
+        rooms = 0
+        details.append({"path": "rooms", "message": "Expected number"})
+    if rooms < 1 or rooms > 4:
+        details.append({"path": "rooms", "message": "Number must be between 1 and 4"})
+    if details:
+        raise validation_error(details)
+    q = quote(villa_id, check_in, check_out, guests, rooms)
+    return jsonify(q)
+
+
+@app.route("/api/villas/<int:villa_id>/availability")
+def api_availability(villa_id):
+    from pricing import is_available
+    check_in = request.args.get("checkIn") or request.args.get("check_in") or ""
+    check_out = request.args.get("checkOut") or request.args.get("check_out") or ""
+    details = []
+    if not DATE_RE.match(str(check_in)):
+        details.append({"path": "checkIn", "message": "Invalid date"})
+    if not DATE_RE.match(str(check_out)):
+        details.append({"path": "checkOut", "message": "Invalid date"})
+    if details:
+        raise validation_error(details)
+    try:
+        available = is_available(villa_data.get_db(), villa_id, check_in, check_out)
+    except ValueError as e:
+        raise ApiError(400, str(e), "invalid_range")
+    return jsonify({"available": available})
+
+
+@app.route("/api/villas/<int:villa_id>/calendar")
+def api_calendar(villa_id):
+    from flask import request
+    from villa_data import query
+    from villa_data import nights_between
+    try:
+        check_in = request.args["from"]
+        check_out = request.args["to"]
+        nights_between(check_in, check_out)
+    except (KeyError, ValueError):
+        raise ApiError(400, "Parámetros inválidos", "invalid_params")
+    rows = query(
+        """SELECT id, guest_name, check_in, check_out, status, payment_status
+           FROM bookings
+           WHERE villa_id = ?
+             AND status IN ('pending', 'confirmed')
+             AND NOT (check_out <= ? OR check_in >= ?)
+           ORDER BY check_in""",
+        (villa_id, check_in, check_out),
+    )
+    return jsonify({
+        "villaId": villa_id,
+        "from": check_in,
+        "to": check_out,
+        "ranges": [
+            {"id": r["id"], "title": r["guest_name"], "checkIn": r["check_in"],
+             "checkOut": r["check_out"], "status": r["status"],
+             "paymentStatus": r["payment_status"]}
+            for r in rows
+        ],
+    })
+
+
+@app.route("/api/reviews")
+def api_reviews():
+    return jsonify(get_reviews())
+
+
+@app.route("/api/pricing")
+def api_pricing():
+    return jsonify(public_pricing())
+
+
+@app.route("/api/page-visits", methods=["POST"])
+def api_page_visits():
+    data = request.get_json(silent=True) or {}
+    details = []
+    path = data.get("path")
+    if not isinstance(path, str) or not path or len(path) > 500:
+        details.append({"path": "path", "message": "Invalid path"})
+    if details:
+        raise validation_error(details)
+    ip = data.get("ip") if isinstance(data.get("ip"), str) else request.remote_addr
+    user_agent = data.get("userAgent") if isinstance(data.get("userAgent"), str) else ""
+    villa_data.query(
+        "INSERT INTO page_visits (path, ip, user_agent) VALUES (?, ?, ?)",
+        (path, ip, user_agent),
+    )
+    return jsonify({"ok": True}), 201
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def api_auth_login():
+    data = request.get_json(silent=True) or {}
+    try:
+        result = auth_login(data.get("email", ""), data.get("password", ""))
+    except ValueError:
+        return jsonify({"error": "Credenciales incorrectas o usuario inactivo.", "code": "invalid_credentials"}), 401
+    resp = make_response(jsonify({"user": public_user(result["user"])}))
+    resp.set_cookie("vc_token", result["token"], httponly=True, max_age=7 * 24 * 3600)
+    return resp
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def api_auth_logout():
+    from flask import request
+    token = request.cookies.get("vc_token")
+    if token:
+        auth_logout(token)
+    resp = make_response(jsonify({"ok": True}))
+    resp.delete_cookie("vc_token")
+    return resp
+
+
+@app.route("/api/auth/me", methods=["GET"])
+def api_auth_me():
+    user = current_user()
+    return jsonify({"user": public_user(user) if user else None})
+
+@app.route("/api/me", methods=["GET", "PUT"])
+def api_me():
+    user = current_user()
+    if request.method == "GET":
+        return jsonify({"user": public_user(user) if user else None})
+    # PUT /api/me - actualizar perfil
+    data = request.get_json(force=True) or {}
+    if not user:
+        return jsonify({"error": "No autenticado", "code": "unauthorized"}), 401
+    # Contar admins activos directamente
+    all_users = villa_data.query("SELECT id, role, active FROM users ORDER BY id")
+    admin_count = sum(1 for u in all_users if u["role"] == "admin" and u["active"])
+    # Validar que no se pueda desactivar al último admin
+    if user["role"] == "admin" and user["active"] and admin_count <= 1:
+        if data.get("active") == False:
+            return jsonify({"error": "No se puede desactivar al último administrador.", "code": "last_admin"}), 400
+    # Solo actualizar nombre/role/active si se solicitó
+    if "name" in data or "role" in data or "active" in data:
+        name = data.get("name", user["name"])
+        role = data.get("role", user["role"])
+        active = data.get("active", user["active"])
+        # No permitir degradar al último admin
+        if role != "admin" and user["role"] == "admin" and admin_count <= 1:
+            return jsonify({"error": "No se puede degradar al último administrador.", "code": "last_admin"}), 400
+        query_one(
+            "UPDATE users SET name = ?, role = ?, active = ?, updated_at = datetime('now') WHERE id = ?",
+            (name, role, 1 if active else 0, user["id"]),
+        )
+    # Cambio de contraseña
+    if "currentPassword" in data and "newPassword" in data:
+        # Verificar contraseña actual
+        if not user["password_hash"] or len(data["currentPassword"]) < 1:
+            return jsonify({"error": "La contraseña actual es requerida.", "code": "invalid_current_password"}), 400
+        # Usar la función verify_password desde auth
+        from auth import verify_password
+        if not verify_password(data["currentPassword"], user["password_hash"]):
+            return jsonify({"error": "La contraseña actual es incorrecta.", "code": "invalid_current_password"}), 400
+        if len(data["newPassword"]) < 8:
+            return jsonify({"error": "La nueva contraseña debe tener al menos 8 caracteres.", "code": "new_password_required"}), 400
+        if data["newPassword"] != data.get("confirmPassword", data["newPassword"]):
+            return jsonify({"error": "Las contraseñas no coinciden.", "code": "password_mismatch"}), 400
+        # Hashear y guardar
+        from auth import hash_password
+        query_one(
+            "UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?",
+            (hash_password(data["newPassword"]), user["id"]),
+        )
+    return jsonify({"user": public_user(current_user())})
+
+
+@app.route("/api/contacto", methods=["POST"])
+def api_contacto():
+    data = request.get_json(silent=True) or {}
+    details = []
+    name = data.get("name")
+    email = data.get("email")
+    phone = data.get("phone", "")
+    subject = data.get("subject", "Consulta desde la web")
+    message = data.get("message")
+    if not isinstance(name, str) or not name.strip() or len(name.strip()) > 120:
+        details.append({"path": "name", "message": "Invalid name"})
+    if not isinstance(email, str) or not EMAIL_RE.match(email.strip()):
+        details.append({"path": "email", "message": "Invalid email"})
+    if phone is None:
+        phone = ""
+    if not isinstance(phone, str) or len(phone.strip()) > 50:
+        details.append({"path": "phone", "message": "Invalid phone"})
+    if subject is None:
+        subject = "Consulta desde la web"
+    if not isinstance(subject, str) or len(subject.strip()) > 200:
+        details.append({"path": "subject", "message": "Invalid subject"})
+    if not isinstance(message, str) or not message.strip() or len(message.strip()) > 2000:
+        details.append({"path": "message", "message": "Invalid message"})
+    if details:
+        raise validation_error(details)
+    # En la réplica sin SMTP configurado se valida y acepta el mensaje.
+    return jsonify({"ok": True, "message": "Mensaje enviado correctamente."})
+
+
+@app.route("/uploads/<path:path>")
+def uploads(path):
+    return send_from_directory(UPLOADS_DIR, path)
+
+
+from admin_api import register_admin_routes
+from bookings import create_booking, set_booking_status, apply_discount, refund_booking
+from villa_data import query
+
+
+# ---------------- iCal ----------------
+
+@app.route("/api/ical")
+def api_ical_list():
+    return jsonify(villa_data.query("SELECT * FROM ical_feeds ORDER BY id"))
+
+
+@app.route("/api/ical/<int:feed_id>")
+def api_ical_export(feed_id):
+    feed = villa_data.query_one("SELECT * FROM ical_feeds WHERE id = ?", (feed_id,))
+    if not feed:
+        return jsonify({"error": "No encontrado", "code": "not_found"}), 404
+    bookings = villa_data.query(
+        "SELECT * FROM bookings WHERE villa_id = ? AND status IN ('pending','confirmed')",
+        (feed["villa_id"],),
+    )
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Villa Durmiente//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        f"UID:{feed['export_token']}@{feed['platform']}",
+        f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+        f"DTSTART:{bookings[0]['check_in'].replace('-', '') if bookings else '20260101'}T000000Z",
+        f"DTEND:{(bookings[0]['check_out'] if bookings else '20260102').replace('-', '')}T000000Z",
+        f"SUMMARY:Booking {bookings[0]['id'] if bookings else feed['id']}",
+        "END:VEVENT",
+        "END:VCALENDAR",
+    ]
+    return Response("\r\n".join(lines), mimetype="text/calendar")
+
+
+# ---------------- Rutas admin adicionales ----------------
+
+@app.route("/api/admin/bookings/<int:booking_id>", methods=["GET"])
+def admin_booking_get(booking_id):
+    b = villa_data.query_one("SELECT * FROM bookings WHERE id = ?", (booking_id,))
+    if not b:
+        return jsonify({"error": "No encontrado", "code": "not_found"}), 404
+    return jsonify(b)
+
+
+@app.route("/api/admin/bookings/<int:booking_id>/status", methods=["PATCH"])
+def admin_booking_status(booking_id):
+    data = request.get_json(force=True) or {}
+    set_booking_status(booking_id, data.get("status"))
+    b = villa_data.query_one("SELECT * FROM bookings WHERE id = ?", (booking_id,))
+    return jsonify(b)
+
+
+@app.route("/api/admin/bookings/<int:booking_id>/discount", methods=["PATCH"])
+def admin_booking_discount(booking_id):
+    data = request.get_json(force=True) or {}
+    user = current_user()
+    if not user:
+        return jsonify({"error": "No autenticado", "code": "unauthorized"}), 401
+    b = apply_discount(booking_id, user["id"], data.get("discountType", "none"),
+                       data.get("value", data.get("valueCents", 0)), data.get("reason", ""))
+    return jsonify(b)
+
+
+@app.route("/api/admin/bookings/<int:booking_id>/refund", methods=["POST"])
+def admin_booking_refund(booking_id):
+    refund_booking(booking_id)
+    b = villa_data.query_one("SELECT * FROM bookings WHERE id = ?", (booking_id,))
+    return jsonify(b)
+
+
+@app.route("/api/admin/audit")
+def admin_audit():
+    rows = query("SELECT * FROM audit_log ORDER BY id DESC LIMIT 100")
+    return jsonify(rows)
+
+
+@app.route("/api/admin/stats/summary")
+def admin_stats_summary():
+    bookings = query("SELECT * FROM bookings")
+    total = len(bookings)
+    pending = sum(1 for b in bookings if b["status"] == "pending")
+    confirmed = sum(1 for b in bookings if b["status"] == "confirmed")
+    total_cents = sum(b["total_cents"] or 0 for b in bookings)
+    visits = query("SELECT COUNT(*) AS c FROM page_visits")[0]["c"]
+    return jsonify({"total": total, "pending": pending, "confirmed": confirmed,
+                     "totalCents": total_cents, "visits": visits})
+
+
+@app.route("/api/admin/stats/visits")
+def admin_stats_visits():
+    rows = query("SELECT path, COUNT(*) AS c FROM page_visits GROUP BY path ORDER BY c DESC")
+    return jsonify(rows)
+
+
+@app.route("/api/admin/stats/availability")
+def admin_stats_availability():
+    rows = query("SELECT check_in, check_out, COUNT(*) AS c FROM bookings WHERE status IN ('pending','confirmed') GROUP BY check_in, check_out ORDER BY check_in")
+    return jsonify(rows)
+
+
+# ---------------- Rutas owner ----------------
+
+@app.route("/api/owner/villas")
+def owner_villas():
+    user = current_user()
+    if not user or not can_access("dashboard", user):
+        return jsonify({"error": "No autorizado", "code": "unauthorized"}), 401
+    return jsonify(get_villas())
+
+
+@app.route("/api/owner/pricing")
+def owner_pricing():
+    user = current_user()
+    if not user or not can_access("pricing", user):
+        return jsonify({"error": "No autorizado", "code": "unauthorized"}), 401
+    return jsonify(villa_data.query("SELECT * FROM rate_rules WHERE active = 1 ORDER BY start_date, id"))
+
+
+
+register_admin_routes(app)
+
+
+# ---------------- API pública: reservas y reseñas ----------------
+
+@app.route("/api/bookings", methods=["POST"])
+def api_bookings_post():
+    data = request.get_json(silent=True) or {}
+    try:
+        booking = create_booking(data)
+    except HttpError as e:
+        return jsonify(error_payload(e.message, e.code, getattr(e, "details", None))), e.status
+    except (KeyError, ValueError, TypeError):
+        return jsonify(error_payload("Datos inválidos.", "validation_error")), 400
+    return jsonify({"id": booking["id"], "checkoutUrl": booking.get("checkoutUrl")}), 201
+
+
+@app.route("/api/bookings/payment-status")
+def api_payment_status():
+    session_id = request.args.get("session_id")
+    if not session_id:
+        raise validation_error([{"path": "session_id", "message": "Required"}])
+    payment = villa_data.query_one(
+        "SELECT * FROM payments WHERE stripe_checkout_session_id = ?", (session_id,)
+    )
+    if not payment:
+        raise ApiError(404, "Sesión de pago no encontrada.", "payment_not_found")
+    booking = villa_data.query_one("SELECT * FROM bookings WHERE id = ?", (payment["booking_id"],))
+    if not booking:
+        raise ApiError(404, "Reserva no encontrada.", "booking_not_found")
+    return jsonify({
+        "bookingId": booking["id"],
+        "status": booking["status"],
+        "paymentStatus": payment["status"],
+        "paymentAttemptStatus": payment["status"],
+        "totalCents": booking["total_cents"],
+        "depositCents": booking.get("deposit_cents"),
+        "checkIn": booking["check_in"],
+        "checkOut": booking["check_out"],
+        "paidAt": booking.get("paid_at"),
+    })
+
+
+@app.route("/api/reviews", methods=["POST"])
+def api_reviews_post():
+    data = request.get_json(silent=True) or {}
+    details = []
+    author = data.get("author")
+    if not isinstance(author, str) or not author.strip() or len(author.strip()) > 120:
+        details.append({"path": "author", "message": "Invalid author"})
+    elif len(author.strip()) > 120:
+        details.append({"path": "author", "message": "Too long"})
+    author_last = data.get("authorLastName", "")
+    if author_last is None:
+        author_last = ""
+    if not isinstance(author_last, str) or len(author_last.strip()) > 120:
+        details.append({"path": "authorLastName", "message": "Invalid last name"})
+    email = data.get("authorEmail")
+    if not isinstance(email, str) or not EMAIL_RE.match(email.strip()):
+        details.append({"path": "authorEmail", "message": "Invalid email"})
+    rating = data.get("rating")
+    if isinstance(rating, bool) or not isinstance(rating, int) or rating < 1 or rating > 5:
+        details.append({"path": "rating", "message": "Rating must be 1-5"})
+    text = data.get("text")
+    if not isinstance(text, str) or len(text) < 1:
+        details.append({"path": "text", "message": "Required"})
+    lang = data.get("lang")
+    if lang not in ("es", "en"):
+        details.append({"path": "lang", "message": "Invalid language"})
+    if details:
+        raise validation_error(details)
+    today = datetime.now(timezone.utc).date().isoformat()
+    conn = villa_data.get_db()
+    try:
+        cur = conn.execute(
+            """INSERT INTO reviews
+               (source, author, author_last_name, author_email, rating, text, lang, date, published)
+               VALUES ('direct', ?, ?, ?, ?, ?, ?, ?, 0)""",
+            (author.strip(), author_last.strip(), email.strip().lower(), rating, text, lang, today),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM reviews WHERE id = ?", (cur.lastrowid,)).fetchone()
+    finally:
+        conn.close()
+    return jsonify(villa_data._serialize_review(dict(row))), 201
+
+
+@app.route("/api/availability-queries", methods=["POST"])
+def api_availability_queries():
+    data = request.get_json(silent=True) or {}
+    details = []
+    villa_id = data.get("villaId")
+    if isinstance(villa_id, bool) or not isinstance(villa_id, int) or villa_id < 1:
+        details.append({"path": "villaId", "message": "Invalid villa"})
+    check_in = data.get("checkIn")
+    check_out = data.get("checkOut")
+    if not isinstance(check_in, str) or not DATE_RE.match(check_in):
+        details.append({"path": "checkIn", "message": "Invalid date"})
+    if not isinstance(check_out, str) or not DATE_RE.match(check_out):
+        details.append({"path": "checkOut", "message": "Invalid date"})
+    try:
+        rooms = int(data.get("rooms", 1))
+    except (TypeError, ValueError):
+        rooms = 0
+    if rooms < 1 or rooms > 4:
+        details.append({"path": "rooms", "message": "Invalid rooms"})
+    try:
+        adults = int(data.get("adults", 1))
+    except (TypeError, ValueError):
+        adults = 0
+    if adults < 1:
+        details.append({"path": "adults", "message": "Invalid adults"})
+    try:
+        children = int(data.get("children", 0))
+    except (TypeError, ValueError):
+        children = -1
+    if children < 0:
+        details.append({"path": "children", "message": "Invalid children"})
+    email = data.get("email")
+    if email is not None:
+        if not isinstance(email, str) or not EMAIL_RE.match(email.strip()):
+            details.append({"path": "email", "message": "Invalid email"})
+    if details:
+        raise validation_error(details)
+    if not villa_data.query_one("SELECT id FROM villas WHERE id = ?", (villa_id,)):
+        raise ApiError(404, "Villa no encontrada.", "villa_not_found")
+    villa_data.query(
+        """INSERT INTO availability_queries
+           (villa_id, check_in, check_out, rooms, adults, children, email, queried_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))""",
+        (villa_id, check_in, check_out, rooms, adults, children,
+         email.strip() if email else None),
+    )
+    return jsonify({"ok": True}), 201
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5001, debug=True)

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /mi-cuenta
+Disallow: /login
+Disallow: /registro
+Disallow: /api/
+
+Sitemap: https://villadurmientedecordelia.com/sitemap.xml

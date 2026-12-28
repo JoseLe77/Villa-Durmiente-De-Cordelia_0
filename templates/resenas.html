@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('reviews_page_title') }} | {{ tr('brand_name') }}{% endblock %}
+{% block main %}
+<div class="bg-sand text-earth min-h-screen pt-32 pb-24 px-6 md:px-16">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-3 font-medium">{{ tr('reviews_page_kicker') }}</span>
+      <h1 class="font-serif text-4xl md:text-6xl text-forest font-light mb-5">{{ tr('reviews_page_title') }}</h1>
+      <p class="text-earth/80 font-light text-base leading-relaxed">{{ tr('reviews_page_desc') }}</p>
+    </div>
+
+    <div class="bg-sand-light border border-earth/10 py-10 px-6 mb-14 text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-earth/60 mb-3">{{ tr('reviews_avg_label') }}</p>
+      <div class="flex items-center justify-center gap-4 mb-2">
+        <span class="font-serif text-5xl text-forest font-light">{{ average_label }}</span>
+        <span class="inline-flex items-center gap-0.5 text-2xl" aria-label="{{ average_stars }} / 5">{% for i in range(1, 6) %}<span class="{{ 'text-earth-clay' if i <= average_stars else 'text-earth/30' }}">★</span>{% endfor %}</span>
+      </div>
+      <p class="text-xs text-earth/60 font-light">{{ tr('reviews_based_on') }} {{ review_count }} {{ tr('reviews_reviews') }}</p>
+    </div>
+
+    <div class="bg-sand-light border border-earth/10 p-6 md:p-8 mb-14">
+      <h2 class="font-serif text-2xl text-forest font-light mb-2">{{ tr('reviews_client_title') }}</h2>
+      <p class="text-xs text-earth/70 font-light mb-6">{{ tr('reviews_client_desc') }}</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <label class="block text-[10px] uppercase tracking-widest text-earth/60">
+          {{ tr('label_first_name') }}
+          <input type="text" id="review-author" name="authorName" required class="mt-1 w-full bg-sand border border-earth/20 px-3 py-2 text-sm normal-case tracking-normal" />
+        </label>
+        <label class="block text-[10px] uppercase tracking-widest text-earth/60">
+          {{ tr('reviews_field_last_name') }}
+          <input type="text" id="review-last-name" name="authorLastName" class="mt-1 w-full bg-sand border border-earth/20 px-3 py-2 text-sm normal-case tracking-normal" />
+        </label>
+        <label class="sm:col-span-2 block text-[10px] uppercase tracking-widest text-earth/60">
+          {{ tr('reviews_field_email') }}
+          <input type="email" id="review-email" name="authorEmail" required class="mt-1 w-full bg-sand border border-earth/20 px-3 py-2 text-sm normal-case tracking-normal" />
+        </label>
+      </div>
+
+      <div class="flex items-center gap-2 mb-4" id="review-stars">
+        {% for star in range(1, 6) %}
+        <button type="button" data-star="{{ star }}" aria-label="{{ star }} {{ tr('reviews_stars') }}" class="text-2xl leading-none"><span class="text-earth-clay">★</span></button>
+        {% endfor %}
+      </div>
+      <textarea id="review-text" rows="4" placeholder="{{ tr('reviews_client_text') }}" class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest resize-y mb-4"></textarea>
+      <p id="review-success" class="hidden text-xs text-green-700 mb-3">{{ tr('reviews_client_success') }}</p>
+      <p id="review-error" class="hidden text-xs text-red-700 mb-3"></p>
+      <div class="flex items-center justify-between gap-4">
+        <p class="text-[11px] text-earth/50 font-light">{{ tr('reviews_client_pending') }}</p>
+        <button type="button" id="review-submit" disabled class="px-6 py-3 bg-forest text-sand text-xs uppercase tracking-widest font-medium hover:bg-forest-light transition-all disabled:opacity-40">{{ tr('reviews_client_submit') }}</button>
+      </div>
+    </div>
+
+    {% if reviews %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for review in reviews %}
+      <article class="bg-sand-light border border-earth/10 p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] uppercase tracking-widest bg-forest/10 text-forest px-2.5 py-1">{{ tr('source_' ~ review.source) }}</span>
+          <span class="text-[11px] text-earth/50">{{ review.date }}</span>
+        </div>
+        <span class="inline-flex items-center gap-0.5 text-base mb-3" aria-label="{{ review.rating }} / 5">{% for i in range(1, 6) %}<span class="{{ 'text-earth-clay' if i <= review.rating else 'text-earth/30' }}">★</span>{% endfor %}</span>
+        <p class="text-sm text-earth/80 font-light leading-relaxed flex-1 mb-4">“{{ review.text }}”</p>
+        <p class="text-xs uppercase tracking-widest text-forest font-medium">{{ review.author }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-sm text-earth/60 font-light py-16">{{ tr('reviews_empty') }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script id="reviews-data" type="application/json">{{ {'rating': 5, 'lang': lang, 'error': tr('reviews_client_error')}|tojson }}</script>
+<script src="/static/js/resenas.js"></script>
+{% endblock %}

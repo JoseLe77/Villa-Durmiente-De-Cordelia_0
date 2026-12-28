@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-header: 27 46 35;
+  --c-footer: 18 32 24;
+  --c-body: 244 241 234;
+  --c-primary: 27 46 35;
+  --c-text: 44 34 30;
+  --c-header-text: 244 241 234;
+  --c-footer-text: 244 241 234;
+  --c-surface: 250 249 246;
+  --c-accent: 140 109 83;
+  --c-primary-dark: 22 37 28;
+  --c-primary-light: 54 72 61;
+  --c-body-dark: 224 222 215;
+  --c-accent-light: 164 145 127;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--c-body));
+    color: rgb(var(--c-text));
+    @apply antialiased selection:bg-forest selection:text-sand;
+    font-family:
+      system-ui,
+      -apple-system,
+      sans-serif;
+    /* No white-space: pre-line: Angular compiles template whitespace away, Flask does not. */
+    padding-top: 1.5rem; /* Angular app-root starts 24px lower due to one leading whitespace line box. */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: Georgia, Cambria, serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 2px;
+  }
+}

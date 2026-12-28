@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- Triangle Outline -->
+  <path d="M 250 35 L 45 465 L 455 465 Z" fill="none" stroke="#F4F1EA" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  
+  <!-- Ground / Hills -->
+  <path d="M 65 465 C 120 445, 180 445, 250 452 C 320 445, 380 445, 435 465 Z" fill="#F4F1EA"/>
+
+  <!-- Left Pine Tree -->
+  <g fill="#F4F1EA">
+    <!-- Trunk -->
+    <rect x="175" y="415" width="10" height="40" />
+    <!-- Foliage Layers -->
+    <polygon points="180,310 145,365 215,365" />
+    <polygon points="180,345 130,410 230,410" />
+    <polygon points="180,390 115,455 245,455" />
+  </g>
+
+  <!-- Center Tall Pine Tree -->
+  <g fill="#F4F1EA">
+    <!-- Trunk -->
+    <rect x="245" y="380" width="12" height="75" />
+    <!-- Foliage Layers -->
+    <polygon points="251,190 200,260 302,260" />
+    <polygon points="251,230 185,315 317,315" />
+    <polygon points="251,285 165,375 337,375" />
+    <polygon points="251,340 145,455 357,455" />
+  </g>
+
+  <!-- Right Pine Tree -->
+  <g fill="#F4F1EA">
+    <!-- Trunk -->
+    <rect x="315" y="410" width="10" height="45" />
+    <!-- Foliage Layers -->
+    <polygon points="320,320 280,375 360,375" />
+    <polygon points="320,355 265,420 375,420" />
+    <polygon points="320,395 250,455 390,455" />
+  </g>
+
+  <!-- Little Rabbit / Animal Silhouette on the left -->
+  <g fill="#F4F1EA">
+    <!-- Body -->
+    <ellipse cx="95" cy="445" rx="8" ry="12" />
+    <!-- Head -->
+    <circle cx="98" cy="430" r="6" />
+    <!-- Ears -->
+    <ellipse cx="95" cy="418" rx="2" ry="6" transform="rotate(-15 95 418)" />
+    <ellipse cx="101" cy="419" rx="2" ry="6" transform="rotate(10 101 419)" />
+  </g>
+</svg>
