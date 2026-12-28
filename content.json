@@ -1,0 +1,3710 @@
+[
+  {
+    "key": "account_booking",
+    "group": "account",
+    "valueEs": "Reserva",
+    "valueEn": "Booking"
+  },
+  {
+    "key": "account_bookings",
+    "group": "account",
+    "valueEs": "Mis reservas",
+    "valueEn": "My bookings"
+  },
+  {
+    "key": "account_email",
+    "group": "account",
+    "valueEs": "Correo",
+    "valueEn": "Email"
+  },
+  {
+    "key": "account_empty",
+    "group": "account",
+    "valueEs": "Todavía no tienes reservas.",
+    "valueEn": "You have no bookings yet."
+  },
+  {
+    "key": "account_guests",
+    "group": "account",
+    "valueEs": "huéspedes",
+    "valueEn": "guests"
+  },
+  {
+    "key": "account_kicker",
+    "group": "account",
+    "valueEs": "Área privada",
+    "valueEn": "Private area"
+  },
+  {
+    "key": "account_name",
+    "group": "account",
+    "valueEs": "Nombre",
+    "valueEn": "Name"
+  },
+  {
+    "key": "account_role",
+    "group": "account",
+    "valueEs": "Rol",
+    "valueEn": "Role"
+  },
+  {
+    "key": "account_subtitle",
+    "group": "account",
+    "valueEs": "Consulta tus datos y reservas.",
+    "valueEn": "View your details and bookings."
+  },
+  {
+    "key": "account_title",
+    "group": "account",
+    "valueEs": "Mi cuenta",
+    "valueEn": "My account"
+  },
+  {
+    "key": "admin_badge",
+    "group": "admin",
+    "valueEs": "Zona Privada · Propietarios",
+    "valueEn": "Private Area · Owners"
+  },
+  {
+    "key": "admin_logout",
+    "group": "admin",
+    "valueEs": "Cerrar Sesión",
+    "valueEn": "Log Out"
+  },
+  {
+    "key": "admin_reviews_desc",
+    "group": "admin",
+    "valueEs": "Añade, importa y modera las reseñas de Airbnb, Vrbo y clientes directos.",
+    "valueEn": "Add, import and moderate reviews from Airbnb, Vrbo and direct guests."
+  },
+  {
+    "key": "admin_reviews_title",
+    "group": "admin",
+    "valueEs": "Gestión de Reseñas",
+    "valueEn": "Review Management"
+  },
+  {
+    "key": "admin_title",
+    "group": "admin",
+    "valueEs": "Panel de administración",
+    "valueEn": "Administration Panel"
+  },
+  {
+    "key": "amenity_1",
+    "group": "amenity",
+    "valueEs": "Cocina completa con menaje",
+    "valueEn": "Fully equipped kitchen"
+  },
+  {
+    "key": "amenity_2",
+    "group": "amenity",
+    "valueEs": "Ropa de cama y toallas",
+    "valueEn": "Bed linen and towels"
+  },
+  {
+    "key": "amenity_3",
+    "group": "amenity",
+    "valueEs": "Calefacción y A/C",
+    "valueEn": "Heating and A/C"
+  },
+  {
+    "key": "amenity_4",
+    "group": "amenity",
+    "valueEs": "Piscina exterior",
+    "valueEn": "Outdoor pool"
+  },
+  {
+    "key": "amenity_5",
+    "group": "amenity",
+    "valueEs": "Barbacoa",
+    "valueEn": "Barbecue"
+  },
+  {
+    "key": "amenity_6",
+    "group": "amenity",
+    "valueEs": "Sala juegos para niños",
+    "valueEn": "Kids playroom"
+  },
+  {
+    "key": "amenity_7",
+    "group": "amenity",
+    "valueEs": "Wi-Fi de alta velocidad",
+    "valueEn": "High-speed Wi-Fi"
+  },
+  {
+    "key": "amenity_8",
+    "group": "amenity",
+    "valueEs": "Parking privado",
+    "valueEn": "Private parking"
+  },
+  {
+    "key": "appearance_desc",
+    "group": "appearance",
+    "valueEs": "Personaliza la paleta del sitio. Los cambios se aplican en vivo.",
+    "valueEn": "Customize the site palette. Changes are applied live."
+  },
+  {
+    "key": "appearance_footer",
+    "group": "appearance",
+    "valueEs": "Pie de página",
+    "valueEn": "Footer"
+  },
+  {
+    "key": "appearance_hint",
+    "group": "appearance",
+    "valueEs": "Los colores se guardan en el navegador y se aplican al header, footer, cuerpo, botones y tarjetas.",
+    "valueEn": "Colors are stored in the browser and applied to the header, footer, body, buttons and cards."
+  },
+  {
+    "key": "appearance_logo_hint",
+    "group": "appearance",
+    "valueEs": "Activa el logo en blanco para fondos oscuros; desactívalo para mostrarlo en su color original.",
+    "valueEn": "Enable the white logo for dark backgrounds; disable it to show the original color."
+  },
+  {
+    "key": "appearance_logo_negative",
+    "group": "appearance",
+    "valueEs": "Logo en negativo",
+    "valueEn": "Negative logo"
+  },
+  {
+    "key": "appearance_preview",
+    "group": "appearance",
+    "valueEs": "Vista previa",
+    "valueEn": "Preview"
+  },
+  {
+    "key": "appearance_title",
+    "group": "appearance",
+    "valueEs": "Apariencia y Colores",
+    "valueEn": "Appearance & Colors"
+  },
+  {
+    "key": "availability_busy",
+    "group": "availability",
+    "valueEs": "Esas fechas ya están reservadas.",
+    "valueEn": "Those dates are already booked."
+  },
+  {
+    "key": "availability_checking",
+    "group": "availability",
+    "valueEs": "Comprobando disponibilidad…",
+    "valueEn": "Checking availability…"
+  },
+  {
+    "key": "availability_error",
+    "group": "availability",
+    "valueEs": "No se pudo comprobar la disponibilidad.",
+    "valueEn": "Could not check availability."
+  },
+  {
+    "key": "availability_ok",
+    "group": "availability",
+    "valueEs": "Fechas disponibles.",
+    "valueEn": "Dates available."
+  },
+  {
+    "key": "avisolegal",
+    "group": "legal",
+    "valueEs": "Aviso Legal",
+    "valueEn": "Legal Notice"
+  },
+  {
+    "key": "barbacoa_en",
+    "group": "features",
+    "valueEs": "Barbecue",
+    "valueEn": "Barbecue"
+  },
+  {
+    "key": "barbacoa_es",
+    "group": "features",
+    "valueEs": "Barbacoa",
+    "valueEn": "Barbecue"
+  },
+  {
+    "key": "book_now",
+    "group": "book",
+    "valueEs": "Reservar Estancia",
+    "valueEn": "Book Stay"
+  },
+  {
+    "key": "book_villa",
+    "group": "book",
+    "valueEs": "Reservar Toda la Villa",
+    "valueEn": "Book the Full Villa"
+  },
+  {
+    "key": "booking_children_note",
+    "valueEs": "👶 Niños y bebés son bienvenidos. Las camas supletorias permiten adaptar la distribución de las habitaciones para familias con niños pequeños.",
+    "valueEn": "👶 Children and babies are welcome. Extra beds allow adapting room distribution for families with small children.",
+    "group": "booking"
+  },
+  {
+    "key": "booking_electricity",
+    "valueEs": "* IMPORTANTE · Uso responsable de la electricidad\nVilla Durmiente funciona con energía solar y la electricidad disponible es limitada. Os pedimos hacer un uso responsable de la energía, ya que un consumo excesivo puede agotar las baterías y dejar la casa sin luz, por lo que no disponemos de horno de luz ni airfriyer.",
+    "valueEn": "* IMPORTANT · Responsible use of electricity\nVilla Durmiente runs on solar energy and available electricity is limited. Please use energy responsibly, as excessive consumption can drain the batteries and leave the house without power; therefore there is no electric oven or air fryer.",
+    "group": "booking"
+  },
+  {
+    "key": "booking_error",
+    "group": "booking",
+    "valueEs": "Completa tu nombre y tu email para solicitar la reserva.",
+    "valueEn": "Please fill in your first name, last name, email and phone to request the booking."
+  },
+  {
+    "key": "booking_min_nights",
+    "valueEs": "📅 Estancia mínima: 2 noches.",
+    "valueEn": "📅 Minimum stay: 2 nights.",
+    "group": "booking"
+  },
+  {
+    "key": "booking_restrictions",
+    "valueEs": "* La casa no se alquila por horas y por el momento tampoco se alquila para eventos.",
+    "valueEn": "* The house is not rented by the hour and is not currently rented for events.",
+    "group": "booking"
+  },
+  {
+    "key": "booking_success",
+    "group": "booking",
+    "valueEs": "Reserva realizada con éxito. Hemos bloqueado las fechas en nuestro calendario.",
+    "valueEn": "Booking confirmed. We have blocked the dates in our calendar."
+  },
+  {
+    "key": "booking_web_button",
+    "group": "booking",
+    "valueEs": "Reservar en la web",
+    "valueEn": "Book on our website"
+  },
+  {
+    "key": "brand_name",
+    "group": "brand",
+    "valueEs": "Villa Durmiente de Cordelia",
+    "valueEn": "Villa Durmiente de Cordelia"
+  },
+  {
+    "key": "cabins_page_desc",
+    "group": "cabins",
+    "valueEs": "Un refugio único en la naturaleza de Castilla La Mancha con capacidad para 12 personas. Comodidad, elegancia y exclusividad para grupos y familias.",
+    "valueEn": "A unique refuge in the heart of Castilla La Mancha with capacity for 12 people. Comfort, elegance and exclusivity for families."
+  },
+  {
+    "key": "cabins_page_kicker",
+    "group": "cabins",
+    "valueEs": "Casita Nórdica Exclusiva",
+    "valueEn": "Exclusive"
+  },
+  {
+    "key": "cabins_page_title",
+    "group": "cabins",
+    "valueEs": "Villa Durmiente de Cordelia",
+    "valueEn": "The Nordic Cottage"
+  },
+  {
+    "key": "calefaccion_en",
+    "group": "features",
+    "valueEs": "Heating and A/C",
+    "valueEn": "Heating and A/C"
+  },
+  {
+    "key": "calefaccion_es",
+    "group": "features",
+    "valueEs": "Calefacción y A/C",
+    "valueEn": "Heating and A/C"
+  },
+  {
+    "key": "calendar_desc",
+    "group": "calendar",
+    "valueEs": "Selecciona tu entrada y salida. Las noches ocupadas aparecen marcadas.",
+    "valueEn": "Select your check-in and check-out. Booked nights are marked."
+  },
+  {
+    "key": "calendar_invalid_range",
+    "group": "calendar",
+    "valueEs": "El rango incluye noches no disponibles.",
+    "valueEn": "The selected range includes unavailable nights."
+  },
+  {
+    "key": "calendar_legend_available",
+    "group": "calendar",
+    "valueEs": "Disponible",
+    "valueEn": "Available"
+  },
+  {
+    "key": "calendar_legend_busy",
+    "group": "calendar",
+    "valueEs": "Ocupado",
+    "valueEn": "Booked"
+  },
+  {
+    "key": "calendar_legend_selected",
+    "group": "calendar",
+    "valueEs": "Seleccionado",
+    "valueEn": "Selected"
+  },
+  {
+    "key": "calendar_next",
+    "group": "calendar",
+    "valueEs": "Mes siguiente",
+    "valueEn": "Next month"
+  },
+  {
+    "key": "calendar_prev",
+    "group": "calendar",
+    "valueEs": "Mes anterior",
+    "valueEn": "Previous month"
+  },
+  {
+    "key": "calendar_range_selected",
+    "group": "calendar",
+    "valueEs": "Fechas seleccionadas. Revisa la disponibilidad y el precio.",
+    "valueEn": "Dates selected. Check availability and price."
+  },
+  {
+    "key": "calendar_select_checkin",
+    "group": "calendar",
+    "valueEs": "Selecciona la fecha de entrada.",
+    "valueEn": "Select your check-in date."
+  },
+  {
+    "key": "calendar_select_checkout",
+    "group": "calendar",
+    "valueEs": "Ahora selecciona la fecha de salida.",
+    "valueEn": "Now select your check-out date."
+  },
+  {
+    "key": "calendar_title",
+    "group": "calendar",
+    "valueEs": "Disponibilidad",
+    "valueEn": "Availability"
+  },
+  {
+    "key": "check_availability",
+    "group": "check",
+    "valueEs": "Consultar Disponibilidad",
+    "valueEn": "Check Availability"
+  },
+  {
+    "key": "check_dates",
+    "group": "check",
+    "valueEs": "Consultar Fechas",
+    "valueEn": "Check Dates"
+  },
+  {
+    "key": "cocina_completa_en",
+    "group": "features",
+    "valueEs": "Fully equipped kitchen",
+    "valueEn": "Fully equipped kitchen"
+  },
+  {
+    "key": "cocina_completa_es",
+    "group": "features",
+    "valueEs": "Cocina completa con menaje",
+    "valueEn": "Fully equipped kitchen"
+  },
+  {
+    "key": "color_accent",
+    "group": "color",
+    "valueEs": "Acento",
+    "valueEn": "Accent"
+  },
+  {
+    "key": "color_body",
+    "group": "color",
+    "valueEs": "Fondo del Body",
+    "valueEn": "Body Background"
+  },
+  {
+    "key": "color_footer",
+    "group": "color",
+    "valueEs": "Footer",
+    "valueEn": "Footer"
+  },
+  {
+    "key": "color_footer_text",
+    "group": "color",
+    "valueEs": "Texto del Footer",
+    "valueEn": "Footer Text"
+  },
+  {
+    "key": "color_header",
+    "group": "color",
+    "valueEs": "Header",
+    "valueEn": "Header"
+  },
+  {
+    "key": "color_header_text",
+    "group": "color",
+    "valueEs": "Texto del Header",
+    "valueEn": "Header Text"
+  },
+  {
+    "key": "color_primary",
+    "group": "color",
+    "valueEs": "Primario (botones)",
+    "valueEn": "Primary (buttons)"
+  },
+  {
+    "key": "color_surface",
+    "group": "color",
+    "valueEs": "Superficie / Tarjetas",
+    "valueEn": "Surface / Cards"
+  },
+  {
+    "key": "color_text",
+    "group": "color",
+    "valueEs": "Texto del Body",
+    "valueEn": "Body Text"
+  },
+  {
+    "key": "common_close",
+    "group": "common",
+    "valueEs": "Cerrar",
+    "valueEn": "Close"
+  },
+  {
+    "key": "confirm_booking",
+    "group": "confirm",
+    "valueEs": "Completar Reserva Segura",
+    "valueEn": "Complete Secure Booking"
+  },
+  {
+    "key": "connected",
+    "group": "connected",
+    "valueEs": "Conectado en tiempo real",
+    "valueEn": "Connected in real time"
+  },
+  {
+    "key": "connection_error",
+    "group": "connection",
+    "valueEs": "No se pudo conectar con el servidor.",
+    "valueEn": "Could not connect to the server."
+  },
+  {
+    "key": "contact_email_en",
+    "group": "contact",
+    "valueEs": "villadurmientedecordelia@gmail.com",
+    "valueEn": "villadurmientedecordelia@gmail.com"
+  },
+  {
+    "key": "contact_email_es",
+    "group": "contact",
+    "valueEs": "villadurmientedecordelia@gmail.com",
+    "valueEn": "villadurmientedecordelia@gmail.com"
+  },
+  {
+    "key": "contact_phone_en",
+    "group": "contact",
+    "valueEs": "+34 656 56 11 18",
+    "valueEn": "+34 656 56 11 18"
+  },
+  {
+    "key": "contact_phone_es",
+    "group": "contact",
+    "valueEs": "+34 656 56 11 18",
+    "valueEn": "+34 656 56 11 18"
+  },
+  {
+    "key": "contacto_address",
+    "group": "contacto",
+    "valueEs": "Dirección",
+    "valueEn": "Address"
+  },
+  {
+    "key": "contacto_address_value",
+    "group": "contacto",
+    "valueEs": "Huerta de Valdecarábanos, Toledo, España",
+    "valueEn": "Huerta de Valdecarábanos, Toledo, Spain"
+  },
+  {
+    "key": "contacto_asunto",
+    "group": "contacto",
+    "valueEs": "Asunto",
+    "valueEn": "Subject"
+  },
+  {
+    "key": "contacto_datos_desc",
+    "group": "contacto",
+    "valueEs": "Si prefieres contactar directamente, aquí tienes nuestros datos:",
+    "valueEn": "If you prefer to contact us directly, here are our details:"
+  },
+  {
+    "key": "contacto_datos_title",
+    "group": "contacto",
+    "valueEs": "Datos de contacto",
+    "valueEn": "Contact details"
+  },
+  {
+    "key": "contacto_desc",
+    "group": "contacto",
+    "valueEs": "Escríbenos para reservar, consultar disponibilidad o cualquier duda sobre tu estancia en Toledo.",
+    "valueEn": "Write to us to book, check availability or any questions about your stay in Toledo."
+  },
+  {
+    "key": "contacto_email",
+    "group": "contacto",
+    "valueEs": "Email",
+    "valueEn": "Email"
+  },
+  {
+    "key": "contacto_email_value",
+    "group": "contacto",
+    "valueEs": "villadurmientedecordelia@gmail.com",
+    "valueEn": "villadurmientedecordelia@gmail.com"
+  },
+  {
+    "key": "contacto_enviando",
+    "group": "contacto",
+    "valueEs": "Enviando...",
+    "valueEn": "Sending..."
+  },
+  {
+    "key": "contacto_enviar",
+    "group": "contacto",
+    "valueEs": "Enviar mensaje",
+    "valueEn": "Send message"
+  },
+  {
+    "key": "contacto_error",
+    "group": "contacto",
+    "valueEs": "Error al enviar el mensaje. Inténtalo de nuevo más tarde.",
+    "valueEn": "Error sending message. Please try again later."
+  },
+  {
+    "key": "contacto_exito",
+    "group": "contacto",
+    "valueEs": "Mensaje enviado correctamente. Te responderemos a la brevedad.",
+    "valueEn": "Message sent successfully. We will get back to you shortly."
+  },
+  {
+    "key": "contacto_kicker",
+    "group": "contacto",
+    "valueEs": "Contacto",
+    "valueEn": "Contact"
+  },
+  {
+    "key": "contacto_mensaje",
+    "group": "contacto",
+    "valueEs": "Mensaje",
+    "valueEn": "Message"
+  },
+  {
+    "key": "contacto_nombre",
+    "group": "contacto",
+    "valueEs": "Nombre",
+    "valueEn": "Name"
+  },
+  {
+    "key": "contacto_phone",
+    "group": "contacto",
+    "valueEs": "Teléfono",
+    "valueEn": "Phone"
+  },
+  {
+    "key": "contacto_phone_value",
+    "group": "contacto",
+    "valueEs": "+34 656 56 11 18",
+    "valueEn": "+34 656 56 11 18"
+  },
+  {
+    "key": "contacto_social_title",
+    "group": "contacto",
+    "valueEs": "Síguenos",
+    "valueEn": "Follow us"
+  },
+  {
+    "key": "contacto_subject_default",
+    "group": "contacto",
+    "valueEs": "Consulta desde la web",
+    "valueEn": "Website enquiry"
+  },
+  {
+    "key": "contacto_title",
+    "group": "contacto",
+    "valueEs": "Contacto",
+    "valueEn": "Contact"
+  },
+  {
+    "key": "content_desc",
+    "group": "content",
+    "valueEs": "Modifica cualquier literal de la web en español e inglés. Los cambios se publican al instante.",
+    "valueEn": "Edit any literal on the site in Spanish and English. Changes go live instantly."
+  },
+  {
+    "key": "content_en",
+    "group": "content",
+    "valueEs": "Inglés",
+    "valueEn": "English"
+  },
+  {
+    "key": "content_es",
+    "group": "content",
+    "valueEs": "Español",
+    "valueEn": "Spanish"
+  },
+  {
+    "key": "content_key",
+    "group": "content",
+    "valueEs": "Clave",
+    "valueEn": "Key"
+  },
+  {
+    "key": "content_search",
+    "group": "content",
+    "valueEs": "Buscar por clave o texto...",
+    "valueEn": "Search by key or text..."
+  },
+  {
+    "key": "content_title",
+    "group": "content",
+    "valueEs": "Editor de Textos (Multi-idioma)",
+    "valueEn": "Text Editor (Multilingual)"
+  },
+  {
+    "key": "cookies",
+    "group": "legal",
+    "valueEs": "Cookies",
+    "valueEn": "Cookies"
+  },
+  {
+    "key": "dashboard_active_bookings",
+    "group": "dashboard",
+    "valueEs": "Reservas activas",
+    "valueEn": "Active bookings"
+  },
+  {
+    "key": "dashboard_annual_occupancy",
+    "group": "dashboard",
+    "valueEs": "Ocupación anual",
+    "valueEn": "Annual occupancy"
+  },
+  {
+    "key": "dashboard_calendar_free",
+    "group": "dashboard",
+    "valueEs": "Noche libre",
+    "valueEn": "Free night"
+  },
+  {
+    "key": "dashboard_calendar_occupied",
+    "group": "dashboard",
+    "valueEs": "Noche ocupada",
+    "valueEn": "Booked night"
+  },
+  {
+    "key": "dashboard_dates",
+    "group": "dashboard",
+    "valueEs": "Fechas",
+    "valueEn": "Dates"
+  },
+  {
+    "key": "dashboard_empty",
+    "group": "dashboard",
+    "valueEs": "No hay reservas para mostrar.",
+    "valueEn": "No bookings to show."
+  },
+  {
+    "key": "dashboard_error",
+    "group": "dashboard",
+    "valueEs": "No se pudieron cargar los datos del panel.",
+    "valueEn": "Could not load the dashboard data."
+  },
+  {
+    "key": "dashboard_free",
+    "group": "dashboard",
+    "valueEs": "Libre",
+    "valueEn": "Free"
+  },
+  {
+    "key": "dashboard_guest",
+    "group": "dashboard",
+    "valueEs": "Huésped",
+    "valueEn": "Guest"
+  },
+  {
+    "key": "dashboard_loading",
+    "group": "dashboard",
+    "valueEs": "Cargando datos…",
+    "valueEn": "Loading data…"
+  },
+  {
+    "key": "dashboard_monthly_revenue",
+    "group": "dashboard",
+    "valueEs": "Ingresos web mensuales",
+    "valueEn": "Monthly web revenue"
+  },
+  {
+    "key": "dashboard_new_clients",
+    "group": "dashboard",
+    "valueEs": "Nuevos clientes",
+    "valueEn": "New clients"
+  },
+  {
+    "key": "dashboard_next_month",
+    "group": "dashboard",
+    "valueEs": "Mes siguiente",
+    "valueEn": "Next month"
+  },
+  {
+    "key": "dashboard_nights",
+    "group": "dashboard",
+    "valueEs": "noches",
+    "valueEn": "nights"
+  },
+  {
+    "key": "dashboard_occupancy",
+    "group": "dashboard",
+    "valueEs": "Ocupación actual",
+    "valueEn": "Current occupancy"
+  },
+  {
+    "key": "dashboard_occupied",
+    "group": "dashboard",
+    "valueEs": "Ocupado",
+    "valueEn": "Occupied"
+  },
+  {
+    "key": "dashboard_pending",
+    "group": "dashboard",
+    "valueEs": "pendientes",
+    "valueEn": "pending"
+  },
+  {
+    "key": "dashboard_prev_month",
+    "group": "dashboard",
+    "valueEs": "Mes anterior",
+    "valueEn": "Previous month"
+  },
+  {
+    "key": "dashboard_recent",
+    "group": "dashboard",
+    "valueEs": "Actividad reciente",
+    "valueEn": "Recent activity"
+  },
+  {
+    "key": "dashboard_retry",
+    "group": "dashboard",
+    "valueEs": "Reintentar",
+    "valueEn": "Try again"
+  },
+  {
+    "key": "dashboard_revenue_month",
+    "group": "dashboard",
+    "valueEs": "Ingresos web este mes",
+    "valueEn": "Web revenue this month"
+  },
+  {
+    "key": "dashboard_status",
+    "group": "dashboard",
+    "valueEs": "Estado",
+    "valueEn": "Status"
+  },
+  {
+    "key": "dashboard_subtitle",
+    "group": "dashboard",
+    "valueEs": "Estado de reservas, ingresos web y ocupación.",
+    "valueEn": "Web revenue, bookings and occupancy at a glance."
+  },
+  {
+    "key": "dashboard_title",
+    "group": "dashboard",
+    "valueEs": "Resumen general",
+    "valueEn": "Overview"
+  },
+  {
+    "key": "dashboard_total",
+    "group": "dashboard",
+    "valueEs": "Total",
+    "valueEn": "Total"
+  },
+  {
+    "key": "dashboard_upcoming",
+    "group": "dashboard",
+    "valueEs": "Próximas reservas",
+    "valueEn": "Upcoming bookings"
+  },
+  {
+    "key": "dashboard_vs_previous",
+    "group": "dashboard",
+    "valueEs": "vs. mes anterior",
+    "valueEn": "vs. last month"
+  },
+  {
+    "key": "deposit_payment_note",
+    "group": "booking",
+    "valueEs": "Se abona el {percent}% ({amount}) del total.",
+    "valueEn": "{percent}% deposit ({amount}) of the total is paid."
+  },
+  {
+    "key": "details",
+    "group": "details",
+    "valueEs": "Ver Detalles",
+    "valueEn": "View Details"
+  },
+  {
+    "key": "discount_short",
+    "group": "booking",
+    "valueEs": "dto.",
+    "valueEn": "off"
+  },
+  {
+    "key": "error_invalid_data",
+    "group": "booking",
+    "valueEs": "Revisa los datos introducidos.",
+    "valueEn": "Please review the information entered."
+  },
+  {
+    "key": "error_invalid_guests",
+    "group": "booking",
+    "valueEs": "Número de huéspedes no válido para las habitaciones seleccionadas.",
+    "valueEn": "Invalid number of guests for the selected rooms."
+  },
+  {
+    "key": "error_invalid_range",
+    "group": "booking",
+    "valueEs": "Las fechas seleccionadas no son válidas.",
+    "valueEn": "The selected dates are not valid."
+  },
+  {
+    "key": "error_invalid_rooms",
+    "group": "booking",
+    "valueEs": "Número de habitaciones no válido.",
+    "valueEn": "Invalid number of rooms."
+  },
+  {
+    "key": "error_min_nights",
+    "group": "booking",
+    "valueEs": "La estancia mínima es de {min} noches.",
+    "valueEn": "Minimum stay is {min} nights."
+  },
+  {
+    "key": "experience_desc",
+    "group": "experience",
+    "valueEs": "Somos una familia anfitriona en una casita nórdica en plena Castilla La Mancha, rodeada de campo y naturaleza. Si eso es lo que buscas, este es tu lugar.",
+    "valueEn": "We are a host family in a Nordic house in the heart of Castilla La Mancha, surrounded by countryside and nature. If that is what you seek, this is your place."
+  },
+  {
+    "key": "experience_eyebrow",
+    "group": "experience",
+    "valueEs": "Experiencia Cordelia",
+    "valueEn": "Cordelia Experience"
+  },
+  {
+    "key": "experience_subtitle",
+    "group": "experience",
+    "valueEs": "Somos una familia anfitriona en una casita nórdica en plena Castilla La Mancha, rodeada de campo y naturaleza. Si eso es lo que buscas, este es tu lugar.",
+    "valueEn": "We are a host family in a Nordic cottage in the heart of Castilla La Mancha, surrounded by countryside and nature. If that is what you are looking for, this is your place."
+  },
+  {
+    "key": "experience_title",
+    "group": "experience",
+    "valueEs": "Desconectar para volver a conectar.",
+    "valueEn": "Disconnect to reconnect"
+  },
+  {
+    "key": "explore_cabins",
+    "group": "explore",
+    "valueEs": "Descubrir la Villa",
+    "valueEn": "Discover the Villa"
+  },
+  {
+    "key": "footer_cabins",
+    "group": "footer",
+    "valueEs": "Reservas",
+    "valueEn": "Bookings"
+  },
+  {
+    "key": "footer_contact_sub",
+    "group": "footer",
+    "valueEs": "Reserva y Experiencias",
+    "valueEn": "Booking and Experiences"
+  },
+  {
+    "key": "footer_contact_title",
+    "group": "footer",
+    "valueEs": "Contacto",
+    "valueEn": "Contact"
+  },
+  {
+    "key": "footer_cookies",
+    "group": "footer",
+    "valueEs": "Cookies",
+    "valueEn": "Cookies"
+  },
+  {
+    "key": "footer_desc",
+    "group": "footer",
+    "valueEs": "Villa Durmiente de Cordelia. Un refugio de arquitectura contemporánea inmerso en la naturaleza más pura.",
+    "valueEn": "Villa Durmiente de Cordelia. A contemporary architecture refuge immersed in the purest nature."
+  },
+  {
+    "key": "footer_email",
+    "group": "footer",
+    "valueEs": "villadurmientedecordelia@gmail.com",
+    "valueEn": "hola@villadurmientecordelia.com"
+  },
+  {
+    "key": "footer_home",
+    "group": "footer",
+    "valueEs": "Inicio",
+    "valueEn": "Home"
+  },
+  {
+    "key": "footer_legal",
+    "group": "footer",
+    "valueEs": "Aviso Legal",
+    "valueEn": "Legal Notice"
+  },
+  {
+    "key": "footer_nav_title",
+    "group": "footer",
+    "valueEs": "Navegación",
+    "valueEn": "Navigation"
+  },
+  {
+    "key": "footer_phone",
+    "group": "footer",
+    "valueEs": "+34 656 56 11 18",
+    "valueEn": "+34 600 000 000"
+  },
+  {
+    "key": "footer_privacy",
+    "group": "footer",
+    "valueEs": "Privacidad",
+    "valueEn": "Privacy"
+  },
+  {
+    "key": "footer_rights",
+    "group": "footer",
+    "valueEs": "© 2026 Villa Durmiente de Cordelia. Todos los derechos reservados.",
+    "valueEn": "© 2026 Villa Durmiente de Cordelia. All rights reserved."
+  },
+  {
+    "key": "footer_tagline",
+    "group": "footer",
+    "valueEs": "Villa Durmiente de Cordelia. Un refugio de arquitectura contemporánea inmerso en la naturaleza más pura.",
+    "valueEn": "Villa Durmiente de Cordelia. A contemporary architecture refuge immersed in the purest nature."
+  },
+  {
+    "key": "footer_title",
+    "group": "footer",
+    "valueEs": "Villa Durmiente de Cordelia",
+    "valueEn": "Villa Durmiente de Cordelia"
+  },
+  {
+    "key": "gallery_close",
+    "group": "gallery",
+    "valueEs": "Cerrar galería",
+    "valueEn": "Close gallery"
+  },
+  {
+    "key": "gallery_desc",
+    "group": "gallery",
+    "valueEs": "Descubre cada rincón de Villa Durmiente de Cordelia: naturaleza, confort y detalles pensados para desconectar.",
+    "valueEn": "Discover every corner of Villa Durmiente de Cordelia: nature, comfort and details designed for disconnecting."
+  },
+  {
+    "key": "gallery_kicker",
+    "group": "gallery",
+    "valueEs": "Nuestros espacios",
+    "valueEn": "Our spaces"
+  },
+  {
+    "key": "gallery_next",
+    "group": "gallery",
+    "valueEs": "Imagen siguiente",
+    "valueEn": "Next image"
+  },
+  {
+    "key": "gallery_open",
+    "group": "gallery",
+    "valueEs": "Ampliar imagen",
+    "valueEn": "Open image"
+  },
+  {
+    "key": "gallery_prev",
+    "group": "gallery",
+    "valueEs": "Imagen anterior",
+    "valueEn": "Previous image"
+  },
+  {
+    "key": "gallery_title",
+    "group": "gallery",
+    "valueEs": "Galería",
+    "valueEn": "Gallery"
+  },
+  {
+    "key": "gallery_view_all",
+    "group": "gallery",
+    "valueEs": "Ver galería completa",
+    "valueEn": "View full gallery"
+  },
+  {
+    "key": "google_bookings_pending",
+    "group": "google",
+    "valueEs": "Reservas sin sincronizar",
+    "valueEn": "Unsynced bookings"
+  },
+  {
+    "key": "google_calendar_hint",
+    "group": "google",
+    "valueEs": "Usa primary o el ID de un calendario dedicado.",
+    "valueEn": "Use primary or the ID of a dedicated calendar."
+  },
+  {
+    "key": "google_calendar_id",
+    "group": "google",
+    "valueEs": "ID del calendario",
+    "valueEn": "Calendar ID"
+  },
+  {
+    "key": "google_connection_ok",
+    "group": "google",
+    "valueEs": "Conexión correcta con Google Calendar.",
+    "valueEn": "Connection to Google Calendar successful."
+  },
+  {
+    "key": "google_desc",
+    "group": "google",
+    "valueEs": "Sincronización inmediata de reservas con el calendario del cliente mediante Google Apps Script.",
+    "valueEn": "Immediate booking sync to the client calendar through Google Apps Script."
+  },
+  {
+    "key": "google_enabled",
+    "group": "google",
+    "valueEs": "Activar sincronización",
+    "valueEn": "Enable sync"
+  },
+  {
+    "key": "google_error",
+    "group": "google",
+    "valueEs": "No se pudo conectar con Google Calendar.",
+    "valueEn": "Could not connect to Google Calendar."
+  },
+  {
+    "key": "google_generate",
+    "group": "google",
+    "valueEs": "Generar secreto",
+    "valueEn": "Generate secret"
+  },
+  {
+    "key": "google_help",
+    "group": "google",
+    "valueEs": "Pega el código de docs/google-calendar-apps-script.md en Apps Script, despliégalo como Web App y pega aquí la URL /exec.",
+    "valueEn": "Paste the code from docs/google-calendar-apps-script.md into Apps Script, deploy it as a Web App and paste the /exec URL here."
+  },
+  {
+    "key": "google_last_sync",
+    "group": "google",
+    "valueEs": "Última sincronización",
+    "valueEn": "Last sync"
+  },
+  {
+    "key": "google_pending_jobs",
+    "group": "google",
+    "valueEs": "Trabajos pendientes",
+    "valueEn": "Pending jobs"
+  },
+  {
+    "key": "google_saved",
+    "group": "google",
+    "valueEs": "Configuración guardada.",
+    "valueEn": "Settings saved."
+  },
+  {
+    "key": "google_secret",
+    "group": "google",
+    "valueEs": "Secreto compartido",
+    "valueEn": "Shared secret"
+  },
+  {
+    "key": "google_secret_hint",
+    "group": "google",
+    "valueEs": "Cópialo antes de guardar: no se volverá a mostrar.",
+    "valueEn": "Copy it before saving: it will not be shown again."
+  },
+  {
+    "key": "google_secret_saved",
+    "group": "google",
+    "valueEs": "Secreto guardado",
+    "valueEn": "Secret saved"
+  },
+  {
+    "key": "google_status",
+    "group": "google",
+    "valueEs": "Estado",
+    "valueEn": "Status"
+  },
+  {
+    "key": "google_status_disabled",
+    "group": "google",
+    "valueEs": "Desactivado",
+    "valueEn": "Disabled"
+  },
+  {
+    "key": "google_status_error",
+    "group": "google",
+    "valueEs": "Error",
+    "valueEn": "Error"
+  },
+  {
+    "key": "google_status_ok",
+    "group": "google",
+    "valueEs": "Conectado",
+    "valueEn": "Connected"
+  },
+  {
+    "key": "google_status_unconfigured",
+    "group": "google",
+    "valueEs": "Sin configurar",
+    "valueEn": "Not configured"
+  },
+  {
+    "key": "google_sync_confirm",
+    "group": "google",
+    "valueEs": "Se encolarán todas las reservas pendientes y confirmadas. ¿Continuar?",
+    "valueEn": "All pending and confirmed bookings will be queued. Continue?"
+  },
+  {
+    "key": "google_sync_now",
+    "group": "google",
+    "valueEs": "Sincronizar ahora",
+    "valueEn": "Sync now"
+  },
+  {
+    "key": "google_sync_queued",
+    "group": "google",
+    "valueEs": "Sincronización encolada.",
+    "valueEn": "Sync queued."
+  },
+  {
+    "key": "google_test",
+    "group": "google",
+    "valueEs": "Probar conexión",
+    "valueEn": "Test connection"
+  },
+  {
+    "key": "google_title",
+    "group": "google",
+    "valueEs": "Google Calendar",
+    "valueEn": "Google Calendar"
+  },
+  {
+    "key": "google_webhook",
+    "group": "google",
+    "valueEs": "URL del Web App",
+    "valueEn": "Web App URL"
+  },
+  {
+    "key": "guests_abbr",
+    "group": "booking",
+    "valueEs": "pers.",
+    "valueEn": "guests"
+  },
+  {
+    "key": "hero_desc",
+    "group": "hero",
+    "valueEs": "Silencio, arquitectura integrada y desconexión absoluta bajo el bosque.",
+    "valueEn": "Enjoy comfort and elegance in an exceptional natural environment in Castilla La Mancha, ideal for groups and families (capacity 12)."
+  },
+  {
+    "key": "hero_kicker",
+    "group": "home",
+    "valueEs": "Refugio de diseño exclusivo en la naturaleza",
+    "valueEn": "Exclusive design refuge in nature"
+  },
+  {
+    "key": "hero_subtitle",
+    "group": "hero",
+    "valueEs": "Refugio de diseño exclusivo en la naturaleza",
+    "valueEn": "Exclusive designer sanctuary in nature"
+  },
+  {
+    "key": "hero_title",
+    "group": "hero",
+    "valueEs": "Villa Durmiente de Cordelia",
+    "valueEn": "Villa Durmiente de Cordelia"
+  },
+  {
+    "key": "home_book",
+    "group": "home",
+    "valueEs": "Reservar Estancia",
+    "valueEn": "Book Stay"
+  },
+  {
+    "key": "home_cabin_badge",
+    "group": "home",
+    "valueEs": "Capacidad 12 personas",
+    "valueEn": "Capacity 12/14 guests"
+  },
+  {
+    "key": "home_cabin_desc",
+    "group": "home",
+    "valueEs": "Rodeada de campo y naturaleza. Un espacio único concebido para grupos y familias que buscan tranquilidad, piscina, barbacoa, sala de juegos para niños y confort absoluto.",
+    "valueEn": "Surrounded by countryside and nature. A unique space designed for groups and families seeking tranquillity, a pool, barbecue, kids playroom and absolute comfort."
+  },
+  {
+    "key": "home_cabin_eyebrow",
+    "group": "home",
+    "valueEs": "Exclusiva",
+    "valueEn": "Exclusive"
+  },
+  {
+    "key": "home_cabin_kicker",
+    "group": "home",
+    "valueEs": "Casita Nórdica en Castilla La Mancha",
+    "valueEn": "Nordic house in Castilla La Mancha"
+  },
+  {
+    "key": "home_cabin_link",
+    "group": "home",
+    "valueEs": "Ver detalles y tarifas",
+    "valueEn": "View details and rates"
+  },
+  {
+    "key": "home_cabin_name",
+    "group": "home",
+    "valueEs": "Villa Durmiente de Cordelia",
+    "valueEn": "Villa Durmiente de Cordelia"
+  },
+  {
+    "key": "home_cabin_title",
+    "group": "home",
+    "valueEs": "La Casita Nórdica",
+    "valueEn": "The Nordic House"
+  },
+  {
+    "key": "home_meta_title",
+    "group": "home",
+    "valueEs": "Villa Durmiente de Cordelia | Casa rural en Toledo",
+    "valueEn": "Villa Durmiente de Cordelia | Rural house in Toledo"
+  },
+  {
+    "key": "home_philosophy_desc",
+    "group": "home",
+    "valueEs": "Disfruta de comodidad y elegancia en un entorno natural excepcional en Castilla La Mancha, ideal para grupos y familias (capacidad 12 personas).",
+    "valueEn": "Enjoy comfort and elegance in an exceptional natural setting in Castilla La Mancha, ideal for groups and families (capacity 12/14 guests)."
+  },
+  {
+    "key": "home_philosophy_title",
+    "group": "home",
+    "valueEs": "Un refugio único en la naturaleza.",
+    "valueEn": "A unique refuge in nature."
+  },
+  {
+    "key": "ical_add",
+    "group": "ical",
+    "valueEs": "Añadir calendario",
+    "valueEn": "Add calendar"
+  },
+  {
+    "key": "ical_airbnb",
+    "group": "ical",
+    "valueEs": "Villa Durmiente · Airbnb Feed",
+    "valueEn": "Villa Durmiente · Airbnb Feed"
+  },
+  {
+    "key": "ical_delete",
+    "group": "ical",
+    "valueEs": "Eliminar",
+    "valueEn": "Delete"
+  },
+  {
+    "key": "ical_desc",
+    "group": "ical",
+    "valueEs": "Importa calendarios externos vía iCal. La sincronización inmediata con Google Calendar se configura arriba.",
+    "valueEn": "Import external iCal calendars. Immediate Google Calendar sync is configured above."
+  },
+  {
+    "key": "ical_export",
+    "group": "ical",
+    "valueEs": "URL de exportación",
+    "valueEn": "Export URL"
+  },
+  {
+    "key": "ical_platform",
+    "group": "ical",
+    "valueEs": "Plataforma",
+    "valueEn": "Platform"
+  },
+  {
+    "key": "ical_title",
+    "group": "ical",
+    "valueEs": "Calendarios externos iCal",
+    "valueEn": "External iCal calendars"
+  },
+  {
+    "key": "ical_url",
+    "group": "ical",
+    "valueEs": "URL del calendario externo",
+    "valueEn": "External calendar URL"
+  },
+  {
+    "key": "ical_villa",
+    "group": "ical",
+    "valueEs": "Villa",
+    "valueEn": "Villa"
+  },
+  {
+    "key": "ical_vrbo",
+    "group": "ical",
+    "valueEs": "Villa Durmiente · Vrbo Feed",
+    "valueEn": "Villa Durmiente · Vrbo Feed"
+  },
+  {
+    "key": "label_adults",
+    "group": "label",
+    "valueEs": "Adultos",
+    "valueEn": "Adults"
+  },
+  {
+    "key": "label_checkin",
+    "group": "label",
+    "valueEs": "Entrada",
+    "valueEn": "Check-in"
+  },
+  {
+    "key": "label_checkout",
+    "group": "label",
+    "valueEs": "Salida",
+    "valueEn": "Check-out"
+  },
+  {
+    "key": "label_children",
+    "group": "label",
+    "valueEs": "Niños",
+    "valueEn": "Children"
+  },
+  {
+    "key": "label_email",
+    "group": "label",
+    "valueEs": "Correo Electrónico",
+    "valueEn": "Email Address"
+  },
+  {
+    "key": "label_first_name",
+    "group": "label",
+    "valueEs": "Nombre",
+    "valueEn": "First name"
+  },
+  {
+    "key": "label_guests",
+    "group": "label",
+    "valueEs": "Huéspedes",
+    "valueEn": "Guests"
+  },
+  {
+    "key": "label_last_name",
+    "group": "label",
+    "valueEs": "Apellidos",
+    "valueEn": "Last name"
+  },
+  {
+    "key": "label_name",
+    "group": "label",
+    "valueEs": "Nombre y Apellidos",
+    "valueEn": "Full Name"
+  },
+  {
+    "key": "label_notes",
+    "group": "label",
+    "valueEs": "Comentarios",
+    "valueEn": "Notes"
+  },
+  {
+    "key": "label_phone",
+    "group": "label",
+    "valueEs": "Teléfono",
+    "valueEn": "Phone"
+  },
+  {
+    "key": "label_rooms",
+    "group": "label",
+    "valueEs": "Habitaciones",
+    "valueEn": "Rooms"
+  },
+  {
+    "key": "legal_avisolegal",
+    "group": "legal",
+    "valueEs": "Aviso Legal",
+    "valueEn": "Legal Notice"
+  },
+  {
+    "key": "legal_cookies",
+    "group": "legal",
+    "valueEs": "Cookies",
+    "valueEn": "Cookies"
+  },
+  {
+    "key": "legal_privacidad",
+    "group": "legal",
+    "valueEs": "Privacidad",
+    "valueEn": "Privacy"
+  },
+  {
+    "key": "loading",
+    "group": "loading",
+    "valueEs": "Cargando…",
+    "valueEn": "Loading…"
+  },
+  {
+    "key": "loc_activities_title",
+    "group": "loc",
+    "valueEs": "Actividades",
+    "valueEn": "Activities"
+  },
+  {
+    "key": "loc_activity_hiking",
+    "group": "loc",
+    "valueEs": "Senderismo",
+    "valueEn": "Hiking"
+  },
+  {
+    "key": "loc_activity_horses",
+    "group": "loc",
+    "valueEs": "Rutas a caballo",
+    "valueEn": "Horse riding routes"
+  },
+  {
+    "key": "loc_activity_kayak",
+    "group": "loc",
+    "valueEs": "Piraguas en el río Tajo",
+    "valueEn": "Kayaking on the Tagus river"
+  },
+  {
+    "key": "loc_activity_mycology",
+    "group": "loc",
+    "valueEs": "Rutas micológicas en Montes de Toledo",
+    "valueEn": "Mushroom routes in Montes de Toledo"
+  },
+  {
+    "key": "loc_activity_stars",
+    "group": "loc",
+    "valueEs": "Tour estelar y astronomía",
+    "valueEn": "Stargazing and astronomy tours"
+  },
+  {
+    "key": "loc_activity_wineries",
+    "group": "loc",
+    "valueEs": "Visitas a bodegas",
+    "valueEn": "Winery visits"
+  },
+  {
+    "key": "loc_address",
+    "group": "loc",
+    "valueEs": "Huerta de Valdecarábanos, Toledo, España",
+    "valueEn": "Huerta de Valdecarábanos, Toledo, Spain"
+  },
+  {
+    "key": "loc_address_label",
+    "group": "loc",
+    "valueEs": "Dirección",
+    "valueEn": "Address"
+  },
+  {
+    "key": "loc_castle_desc",
+    "group": "loc",
+    "valueEs": "Fortaleza del siglo XII de la Orden de Calatrava que vigila el pueblo. Su mirador ofrece vistas completas del casco urbano y del paisaje manchego.",
+    "valueEn": "A 12th-century fortress of the Order of Calatrava watching over the village. Its viewpoint offers full views of the town and the Castilian countryside."
+  },
+  {
+    "key": "loc_castle_title",
+    "group": "loc",
+    "valueEs": "Castillo de Huerta de Valdecarábanos",
+    "valueEn": "Huerta de Valdecarábanos Castle"
+  },
+  {
+    "key": "loc_coords_label",
+    "group": "loc",
+    "valueEs": "Coordenadas",
+    "valueEn": "Coordinates"
+  },
+  {
+    "key": "loc_cta_desc",
+    "group": "loc",
+    "valueEs": "Vive unos días de tranquilidad entre naturaleza, piscina, chimenea y barbacoa en Huerta de Valdecarábanos.",
+    "valueEn": "Enjoy days of tranquillity surrounded by nature, a pool, fireplace and barbecue in Huerta de Valdecarábanos."
+  },
+  {
+    "key": "loc_cta_title",
+    "group": "loc",
+    "valueEs": "Tu próxima escapada empieza aquí",
+    "valueEn": "Your next getaway starts here"
+  },
+  {
+    "key": "loc_dest_aranjuez_desc",
+    "group": "loc",
+    "valueEs": "Residencia de la monarquía española y Patrimonio de la Humanidad, con jardines de estilo francés e inglés.",
+    "valueEn": "A residence of the Spanish monarchy and a UNESCO World Heritage Site, with French- and English-style gardens."
+  },
+  {
+    "key": "loc_dest_aranjuez_title",
+    "group": "loc",
+    "valueEs": "Palacio Real de Aranjuez",
+    "valueEn": "Royal Palace of Aranjuez"
+  },
+  {
+    "key": "loc_dest_consuegra_desc",
+    "group": "loc",
+    "valueEs": "Los icónicos molinos del Cerro Calderico, la estampa que inspiró a Cervantes para Don Quijote.",
+    "valueEn": "The iconic windmills of Cerro Calderico, the scene that inspired Cervantes and Don Quixote."
+  },
+  {
+    "key": "loc_dest_consuegra_title",
+    "group": "loc",
+    "valueEs": "Molinos de Consuegra",
+    "valueEn": "Consuegra Windmills"
+  },
+  {
+    "key": "loc_dest_desc",
+    "group": "loc",
+    "valueEs": "Nuestra ubicación combina serenidad y accesibilidad: un refugio natural a un paso de Toledo, Aranjuez y Madrid.",
+    "valueEn": "Our location combines serenity and accessibility: a natural refuge just a step away from Toledo, Aranjuez and Madrid."
+  },
+  {
+    "key": "loc_dest_kicker",
+    "group": "loc",
+    "valueEs": "Cerca de todo",
+    "valueEn": "Close to everything"
+  },
+  {
+    "key": "loc_dest_title",
+    "group": "loc",
+    "valueEs": "Tesoros a un paso",
+    "valueEn": "Treasures at your doorstep"
+  },
+  {
+    "key": "loc_dest_toledo_desc",
+    "group": "loc",
+    "valueEs": "La «Dives Toledana», obra cumbre del gótico español, con vidrieras y un tesoro artístico únicos.",
+    "valueEn": "The “Dives Toledana”, a masterpiece of Spanish Gothic with unique stained glass and artistic treasures."
+  },
+  {
+    "key": "loc_dest_toledo_title",
+    "group": "loc",
+    "valueEs": "Catedral de Toledo",
+    "valueEn": "Toledo Cathedral"
+  },
+  {
+    "key": "loc_email_label",
+    "group": "loc",
+    "valueEs": "Correo electrónico",
+    "valueEn": "Email"
+  },
+  {
+    "key": "loc_hermitage_desc",
+    "group": "loc",
+    "valueEs": "Una preciosa ermita que parece sacada de un cuento, consagrada en 1910 y obra de Jesús Carrasco-Muñoz, contemporáneo de Gaudí.",
+    "valueEn": "A beautiful hermitage that looks straight out of a storybook, consecrated in 1910 and designed by Jesús Carrasco-Muñoz, a contemporary of Gaudí."
+  },
+  {
+    "key": "loc_hermitage_title",
+    "group": "loc",
+    "valueEs": "Ermita de la Virgen del Rosario de Pastores",
+    "valueEn": "Hermitage of the Virgen del Rosario de Pastores"
+  },
+  {
+    "key": "loc_history_kicker",
+    "group": "loc",
+    "valueEs": "La comarca",
+    "valueEn": "The region"
+  },
+  {
+    "key": "loc_history_p1",
+    "group": "loc",
+    "valueEs": "La Ermita de la Virgen del Rosario de Pastores fue consagrada el 16 de noviembre de 1910, diseñada y construida por Jesús Carrasco-Muñoz, contemporáneo de Gaudí.",
+    "valueEn": "The Hermitage of the Virgen del Rosario de Pastores was consecrated on 16 November 1910, designed and built by Jesús Carrasco-Muñoz, a contemporary of Gaudí."
+  },
+  {
+    "key": "loc_history_p2",
+    "group": "loc",
+    "valueEs": "El Castillo de Huerta de Valdecarábanos, construido por la Orden de Calatrava en el siglo XII, recibió fuero en 1204 de manos de Don Martín Martínez, maestre de Salvatierra. Desde su mirador se contempla todo el pueblo y el paisaje que lo rodea.",
+    "valueEn": "Huerta de Valdecarábanos Castle, built by the Order of Calatrava in the 12th century, received its charter in 1204 from Don Martín Martínez, master of Salvatierra. Its viewpoint overlooks the entire village and the surrounding landscape."
+  },
+  {
+    "key": "loc_history_title",
+    "group": "loc",
+    "valueEs": "Descubre la historia cerca de la villa",
+    "valueEn": "Discover history near the villa"
+  },
+  {
+    "key": "loc_intro",
+    "group": "loc",
+    "valueEs": "Villa Durmiente de Cordelia se encuentra en el encantador pueblo de Huerta de Valdecarábanos, un lugar en Castilla-La Mancha donde la tranquilidad es la protagonista y la belleza del paisaje te envuelve desde el primer instante.",
+    "valueEn": "Villa Durmiente de Cordelia is located in the charming village of Huerta de Valdecarábanos, a place in Castilla-La Mancha where tranquillity takes centre stage and the beauty of the landscape surrounds you from the very first moment."
+  },
+  {
+    "key": "loc_kicker",
+    "group": "loc",
+    "valueEs": "Ubicación",
+    "valueEn": "Location"
+  },
+  {
+    "key": "loc_map_title",
+    "group": "loc",
+    "valueEs": "Mapa de ubicación",
+    "valueEn": "Location map"
+  },
+  {
+    "key": "loc_open_maps",
+    "group": "loc",
+    "valueEs": "Abrir en Google Maps",
+    "valueEn": "Open in Google Maps"
+  },
+  {
+    "key": "loc_phone_label",
+    "group": "loc",
+    "valueEs": "Teléfono",
+    "valueEn": "Phone"
+  },
+  {
+    "key": "loc_place_aranjuez",
+    "group": "loc",
+    "valueEs": "Real Sitio y Villa de Aranjuez",
+    "valueEn": "Royal Site and Town of Aranjuez"
+  },
+  {
+    "key": "loc_place_consuegra",
+    "group": "loc",
+    "valueEs": "Consuegra",
+    "valueEn": "Consuegra"
+  },
+  {
+    "key": "loc_place_ermita",
+    "group": "loc",
+    "valueEs": "Ermita Virgen del Rosario de Pastores",
+    "valueEn": "Hermitage of the Virgen del Rosario de Pastores"
+  },
+  {
+    "key": "loc_place_madrid",
+    "group": "loc",
+    "valueEs": "Madrid",
+    "valueEn": "Madrid"
+  },
+  {
+    "key": "loc_place_ocana",
+    "group": "loc",
+    "valueEs": "Ocaña y su Semana Santa",
+    "valueEn": "Ocaña and its Holy Week"
+  },
+  {
+    "key": "loc_place_puy_du_fou",
+    "group": "loc",
+    "valueEs": "Parque temático Puy du Fou",
+    "valueEn": "Puy du Fou theme park"
+  },
+  {
+    "key": "loc_place_tembleque",
+    "group": "loc",
+    "valueEs": "Tembleque",
+    "valueEn": "Tembleque"
+  },
+  {
+    "key": "loc_place_toledo",
+    "group": "loc",
+    "valueEs": "Toledo",
+    "valueEn": "Toledo"
+  },
+  {
+    "key": "loc_place_zoo_koki",
+    "group": "loc",
+    "valueEs": "Zoo Koki",
+    "valueEn": "Zoo Koki"
+  },
+  {
+    "key": "loc_places_title",
+    "group": "loc",
+    "valueEs": "Lugares de interés",
+    "valueEn": "Places of interest"
+  },
+  {
+    "key": "loc_service_emergency",
+    "group": "loc",
+    "valueEs": "Urgencias 24h (a 10 minutos)",
+    "valueEn": "24h emergency care (10 minutes away)"
+  },
+  {
+    "key": "loc_service_health",
+    "group": "loc",
+    "valueEs": "Centro de salud",
+    "valueEn": "Health centre"
+  },
+  {
+    "key": "loc_service_hospital",
+    "group": "loc",
+    "valueEs": "Hospital (a 30 minutos)",
+    "valueEn": "Hospital (30 minutes away)"
+  },
+  {
+    "key": "loc_service_pharmacy",
+    "group": "loc",
+    "valueEs": "Farmacia",
+    "valueEn": "Pharmacy"
+  },
+  {
+    "key": "loc_service_restaurants",
+    "group": "loc",
+    "valueEs": "Bares y restaurantes",
+    "valueEn": "Bars and restaurants"
+  },
+  {
+    "key": "loc_service_shops",
+    "group": "loc",
+    "valueEs": "Tiendas de alimentación",
+    "valueEn": "Food shops"
+  },
+  {
+    "key": "loc_services_title",
+    "group": "loc",
+    "valueEs": "Servicios cerca",
+    "valueEn": "Services nearby"
+  },
+  {
+    "key": "loc_title",
+    "group": "loc",
+    "valueEs": "Dónde estamos",
+    "valueEn": "Find us"
+  },
+  {
+    "key": "login_back",
+    "group": "login",
+    "valueEs": "Volver a la web",
+    "valueEn": "Back to website"
+  },
+  {
+    "key": "login_button",
+    "group": "login",
+    "valueEs": "Entrar",
+    "valueEn": "Sign in"
+  },
+  {
+    "key": "login_connection_error",
+    "group": "login",
+    "valueEs": "Error de conexión. Inténtalo de nuevo.",
+    "valueEn": "Connection error. Please try again."
+  },
+  {
+    "key": "login_email",
+    "group": "login",
+    "valueEs": "Correo electrónico",
+    "valueEn": "Email address"
+  },
+  {
+    "key": "login_error",
+    "group": "login",
+    "valueEs": "Credenciales incorrectas o usuario inactivo.",
+    "valueEn": "Incorrect credentials or inactive user."
+  },
+  {
+    "key": "login_password",
+    "group": "login",
+    "valueEs": "Contraseña",
+    "valueEn": "Password"
+  },
+  {
+    "key": "login_subtitle",
+    "group": "login",
+    "valueEs": "Accede con tus credenciales.",
+    "valueEn": "Sign in with your credentials."
+  },
+  {
+    "key": "login_title",
+    "group": "login",
+    "valueEs": "Iniciar sesión",
+    "valueEn": "Sign in"
+  },
+  {
+    "key": "media_alt_en",
+    "group": "media",
+    "valueEs": "Texto alternativo (EN)",
+    "valueEn": "Alt text (EN)"
+  },
+  {
+    "key": "media_alt_es",
+    "group": "media",
+    "valueEs": "Texto alternativo (ES)",
+    "valueEn": "Alt text (ES)"
+  },
+  {
+    "key": "media_collection",
+    "group": "media",
+    "valueEs": "Colección",
+    "valueEn": "Collection"
+  },
+  {
+    "key": "media_collection_gallery",
+    "group": "media",
+    "valueEs": "Galería",
+    "valueEn": "Gallery"
+  },
+  {
+    "key": "media_collection_home_hero",
+    "group": "media",
+    "valueEs": "Portada",
+    "valueEn": "Hero"
+  },
+  {
+    "key": "media_collection_location",
+    "group": "media",
+    "valueEs": "Ubicación",
+    "valueEn": "Location"
+  },
+  {
+    "key": "media_collection_villa",
+    "group": "media",
+    "valueEs": "Villa",
+    "valueEn": "Villa"
+  },
+  {
+    "key": "media_delete",
+    "group": "media",
+    "valueEs": "Eliminar",
+    "valueEn": "Delete"
+  },
+  {
+    "key": "media_deleted",
+    "group": "media",
+    "valueEs": "Imagen eliminada.",
+    "valueEn": "Image deleted."
+  },
+  {
+    "key": "media_desc",
+    "group": "media",
+    "valueEs": "Sube y gestiona las imágenes de la galería, la villa y la portada.",
+    "valueEn": "Upload and manage gallery, villa and hero images."
+  },
+  {
+    "key": "media_empty",
+    "group": "media",
+    "valueEs": "No hay imágenes en esta colección.",
+    "valueEn": "There are no images in this collection."
+  },
+  {
+    "key": "media_file",
+    "group": "media",
+    "valueEs": "Archivo",
+    "valueEn": "File"
+  },
+  {
+    "key": "media_saved",
+    "group": "media",
+    "valueEs": "Imagen actualizada.",
+    "valueEn": "Image updated."
+  },
+  {
+    "key": "media_title",
+    "group": "media",
+    "valueEs": "Multimedia",
+    "valueEn": "Media"
+  },
+  {
+    "key": "media_upload",
+    "group": "media",
+    "valueEs": "Subir imagen",
+    "valueEn": "Upload image"
+  },
+  {
+    "key": "menu_label",
+    "group": "nav",
+    "valueEs": "Abrir menú",
+    "valueEn": "Open menu"
+  },
+  {
+    "key": "meta_description",
+    "group": "home",
+    "valueEs": "Villa Durmiente de Cordelia: casa rural de arquitectura contemporánea en Huerta de Valdecarábanos, Toledo. Reserva directamente en la web.",
+    "valueEn": "Villa Durmiente de Cordelia: contemporary rural house in Huerta de Valdecarábanos, Toledo. Book directly on our website."
+  },
+  {
+    "key": "modal_subtitle",
+    "group": "modal",
+    "valueEs": "Villa Durmiente de Cordelia",
+    "valueEn": "Villa Durmiente de Cordelia"
+  },
+  {
+    "key": "modal_title",
+    "group": "modal",
+    "valueEs": "Reservar Villa Completa",
+    "valueEn": "Book Full Villa"
+  },
+  {
+    "key": "nav_account",
+    "group": "nav",
+    "valueEs": "Mi cuenta",
+    "valueEn": "My account"
+  },
+  {
+    "key": "nav_cabins",
+    "group": "nav",
+    "valueEs": "Reservas",
+    "valueEn": "Bookings"
+  },
+  {
+    "key": "nav_contact",
+    "group": "nav",
+    "valueEs": "Contacto",
+    "valueEn": "Contact"
+  },
+  {
+    "key": "nav_contacto",
+    "group": "nav",
+    "valueEs": "Contacto",
+    "valueEn": "Contact"
+  },
+  {
+    "key": "nav_donde_estamos",
+    "group": "nav",
+    "valueEs": "Dónde estamos",
+    "valueEn": "Where we are"
+  },
+  {
+    "key": "nav_experience",
+    "group": "nav",
+    "valueEs": "Tarifas",
+    "valueEn": "Rates"
+  },
+  {
+    "key": "nav_galeria",
+    "group": "nav",
+    "valueEs": "Galería",
+    "valueEn": "Gallery"
+  },
+  {
+    "key": "nav_gallery",
+    "group": "nav",
+    "valueEs": "Galería",
+    "valueEn": "Gallery"
+  },
+  {
+    "key": "nav_inicio",
+    "group": "nav",
+    "valueEs": "Inicio",
+    "valueEn": "Home"
+  },
+  {
+    "key": "nav_location",
+    "group": "nav",
+    "valueEs": "Dónde estamos",
+    "valueEn": "Find us"
+  },
+  {
+    "key": "nav_login",
+    "group": "nav",
+    "valueEs": "Iniciar sesión",
+    "valueEn": "Sign in"
+  },
+  {
+    "key": "nav_normas",
+    "group": "nav",
+    "valueEs": "Normas",
+    "valueEn": "Rules"
+  },
+  {
+    "key": "nav_panel",
+    "group": "nav",
+    "valueEs": "Panel",
+    "valueEn": "Dashboard"
+  },
+  {
+    "key": "nav_resenas",
+    "group": "nav",
+    "valueEs": "Reseñas",
+    "valueEn": "Reviews"
+  },
+  {
+    "key": "nav_reservas",
+    "group": "nav",
+    "valueEs": "Reservas",
+    "valueEn": "Reservations"
+  },
+  {
+    "key": "nav_reviews",
+    "group": "nav",
+    "valueEs": "Reseñas",
+    "valueEn": "Reviews"
+  },
+  {
+    "key": "nav_rules",
+    "group": "nav",
+    "valueEs": "Normas",
+    "valueEn": "Rules"
+  },
+  {
+    "key": "no_data",
+    "group": "no",
+    "valueEs": "—",
+    "valueEn": "—"
+  },
+  {
+    "key": "owner_hint",
+    "group": "owner",
+    "valueEs": "Como propietario puedes acceder a las secciones que el administrador haya activado para tu cuenta.",
+    "valueEn": "As an owner you can access the sections the administrator has enabled for your account."
+  },
+  {
+    "key": "parking_en",
+    "group": "features",
+    "valueEs": "Private parking",
+    "valueEn": "Private parking"
+  },
+  {
+    "key": "parking_es",
+    "group": "features",
+    "valueEs": "Parking privado",
+    "valueEn": "Private parking"
+  },
+  {
+    "key": "password_confirm",
+    "group": "account",
+    "valueEs": "Confirmar nueva contraseña",
+    "valueEn": "Confirm new password"
+  },
+  {
+    "key": "password_current",
+    "group": "account",
+    "valueEs": "Contraseña actual",
+    "valueEn": "Current password"
+  },
+  {
+    "key": "password_desc",
+    "group": "account",
+    "valueEs": "Actualiza la contraseña con la que accedes al sitio.",
+    "valueEn": "Update the password you use to sign in."
+  },
+  {
+    "key": "password_error",
+    "group": "account",
+    "valueEs": "No se pudo cambiar la contraseña.",
+    "valueEn": "Could not change the password."
+  },
+  {
+    "key": "password_invalid",
+    "group": "account",
+    "valueEs": "La contraseña actual no es correcta.",
+    "valueEn": "Current password is incorrect."
+  },
+  {
+    "key": "password_min",
+    "group": "account",
+    "valueEs": "La nueva contraseña debe tener al menos 8 caracteres.",
+    "valueEn": "New password must be at least 8 characters."
+  },
+  {
+    "key": "password_mismatch",
+    "group": "account",
+    "valueEs": "Las contraseñas no coinciden.",
+    "valueEn": "Passwords do not match."
+  },
+  {
+    "key": "password_new",
+    "group": "account",
+    "valueEs": "Nueva contraseña",
+    "valueEn": "New password"
+  },
+  {
+    "key": "password_required",
+    "group": "account",
+    "valueEs": "Introduce tu contraseña actual.",
+    "valueEn": "Enter your current password."
+  },
+  {
+    "key": "password_saving",
+    "group": "account",
+    "valueEs": "Guardando…",
+    "valueEn": "Saving…"
+  },
+  {
+    "key": "password_submit",
+    "group": "account",
+    "valueEs": "Guardar contraseña",
+    "valueEn": "Save password"
+  },
+  {
+    "key": "password_success",
+    "group": "account",
+    "valueEs": "Contraseña actualizada correctamente.",
+    "valueEn": "Password updated successfully."
+  },
+  {
+    "key": "password_title",
+    "group": "account",
+    "valueEs": "Cambiar contraseña",
+    "valueEn": "Change password"
+  },
+  {
+    "key": "payment_cancelled",
+    "group": "payment",
+    "valueEs": "El pago se ha cancelado. La reserva no se ha confirmado y las fechas se liberarán en unos minutos.",
+    "valueEn": "Payment was cancelled. The booking has not been confirmed and the dates will be released shortly."
+  },
+  {
+    "key": "payment_error",
+    "group": "payment",
+    "valueEs": "No se pudo iniciar el pago. Inténtalo de nuevo.",
+    "valueEn": "Could not start the payment. Please try again."
+  },
+  {
+    "key": "payment_pending",
+    "group": "payment",
+    "valueEs": "Hemos recibido tu pago. Estamos confirmando la reserva.",
+    "valueEn": "We have received your payment. We are confirming your booking."
+  },
+  {
+    "key": "payment_redirecting",
+    "group": "payment",
+    "valueEs": "Te estamos redirigiendo al pago seguro…",
+    "valueEn": "Redirecting you to secure payment…"
+  },
+  {
+    "key": "payment_status_expired",
+    "group": "payment",
+    "valueEs": "Pago expirado",
+    "valueEn": "Payment expired"
+  },
+  {
+    "key": "payment_status_failed",
+    "group": "payment",
+    "valueEs": "Pago fallido",
+    "valueEn": "Payment failed"
+  },
+  {
+    "key": "payment_status_paid",
+    "group": "payment",
+    "valueEs": "Señal pagada",
+    "valueEn": "Deposit paid"
+  },
+  {
+    "key": "payment_status_refunded",
+    "group": "payment",
+    "valueEs": "Señal reembolsada",
+    "valueEn": "Deposit refunded"
+  },
+  {
+    "key": "payment_status_unpaid",
+    "group": "payment",
+    "valueEs": "Señal pendiente",
+    "valueEn": "Deposit pending"
+  },
+  {
+    "key": "payment_success",
+    "group": "payment",
+    "valueEs": "Hemos recibido la señal. Tu reserva queda confirmada.",
+    "valueEn": "We have received your deposit. Your booking is confirmed."
+  },
+  {
+    "key": "per_night",
+    "group": "per",
+    "valueEs": "por noche",
+    "valueEn": "per night"
+  },
+  {
+    "key": "permissions_active",
+    "group": "permissions",
+    "valueEs": "Cuenta activa",
+    "valueEn": "Active account"
+  },
+  {
+    "key": "permissions_desc",
+    "group": "permissions",
+    "valueEs": "Activa las secciones del panel a las que puede acceder cada propietario.",
+    "valueEn": "Choose which panel sections each owner can access."
+  },
+  {
+    "key": "permissions_empty",
+    "group": "permissions",
+    "valueEs": "No hay usuarios con rol propietario.",
+    "valueEn": "There are no users with the owner role."
+  },
+  {
+    "key": "permissions_global_warning",
+    "group": "permissions",
+    "valueEs": "Textos, Apariencia, Reseñas y Multimedia afectan a todo el sitio, no solo a la villa del propietario.",
+    "valueEn": "Texts, Appearance, Reviews and Media affect the whole site, not only the owner's villa."
+  },
+  {
+    "key": "permissions_inactive",
+    "group": "permissions",
+    "valueEs": "Cuenta desactivada",
+    "valueEn": "Inactive account"
+  },
+  {
+    "key": "permissions_owner",
+    "group": "permissions",
+    "valueEs": "Propietario",
+    "valueEn": "Owner"
+  },
+  {
+    "key": "permissions_saved",
+    "group": "permissions",
+    "valueEs": "Permisos guardados.",
+    "valueEn": "Permissions saved."
+  },
+  {
+    "key": "permissions_title",
+    "group": "permissions",
+    "valueEs": "Permisos de propietarios",
+    "valueEn": "Owner permissions"
+  },
+  {
+    "key": "philosophy_subtitle",
+    "group": "philosophy",
+    "valueEs": "Arquitectura y Paisaje",
+    "valueEn": "Architecture & Landscape"
+  },
+  {
+    "key": "piscina_en",
+    "group": "features",
+    "valueEs": "Outdoor pool",
+    "valueEn": "Outdoor pool"
+  },
+  {
+    "key": "piscina_es",
+    "group": "features",
+    "valueEs": "Piscina exterior",
+    "valueEn": "Outdoor pool"
+  },
+  {
+    "key": "placeholder_email",
+    "group": "placeholder",
+    "valueEs": "elena@example.com",
+    "valueEn": "elena@example.com"
+  },
+  {
+    "key": "placeholder_name",
+    "group": "placeholder",
+    "valueEs": "Ej. Elena Martínez",
+    "valueEn": "e.g. Elena Martinez"
+  },
+  {
+    "key": "placeholder_notes",
+    "group": "placeholder",
+    "valueEs": "Cuéntanos qué necesitas en tu estancia o preséntate a los anfitriones",
+    "valueEn": "Tell us what you need during your stay or introduce yourself to the hosts"
+  },
+  {
+    "key": "pricing_actions",
+    "group": "pricing",
+    "valueEs": "Acciones",
+    "valueEn": "Actions"
+  },
+  {
+    "key": "pricing_active",
+    "group": "pricing",
+    "valueEs": "Activa",
+    "valueEn": "Active"
+  },
+  {
+    "key": "pricing_add",
+    "group": "pricing",
+    "valueEs": "Añadir temporada",
+    "valueEn": "Add season"
+  },
+  {
+    "key": "pricing_base",
+    "group": "pricing",
+    "valueEs": "Precio base por noche",
+    "valueEn": "Base price per night"
+  },
+  {
+    "key": "pricing_base_hint",
+    "group": "pricing",
+    "valueEs": "Se aplica a las noches que no caen en ninguna temporada.",
+    "valueEn": "Applies to nights outside any season."
+  },
+  {
+    "key": "pricing_cancel",
+    "group": "pricing",
+    "valueEs": "Cancelar",
+    "valueEn": "Cancel"
+  },
+  {
+    "key": "pricing_delete",
+    "group": "pricing",
+    "valueEs": "Eliminar",
+    "valueEn": "Delete"
+  },
+  {
+    "key": "pricing_desc",
+    "group": "pricing",
+    "valueEs": "Define el precio base y las temporadas de la villa. Cada noche se calcula automáticamente.",
+    "valueEn": "Set the base price and seasons for the villa. Each night is calculated automatically."
+  },
+  {
+    "key": "pricing_edit",
+    "group": "pricing",
+    "valueEs": "Editar temporada",
+    "valueEn": "Edit season"
+  },
+  {
+    "key": "pricing_end",
+    "group": "pricing",
+    "valueEs": "Fin",
+    "valueEn": "End"
+  },
+  {
+    "key": "pricing_invalid",
+    "group": "pricing",
+    "valueEs": "Revisa las fechas y el precio.",
+    "valueEn": "Check the dates and price."
+  },
+  {
+    "key": "pricing_loading",
+    "group": "pricing",
+    "valueEs": "Cargando precios…",
+    "valueEn": "Loading prices…"
+  },
+  {
+    "key": "pricing_min_nights",
+    "group": "pricing",
+    "valueEs": "Noches mínimas",
+    "valueEn": "Minimum nights"
+  },
+  {
+    "key": "pricing_name",
+    "group": "pricing",
+    "valueEs": "Nombre de la temporada",
+    "valueEn": "Season name"
+  },
+  {
+    "key": "pricing_no_villa",
+    "group": "pricing",
+    "valueEs": "No tienes ninguna villa asignada.",
+    "valueEn": "You have no assigned villa."
+  },
+  {
+    "key": "pricing_none",
+    "group": "pricing",
+    "valueEs": "No hay temporadas definidas.",
+    "valueEn": "No seasons defined."
+  },
+  {
+    "key": "pricing_overlap",
+    "group": "pricing",
+    "valueEs": "La temporada se solapa con otra existente.",
+    "valueEn": "The season overlaps with an existing one."
+  },
+  {
+    "key": "pricing_price",
+    "group": "pricing",
+    "valueEs": "Precio por noche",
+    "valueEn": "Price per night"
+  },
+  {
+    "key": "pricing_priority",
+    "group": "pricing",
+    "valueEs": "Prioridad",
+    "valueEn": "Priority"
+  },
+  {
+    "key": "pricing_quote_breakdown",
+    "group": "pricing",
+    "valueEs": "Desglose por noche",
+    "valueEn": "Nightly breakdown"
+  },
+  {
+    "key": "pricing_quote_button",
+    "group": "pricing",
+    "valueEs": "Calcular",
+    "valueEn": "Calcular"
+  },
+  {
+    "key": "pricing_quote_checkin",
+    "group": "pricing",
+    "valueEs": "Entrada",
+    "valueEn": "Entrada"
+  },
+  {
+    "key": "pricing_quote_checkout",
+    "group": "pricing",
+    "valueEs": "Salida",
+    "valueEn": "Salida"
+  },
+  {
+    "key": "pricing_quote_guests",
+    "group": "pricing",
+    "valueEs": "Huéspedes",
+    "valueEn": "Guests"
+  },
+  {
+    "key": "pricing_quote_min",
+    "group": "pricing",
+    "valueEs": "Noches mínimas",
+    "valueEn": "Minimum nights"
+  },
+  {
+    "key": "pricing_quote_nights",
+    "group": "pricing",
+    "valueEs": "noches",
+    "valueEn": "nights"
+  },
+  {
+    "key": "pricing_quote_title",
+    "group": "pricing",
+    "valueEs": "Simulador de presupuesto",
+    "valueEn": "Budget simulator"
+  },
+  {
+    "key": "pricing_quote_total",
+    "group": "pricing",
+    "valueEs": "Total",
+    "valueEn": "Total"
+  },
+  {
+    "key": "pricing_quote_unavailable",
+    "group": "pricing",
+    "valueEs": "Esas fechas no están disponibles.",
+    "valueEn": "Those dates are not available."
+  },
+  {
+    "key": "pricing_save",
+    "group": "pricing",
+    "valueEs": "Guardar cambios",
+    "valueEn": "Save changes"
+  },
+  {
+    "key": "pricing_saved",
+    "group": "pricing",
+    "valueEs": "Precios guardados.",
+    "valueEn": "Prices saved."
+  },
+  {
+    "key": "pricing_season",
+    "group": "pricing",
+    "valueEs": "Temporada",
+    "valueEn": "Season"
+  },
+  {
+    "key": "pricing_start",
+    "group": "pricing",
+    "valueEs": "Inicio",
+    "valueEn": "Start"
+  },
+  {
+    "key": "pricing_title",
+    "group": "pricing",
+    "valueEs": "Precios y temporadas",
+    "valueEn": "Rates and seasons"
+  },
+  {
+    "key": "privacidad",
+    "group": "legal",
+    "valueEs": "Privacidad",
+    "valueEn": "Privacy"
+  },
+  {
+    "key": "rates_book_rooms",
+    "group": "pricing",
+    "valueEs": "Reservar por habitaciones",
+    "valueEn": "Book by rooms"
+  },
+  {
+    "key": "rates_book_whole",
+    "group": "pricing",
+    "valueEs": "Reservar villa completa",
+    "valueEn": "Book the whole villa"
+  },
+  {
+    "key": "rates_by_rooms",
+    "group": "pricing",
+    "valueEs": "Por habitaciones",
+    "valueEn": "By rooms"
+  },
+  {
+    "key": "rates_by_rooms_desc",
+    "group": "pricing",
+    "valueEs": "Reserva 1, 2 o 3 habitaciones y comparte las zonas comunes con otros huéspedes.",
+    "valueEn": "Book 1, 2 or 3 bedrooms and share the common areas with other guests."
+  },
+  {
+    "key": "rates_by_rooms_title",
+    "group": "pricing",
+    "valueEs": "Solo las habitaciones que necesites",
+    "valueEn": "Only the rooms you need"
+  },
+  {
+    "key": "rates_choose",
+    "group": "pricing",
+    "valueEs": "Elige cómo alojarte",
+    "valueEn": "Choose how to stay"
+  },
+  {
+    "key": "rates_dates",
+    "group": "pricing",
+    "valueEs": "Fechas",
+    "valueEn": "Dates"
+  },
+  {
+    "key": "rates_deposit",
+    "group": "pricing",
+    "valueEs": "Abono de reserva",
+    "valueEn": "Booking deposit"
+  },
+  {
+    "key": "rates_deposit_desc",
+    "group": "pricing",
+    "valueEs": "Se abona al confirmar, sobre el total de la estancia.",
+    "valueEn": "Paid on confirmation, as a share of the total."
+  },
+  {
+    "key": "rates_good_to_know",
+    "group": "pricing",
+    "valueEs": "Bueno saberlo",
+    "valueEn": "Good to know"
+  },
+  {
+    "key": "rates_guests",
+    "group": "pricing",
+    "valueEs": "huéspedes",
+    "valueEn": "guests"
+  },
+  {
+    "key": "rates_intro",
+    "group": "pricing",
+    "valueEs": "La misma casa, dos formas de reservar: la villa completa para grupos o solo las habitaciones que necesites. El precio es por noche y cambia según la temporada.",
+    "valueEn": "The same house, two ways to book: the whole villa for groups or just the rooms you need. Prices are per night and vary by season."
+  },
+  {
+    "key": "rates_min_nights_label",
+    "group": "pricing",
+    "valueEs": "Estancia mínima",
+    "valueEn": "Minimum stay"
+  },
+  {
+    "key": "rates_min_stay_desc",
+    "group": "pricing",
+    "valueEs": "La reserva debe ser de al menos estas noches.",
+    "valueEn": "The booking must be for at least this many nights."
+  },
+  {
+    "key": "rates_nightly_price",
+    "group": "pricing",
+    "valueEs": "Precio por noche",
+    "valueEn": "Nightly price"
+  },
+  {
+    "key": "rates_nights",
+    "group": "pricing",
+    "valueEs": "noches",
+    "valueEn": "nights"
+  },
+  {
+    "key": "rates_no_seasons",
+    "group": "pricing",
+    "valueEs": "No hay temporadas definidas: se aplica el precio base todo el año.",
+    "valueEn": "No seasons are defined: the base rate applies all year."
+  },
+  {
+    "key": "rates_of_total",
+    "group": "pricing",
+    "valueEs": "del total",
+    "valueEn": "of the total"
+  },
+  {
+    "key": "rates_per_night_desc",
+    "group": "pricing",
+    "valueEs": "El precio se calcula por noche; las temporadas pueden aplicar una tarifa distinta.",
+    "valueEn": "The price is calculated per night; seasons may apply a different rate."
+  },
+  {
+    "key": "rates_per_night_note",
+    "group": "pricing",
+    "valueEs": "Según temporada",
+    "valueEn": "Varies by season"
+  },
+  {
+    "key": "rates_room_1",
+    "group": "pricing",
+    "valueEs": "1 habitación",
+    "valueEn": "1 bedroom"
+  },
+  {
+    "key": "rates_room_1_short",
+    "group": "pricing",
+    "valueEs": "1 hab.",
+    "valueEn": "1 bed."
+  },
+  {
+    "key": "rates_room_2",
+    "group": "pricing",
+    "valueEs": "2 habitaciones",
+    "valueEn": "2 bedrooms"
+  },
+  {
+    "key": "rates_room_2_short",
+    "group": "pricing",
+    "valueEs": "2 hab.",
+    "valueEn": "2 beds."
+  },
+  {
+    "key": "rates_room_3",
+    "group": "pricing",
+    "valueEs": "3 habitaciones",
+    "valueEn": "3 bedrooms"
+  },
+  {
+    "key": "rates_room_3_short",
+    "group": "pricing",
+    "valueEs": "3 hab.",
+    "valueEn": "3 beds."
+  },
+  {
+    "key": "rates_room_tier_note",
+    "group": "pricing",
+    "valueEs": "La tarifa de 4 habitaciones es la villa completa.",
+    "valueEn": "The 4-bedroom rate is the whole villa."
+  },
+  {
+    "key": "rates_season_note",
+    "group": "pricing",
+    "valueEs": "Si una temporada no tiene precio por habitación, se aplica la parte proporcional de la tarifa de villa completa.",
+    "valueEn": "If a season has no room price, the proportional share of the whole-villa rate applies."
+  },
+  {
+    "key": "rates_seasons_desc",
+    "group": "pricing",
+    "valueEs": "Estas son las tarifas vigentes. Las noches fuera de temporada se cobran al precio base.",
+    "valueEn": "These are the current rates. Nights outside a season are charged at the base rate."
+  },
+  {
+    "key": "rates_seasons_title",
+    "group": "pricing",
+    "valueEs": "Temporadas y precios por noche",
+    "valueEn": "Seasons and nightly prices"
+  },
+  {
+    "key": "rates_up_to",
+    "group": "pricing",
+    "valueEs": "Hasta",
+    "valueEn": "Up to"
+  },
+  {
+    "key": "rates_whole_house",
+    "group": "pricing",
+    "valueEs": "Villa completa",
+    "valueEn": "Whole villa"
+  },
+  {
+    "key": "rates_whole_house_desc",
+    "group": "pricing",
+    "valueEs": "Uso exclusivo de la vivienda, sus 4 habitaciones y todas las zonas comunes.",
+    "valueEn": "Exclusive use of the house, its 4 bedrooms and all shared spaces."
+  },
+  {
+    "key": "rates_whole_house_note",
+    "group": "pricing",
+    "valueEs": "Precio base. Consulta la tabla de temporadas para tus fechas.",
+    "valueEn": "Base rate. Check the seasons table for your dates."
+  },
+  {
+    "key": "rates_whole_house_short",
+    "group": "pricing",
+    "valueEs": "Villa completa",
+    "valueEn": "Whole villa"
+  },
+  {
+    "key": "rates_whole_house_title",
+    "group": "pricing",
+    "valueEs": "Toda la casa para ti",
+    "valueEn": "The whole house to yourself"
+  },
+  {
+    "key": "register_button",
+    "group": "login",
+    "valueEs": "Registrarse",
+    "valueEn": "Sign up"
+  },
+  {
+    "key": "register_confirm",
+    "group": "login",
+    "valueEs": "Confirmar contraseña",
+    "valueEn": "Confirm password"
+  },
+  {
+    "key": "register_error",
+    "group": "login",
+    "valueEs": "No se pudo crear la cuenta. El correo puede estar en uso.",
+    "valueEn": "Could not create account. Email may already be in use."
+  },
+  {
+    "key": "register_link",
+    "group": "login",
+    "valueEs": "Crear cuenta",
+    "valueEn": "Create account"
+  },
+  {
+    "key": "register_name",
+    "group": "login",
+    "valueEs": "Nombre",
+    "valueEn": "Name"
+  },
+  {
+    "key": "register_password_mismatch",
+    "group": "login",
+    "valueEs": "Las contraseñas no coinciden.",
+    "valueEn": "Passwords do not match."
+  },
+  {
+    "key": "register_subtitle",
+    "group": "login",
+    "valueEs": "Regístrate para gestionar tus reservas.",
+    "valueEn": "Sign up to manage your bookings."
+  },
+  {
+    "key": "register_title",
+    "group": "login",
+    "valueEs": "Crear cuenta",
+    "valueEn": "Create account"
+  },
+  {
+    "key": "reset_defaults",
+    "group": "reset",
+    "valueEs": "Restablecer valores",
+    "valueEn": "Reset to defaults"
+  },
+  {
+    "key": "reviews_add_btn",
+    "group": "reviews",
+    "valueEs": "Añadir reseña",
+    "valueEn": "Add review"
+  },
+  {
+    "key": "reviews_add_title",
+    "group": "reviews",
+    "valueEs": "Añadir reseña",
+    "valueEn": "Add review"
+  },
+  {
+    "key": "reviews_avg_label",
+    "group": "reviews",
+    "valueEs": "Valoración media",
+    "valueEn": "Average rating"
+  },
+  {
+    "key": "reviews_based_on",
+    "group": "reviews",
+    "valueEs": "basada en",
+    "valueEn": "based on"
+  },
+  {
+    "key": "reviews_client_desc",
+    "group": "reviews",
+    "valueEs": "Comparte tu experiencia tras tu estancia.",
+    "valueEn": "Share your experience after your stay."
+  },
+  {
+    "key": "reviews_client_error",
+    "group": "reviews",
+    "valueEs": "No se pudo enviar la reseña.",
+    "valueEn": "Could not send the review."
+  },
+  {
+    "key": "reviews_client_login",
+    "group": "reviews",
+    "valueEs": "Inicia sesión como cliente para dejar una reseña.",
+    "valueEn": "Sign in as a client to leave a review."
+  },
+  {
+    "key": "reviews_client_pending",
+    "group": "reviews",
+    "valueEs": "Tu reseña se publicará tras ser revisada.",
+    "valueEn": "Your review will be published after moderation."
+  },
+  {
+    "key": "reviews_client_submit",
+    "group": "reviews",
+    "valueEs": "Enviar reseña",
+    "valueEn": "Send review"
+  },
+  {
+    "key": "reviews_client_success",
+    "group": "reviews",
+    "valueEs": "Reseña enviada. ¡Gracias!",
+    "valueEn": "Review sent. Thank you!"
+  },
+  {
+    "key": "reviews_client_text",
+    "group": "reviews",
+    "valueEs": "Escribe tu reseña...",
+    "valueEn": "Write your review..."
+  },
+  {
+    "key": "reviews_client_title",
+    "group": "reviews",
+    "valueEs": "Deja tu reseña",
+    "valueEn": "Leave a review"
+  },
+  {
+    "key": "reviews_delete",
+    "group": "reviews",
+    "valueEs": "Eliminar",
+    "valueEn": "Delete"
+  },
+  {
+    "key": "reviews_empty",
+    "group": "reviews",
+    "valueEs": "Todavía no hay reseñas publicadas.",
+    "valueEn": "No reviews published yet."
+  },
+  {
+    "key": "reviews_field_author",
+    "group": "reviews",
+    "valueEs": "Autor",
+    "valueEn": "Author"
+  },
+  {
+    "key": "reviews_field_date",
+    "group": "reviews",
+    "valueEs": "Fecha",
+    "valueEn": "Date"
+  },
+  {
+    "key": "reviews_field_email",
+    "group": "reviews",
+    "valueEs": "Correo electrónico",
+    "valueEn": "Email address"
+  },
+  {
+    "key": "reviews_field_lang",
+    "group": "reviews",
+    "valueEs": "Idioma",
+    "valueEn": "Language"
+  },
+  {
+    "key": "reviews_field_last_name",
+    "group": "reviews",
+    "valueEs": "Apellidos",
+    "valueEn": "Last name"
+  },
+  {
+    "key": "reviews_field_published",
+    "group": "reviews",
+    "valueEs": "Publicada",
+    "valueEn": "Published"
+  },
+  {
+    "key": "reviews_field_rating",
+    "group": "reviews",
+    "valueEs": "Puntuación",
+    "valueEn": "Rating"
+  },
+  {
+    "key": "reviews_field_source",
+    "group": "reviews",
+    "valueEs": "Fuente",
+    "valueEn": "Source"
+  },
+  {
+    "key": "reviews_field_text",
+    "group": "reviews",
+    "valueEs": "Texto",
+    "valueEn": "Text"
+  },
+  {
+    "key": "reviews_hide",
+    "group": "reviews",
+    "valueEs": "Ocultar",
+    "valueEn": "Hide"
+  },
+  {
+    "key": "reviews_home_kicker",
+    "group": "reviews",
+    "valueEs": "Huéspedes",
+    "valueEn": "Guests"
+  },
+  {
+    "key": "reviews_home_title",
+    "group": "reviews",
+    "valueEs": "Lo que opinan de nosotros",
+    "valueEn": "What they say about us"
+  },
+  {
+    "key": "reviews_import_btn",
+    "group": "reviews",
+    "valueEs": "Importar",
+    "valueEn": "Import"
+  },
+  {
+    "key": "reviews_import_error",
+    "group": "reviews",
+    "valueEs": "No se pudieron importar las reseñas.",
+    "valueEn": "Could not import reviews."
+  },
+  {
+    "key": "reviews_import_hint",
+    "group": "reviews",
+    "valueEs": "Formato: source,author,rating,date,lang,text,published. Una reseña por línea. La cabecera es opcional.",
+    "valueEn": "Format: source,author,rating,date,lang,text,published (or the full variant with author_last and author_email). One review per line. Header optional."
+  },
+  {
+    "key": "reviews_import_ok",
+    "group": "reviews",
+    "valueEs": "reseñas importadas",
+    "valueEn": "reviews imported"
+  },
+  {
+    "key": "reviews_import_title",
+    "group": "reviews",
+    "valueEs": "Importar CSV",
+    "valueEn": "Import CSV"
+  },
+  {
+    "key": "reviews_lang_en",
+    "group": "reviews",
+    "valueEs": "Inglés",
+    "valueEn": "English"
+  },
+  {
+    "key": "reviews_lang_es",
+    "group": "reviews",
+    "valueEs": "Español",
+    "valueEn": "Spanish"
+  },
+  {
+    "key": "reviews_list_title",
+    "group": "reviews",
+    "valueEs": "Reseñas registradas",
+    "valueEn": "Registered reviews"
+  },
+  {
+    "key": "reviews_none",
+    "group": "reviews",
+    "valueEs": "No hay reseñas.",
+    "valueEn": "No reviews."
+  },
+  {
+    "key": "reviews_page_desc",
+    "group": "reviews",
+    "valueEs": "Lo que dicen nuestros huéspedes tras su estancia en Villa Durmiente de Cordelia.",
+    "valueEn": "What our guests say after their stay at Villa Durmiente de Cordelia."
+  },
+  {
+    "key": "reviews_page_kicker",
+    "group": "reviews",
+    "valueEs": "Opiniones reales",
+    "valueEn": "Real opinions"
+  },
+  {
+    "key": "reviews_page_title",
+    "group": "reviews",
+    "valueEs": "Reseñas",
+    "valueEn": "Reviews"
+  },
+  {
+    "key": "reviews_reviews",
+    "group": "reviews",
+    "valueEs": "reseñas",
+    "valueEn": "reviews"
+  },
+  {
+    "key": "reviews_show",
+    "group": "reviews",
+    "valueEs": "Publicar",
+    "valueEn": "Publish"
+  },
+  {
+    "key": "reviews_stars",
+    "group": "reviews",
+    "valueEs": "estrellas",
+    "valueEn": "stars"
+  },
+  {
+    "key": "reviews_view_all",
+    "group": "reviews",
+    "valueEs": "Ver todas las reseñas",
+    "valueEn": "View all reviews"
+  },
+  {
+    "key": "role_admin",
+    "group": "role",
+    "valueEs": "Administrador",
+    "valueEn": "Administrador"
+  },
+  {
+    "key": "role_client",
+    "group": "role",
+    "valueEs": "Cliente",
+    "valueEn": "Cliente"
+  },
+  {
+    "key": "role_owner",
+    "group": "role",
+    "valueEs": "Propietario",
+    "valueEn": "Propietario"
+  },
+  {
+    "key": "rooms_abbr",
+    "group": "booking",
+    "valueEs": "hab.",
+    "valueEn": "rooms"
+  },
+  {
+    "key": "ropa_cama_en",
+    "group": "features",
+    "valueEs": "Bed linens and towels",
+    "valueEn": "Bed linens and towels"
+  },
+  {
+    "key": "ropa_cama_es",
+    "group": "features",
+    "valueEs": "Ropa de cama y toallas",
+    "valueEn": "Bed linens and towels"
+  },
+  {
+    "key": "rules_areas_desc",
+    "group": "rules",
+    "valueEs": "La casa tiene piscina, barbacoa de gas, chimenea (servicio según temporada), sala de juegos para niños y billar para mayores.",
+    "valueEn": "The house has a swimming pool, gas barbecue, fireplace (service depending on the season), children's playroom and a billiards table for adults."
+  },
+  {
+    "key": "rules_areas_title",
+    "group": "rules",
+    "valueEs": "Zonas y servicios",
+    "valueEn": "Spaces and services"
+  },
+  {
+    "key": "rules_coexistence_cot",
+    "group": "rules",
+    "valueEs": "Disponemos de cuna y trona si fuera necesario.",
+    "valueEn": "A cot and high chair are available if needed."
+  },
+  {
+    "key": "rules_coexistence_pets",
+    "group": "rules",
+    "valueEs": "No se aceptan mascotas.",
+    "valueEn": "Pets are not allowed."
+  },
+  {
+    "key": "rules_coexistence_smoking",
+    "group": "rules",
+    "valueEs": "Está prohibido fumar dentro de la casa.",
+    "valueEn": "Smoking is not allowed inside the house."
+  },
+  {
+    "key": "rules_coexistence_title",
+    "group": "rules",
+    "valueEs": "Convivencia",
+    "valueEn": "House etiquette"
+  },
+  {
+    "key": "rules_courtesy_desc",
+    "group": "rules",
+    "valueEs": "Dejamos como cortesía café, azúcar, sal, vinagre, papel de cocina y algunas especias básicas, además de champú y gel.",
+    "valueEn": "As a courtesy, we provide coffee, sugar, salt, vinegar, kitchen paper and some basic spices, as well as shampoo and shower gel."
+  },
+  {
+    "key": "rules_courtesy_title",
+    "group": "rules",
+    "valueEs": "Detalles de cortesía",
+    "valueEn": "Welcome essentials"
+  },
+  {
+    "key": "rules_energy_desc",
+    "group": "rules",
+    "valueEs": "Villa Durmiente funciona con energía solar y la electricidad disponible es limitada. Os pedimos hacer un uso responsable de la energía, ya que un consumo excesivo puede agotar las baterías y dejar la casa sin luz. Por eso no disponemos de horno eléctrico ni airfryer.",
+    "valueEn": "Villa Durmiente runs on solar energy and the available electricity is limited. Please use energy responsibly: excessive consumption can drain the batteries and leave the house without power. For this reason, there is no electric oven or air fryer."
+  },
+  {
+    "key": "rules_energy_label",
+    "group": "rules",
+    "valueEs": "Importante",
+    "valueEn": "Important"
+  },
+  {
+    "key": "rules_energy_title",
+    "group": "rules",
+    "valueEs": "Uso responsable de la electricidad",
+    "valueEn": "Responsible electricity use"
+  },
+  {
+    "key": "rules_equipment_desc",
+    "group": "rules",
+    "valueEs": "Disponemos de aire acondicionado, calefacción, Smart TV y WiFi.",
+    "valueEn": "Air conditioning, heating, Smart TV and Wi-Fi are available."
+  },
+  {
+    "key": "rules_equipment_title",
+    "group": "rules",
+    "valueEs": "Equipamiento",
+    "valueEn": "Amenities"
+  },
+  {
+    "key": "rules_intro",
+    "group": "rules",
+    "valueEs": "Unas pautas sencillas para que disfrutes de la casa con comodidad y para que todo funcione como debe durante tu estancia.",
+    "valueEn": "A few simple guidelines so you can enjoy the house comfortably and keep everything running smoothly during your stay."
+  },
+  {
+    "key": "rules_kicker",
+    "group": "rules",
+    "valueEs": "Antes de tu llegada",
+    "valueEn": "Before your stay"
+  },
+  {
+    "key": "rules_link",
+    "group": "rules",
+    "valueEs": "Ver normas de la casa",
+    "valueEn": "View house rules"
+  },
+  {
+    "key": "rules_payment_booking",
+    "group": "rules",
+    "valueEs": "Se pagará por Bizum el 20% del total de la reserva para confirmar la estancia. El resto se pagará en mano el día de la llegada.",
+    "valueEn": "20% of the total booking is paid by Bizum to confirm the stay. The remaining balance is paid in cash on the day of arrival."
+  },
+  {
+    "key": "rules_payment_booking_online",
+    "group": "rules",
+    "valueEs": "Se abonará online el 20% del total de la reserva para confirmar la estancia, con tarjeta o Bizum. El resto se pagará en mano el día de la llegada.",
+    "valueEn": "20% of the total booking is paid online by card or Bizum to confirm the stay. The remaining balance is paid in cash on the day of arrival."
+  },
+  {
+    "key": "rules_payment_deposit",
+    "group": "rules",
+    "valueEs": "Igualmente se pagará una fianza de 300 € el día de la llegada, que será devuelta dentro de los 3 días siguientes a vuestra salida si la casa no ha sufrido daños.",
+    "valueEn": "A €300 deposit is also paid on arrival and will be returned within 3 days of your departure if the house has not been damaged."
+  },
+  {
+    "key": "rules_payment_title",
+    "group": "rules",
+    "valueEs": "Pago y fianza",
+    "valueEn": "Payment and deposit"
+  },
+  {
+    "key": "rules_provided_desc",
+    "group": "rules",
+    "valueEs": "La casa está equipada con sábanas, toallas, toallas de piscina (en temporada), papel higiénico, productos de limpieza y bolsas de basura.",
+    "valueEn": "The house is equipped with bed linen, towels, pool towels (in season), toilet paper, cleaning products and bin bags."
+  },
+  {
+    "key": "rules_provided_title",
+    "group": "rules",
+    "valueEs": "Qué incluimos",
+    "valueEn": "What we provide"
+  },
+  {
+    "key": "rules_stay_desc",
+    "group": "rules",
+    "valueEs": "La casa no se alquila por horas y, por el momento, tampoco está disponible para eventos.",
+    "valueEn": "The house is not rented by the hour and is not currently available for events."
+  },
+  {
+    "key": "rules_stay_title",
+    "group": "rules",
+    "valueEs": "Estancia y uso de la casa",
+    "valueEn": "Stay and use"
+  },
+  {
+    "key": "rules_title",
+    "group": "rules",
+    "valueEs": "Normas de comportamiento",
+    "valueEn": "House rules"
+  },
+  {
+    "key": "sala_juegos_en",
+    "group": "features",
+    "valueEs": "Children's play room",
+    "valueEn": "Children's play room"
+  },
+  {
+    "key": "sala_juegos_es",
+    "group": "features",
+    "valueEs": "Sala juegos para niños",
+    "valueEn": "Children's play room"
+  },
+  {
+    "key": "save_changes",
+    "group": "save",
+    "valueEs": "Guardar Cambios",
+    "valueEn": "Save Changes"
+  },
+  {
+    "key": "saved_ok",
+    "group": "saved",
+    "valueEs": "Cambios guardados correctamente.",
+    "valueEn": "Changes saved successfully."
+  },
+  {
+    "key": "settings_address_en",
+    "group": "settings",
+    "valueEs": "Dirección (EN)",
+    "valueEn": "Address (EN)"
+  },
+  {
+    "key": "settings_address_es",
+    "group": "settings",
+    "valueEs": "Dirección (ES)",
+    "valueEn": "Address (ES)"
+  },
+  {
+    "key": "settings_airbnb",
+    "group": "settings",
+    "valueEs": "URL de Airbnb",
+    "valueEn": "Airbnb URL"
+  },
+  {
+    "key": "settings_desc",
+    "group": "settings",
+    "valueEs": "Datos de contacto, ubicación y enlaces externos.",
+    "valueEn": "Contact details, location and external links."
+  },
+  {
+    "key": "settings_email",
+    "group": "settings",
+    "valueEs": "Email",
+    "valueEn": "Email"
+  },
+  {
+    "key": "settings_escapadarural",
+    "group": "settings",
+    "valueEs": "URL de Escapada Rural",
+    "valueEn": "Escapada Rural URL"
+  },
+  {
+    "key": "settings_facebook",
+    "group": "settings",
+    "valueEs": "URL de Facebook",
+    "valueEn": "Facebook URL"
+  },
+  {
+    "key": "settings_instagram",
+    "group": "settings",
+    "valueEs": "URL de Instagram",
+    "valueEn": "Instagram URL"
+  },
+  {
+    "key": "settings_lat",
+    "group": "settings",
+    "valueEs": "Latitud",
+    "valueEn": "Latitud"
+  },
+  {
+    "key": "settings_lng",
+    "group": "settings",
+    "valueEs": "Longitud",
+    "valueEn": "Longitud"
+  },
+  {
+    "key": "settings_maps_query",
+    "group": "settings",
+    "valueEs": "Consulta del mapa",
+    "valueEn": "Map query"
+  },
+  {
+    "key": "settings_phone",
+    "group": "settings",
+    "valueEs": "Teléfono",
+    "valueEn": "Phone"
+  },
+  {
+    "key": "settings_saved",
+    "group": "settings",
+    "valueEs": "Ajustes guardados.",
+    "valueEn": "Settings saved."
+  },
+  {
+    "key": "settings_tiktok",
+    "group": "settings",
+    "valueEs": "URL de TikTok",
+    "valueEn": "TikTok URL"
+  },
+  {
+    "key": "settings_title",
+    "group": "settings",
+    "valueEs": "Ajustes del sitio",
+    "valueEn": "Site settings"
+  },
+  {
+    "key": "settings_vrbo",
+    "group": "settings",
+    "valueEs": "URL de Vrbo",
+    "valueEn": "Vrbo URL"
+  },
+  {
+    "key": "settings_whatsapp",
+    "group": "settings",
+    "valueEs": "URL de WhatsApp",
+    "valueEn": "WhatsApp URL"
+  },
+  {
+    "key": "skip_to_content",
+    "group": "common",
+    "valueEs": "Saltar al contenido",
+    "valueEn": "Skip to content"
+  },
+  {
+    "key": "source_airbnb",
+    "group": "source",
+    "valueEs": "Airbnb",
+    "valueEn": "Airbnb"
+  },
+  {
+    "key": "source_direct",
+    "group": "source",
+    "valueEs": "Directa",
+    "valueEn": "Direct"
+  },
+  {
+    "key": "source_vrbo",
+    "group": "source",
+    "valueEs": "Vrbo",
+    "valueEn": "Vrbo"
+  },
+  {
+    "key": "stats_all_months",
+    "group": "stats",
+    "valueEs": "Todos los meses",
+    "valueEn": "All months"
+  },
+  {
+    "key": "stats_day",
+    "group": "stats",
+    "valueEs": "Día",
+    "valueEn": "Day"
+  },
+  {
+    "key": "stats_desc",
+    "group": "stats",
+    "valueEs": "Resumen de visitas al sitio y consultas de disponibilidad.",
+    "valueEn": "Summary of site visits and availability inquiries."
+  },
+  {
+    "key": "stats_emails_captured",
+    "group": "stats",
+    "valueEs": "Emails capturados",
+    "valueEn": "Emails captured"
+  },
+  {
+    "key": "stats_evolution",
+    "group": "stats",
+    "valueEs": "Evolución",
+    "valueEn": "Evolution"
+  },
+  {
+    "key": "stats_from",
+    "group": "stats",
+    "valueEs": "Desde",
+    "valueEn": "From"
+  },
+  {
+    "key": "stats_from_to",
+    "group": "stats",
+    "valueEs": "Desde / Hasta",
+    "valueEn": "From / To"
+  },
+  {
+    "key": "stats_month",
+    "group": "stats",
+    "valueEs": "Mes",
+    "valueEn": "Month"
+  },
+  {
+    "key": "stats_queries",
+    "group": "stats",
+    "valueEs": "Consultas",
+    "valueEn": "Inquiries"
+  },
+  {
+    "key": "stats_queries_by_day",
+    "group": "stats",
+    "valueEs": "Consultas por día",
+    "valueEn": "Inquiries by day"
+  },
+  {
+    "key": "stats_reset",
+    "group": "stats",
+    "valueEs": "Restablecer",
+    "valueEn": "Reset"
+  },
+  {
+    "key": "stats_title",
+    "group": "stats",
+    "valueEs": "Estadísticas",
+    "valueEn": "Statistics"
+  },
+  {
+    "key": "stats_to",
+    "group": "stats",
+    "valueEs": "Hasta",
+    "valueEn": "To"
+  },
+  {
+    "key": "stats_total_queries",
+    "group": "stats",
+    "valueEs": "Consultas de disponibilidad",
+    "valueEn": "Availability inquiries"
+  },
+  {
+    "key": "stats_total_visits",
+    "group": "stats",
+    "valueEs": "Visitas totales",
+    "valueEn": "Total visits"
+  },
+  {
+    "key": "stats_visits",
+    "group": "stats",
+    "valueEs": "Visitas",
+    "valueEn": "Visits"
+  },
+  {
+    "key": "stats_visits_by_day",
+    "group": "stats",
+    "valueEs": "Visitas por día",
+    "valueEn": "Visits by day"
+  },
+  {
+    "key": "stats_year",
+    "group": "stats",
+    "valueEs": "Año",
+    "valueEn": "Year"
+  },
+  {
+    "key": "status_cancelled",
+    "group": "booking",
+    "valueEs": "Cancelada",
+    "valueEn": "Cancelled"
+  },
+  {
+    "key": "status_confirmed",
+    "group": "booking",
+    "valueEs": "Confirmada",
+    "valueEn": "Confirmed"
+  },
+  {
+    "key": "status_pending",
+    "group": "booking",
+    "valueEs": "Pendiente",
+    "valueEn": "Pending"
+  },
+  {
+    "key": "sync_now",
+    "group": "sync",
+    "valueEs": "Sincronizar ahora",
+    "valueEn": "Sync now"
+  },
+  {
+    "key": "tab_account",
+    "group": "tab",
+    "valueEs": "Mi cuenta",
+    "valueEn": "My account"
+  },
+  {
+    "key": "tab_appearance",
+    "group": "tab",
+    "valueEs": "Apariencia",
+    "valueEn": "Appearance"
+  },
+  {
+    "key": "tab_bookings",
+    "group": "tab",
+    "valueEs": "Reservas",
+    "valueEn": "Bookings"
+  },
+  {
+    "key": "tab_dashboard",
+    "group": "tab",
+    "valueEs": "Resumen",
+    "valueEn": "Overview"
+  },
+  {
+    "key": "tab_ical",
+    "group": "tab",
+    "valueEs": "Calendarios",
+    "valueEn": "Calendars"
+  },
+  {
+    "key": "tab_media",
+    "group": "tab",
+    "valueEs": "Multimedia",
+    "valueEn": "Media"
+  },
+  {
+    "key": "tab_payments",
+    "group": "tab",
+    "valueEs": "Pagos",
+    "valueEn": "Payments"
+  },
+  {
+    "key": "tab_permissions",
+    "group": "tab",
+    "valueEs": "Permisos",
+    "valueEn": "Permissions"
+  },
+  {
+    "key": "tab_pricing",
+    "group": "tab",
+    "valueEs": "Precios",
+    "valueEn": "Pricing"
+  },
+  {
+    "key": "tab_reviews",
+    "group": "tab",
+    "valueEs": "Reseñas",
+    "valueEn": "Reviews"
+  },
+  {
+    "key": "tab_settings",
+    "group": "tab",
+    "valueEs": "Ajustes",
+    "valueEn": "Ajustes"
+  },
+  {
+    "key": "tab_stats",
+    "group": "tab",
+    "valueEs": "Estadísticas",
+    "valueEn": "Statistics"
+  },
+  {
+    "key": "tab_texts",
+    "group": "tab",
+    "valueEs": "Textos",
+    "valueEn": "Texts"
+  },
+  {
+    "key": "tab_users",
+    "group": "tab",
+    "valueEs": "Usuarios",
+    "valueEn": "Users"
+  },
+  {
+    "key": "users_actions",
+    "group": "users",
+    "valueEs": "Acciones",
+    "valueEn": "Actions"
+  },
+  {
+    "key": "users_active",
+    "group": "users",
+    "valueEs": "Activo",
+    "valueEn": "Activo"
+  },
+  {
+    "key": "users_create_title",
+    "group": "users",
+    "valueEs": "Crear usuario",
+    "valueEn": "Crear usuario"
+  },
+  {
+    "key": "users_created",
+    "group": "users",
+    "valueEs": "Usuario creado.",
+    "valueEn": "Usuario creado."
+  },
+  {
+    "key": "users_delete",
+    "group": "users",
+    "valueEs": "Eliminar",
+    "valueEn": "Delete"
+  },
+  {
+    "key": "users_deleted",
+    "group": "users",
+    "valueEs": "Usuario eliminado.",
+    "valueEn": "Usuario eliminado."
+  },
+  {
+    "key": "users_desc",
+    "group": "users",
+    "valueEs": "Listado de usuarios registrados y huéspedes recurrentes.",
+    "valueEn": "List of registered users and returning guests."
+  },
+  {
+    "key": "users_email",
+    "group": "users",
+    "valueEs": "Correo",
+    "valueEn": "Email"
+  },
+  {
+    "key": "users_last_admin",
+    "group": "users",
+    "valueEs": "No se puede eliminar o degradar al último administrador.",
+    "valueEn": "The last administrator cannot be deleted or demoted."
+  },
+  {
+    "key": "users_name",
+    "group": "users",
+    "valueEs": "Nombre",
+    "valueEn": "Name"
+  },
+  {
+    "key": "users_password",
+    "group": "users",
+    "valueEs": "Contraseña",
+    "valueEn": "Password"
+  },
+  {
+    "key": "users_password_hint",
+    "group": "users",
+    "valueEs": "Mínimo 8 caracteres.",
+    "valueEn": "At least 8 characters."
+  },
+  {
+    "key": "users_role",
+    "group": "users",
+    "valueEs": "Rol",
+    "valueEn": "Rol"
+  },
+  {
+    "key": "users_save",
+    "group": "users",
+    "valueEs": "Guardar",
+    "valueEn": "Save"
+  },
+  {
+    "key": "users_self",
+    "group": "users",
+    "valueEs": "No puedes eliminar tu propia cuenta.",
+    "valueEn": "You cannot delete your own account."
+  },
+  {
+    "key": "users_title",
+    "group": "users",
+    "valueEs": "Gestión de Usuarios",
+    "valueEn": "User Management"
+  },
+  {
+    "key": "users_updated",
+    "group": "users",
+    "valueEs": "Usuario actualizado.",
+    "valueEn": "Usuario actualizado."
+  },
+  {
+    "key": "villa_badge",
+    "group": "villa",
+    "valueEs": "❗",
+    "valueEn": "Exclusively yours"
+  },
+  {
+    "key": "villa_desc",
+    "group": "villa",
+    "valueEs": "Disfruta de toda la casita nórdica y sus instalaciones en exclusiva. Un entorno rodeado de pinos, tranquilidad y elegancia absoluta.",
+    "valueEn": "Enjoy the entire Nordic house and its facilities exclusively. A setting surrounded by pine trees, tranquillity and absolute elegance."
+  },
+  {
+    "key": "villa_title",
+    "group": "villa",
+    "valueEs": "Villa Completa (12-14 pax)",
+    "valueEn": "Full Villa (12-14 guests)"
+  },
+  {
+    "key": "whatsapp_contact",
+    "group": "contact",
+    "valueEs": "Contactar por WhatsApp",
+    "valueEn": "Contact via WhatsApp"
+  },
+  {
+    "key": "whatsapp_title",
+    "group": "contact",
+    "valueEs": "Contactar por WhatsApp",
+    "valueEn": "Contact via WhatsApp"
+  },
+  {
+    "key": "wifi_en",
+    "group": "features",
+    "valueEs": "High-speed Wi-Fi",
+    "valueEn": "High-speed Wi-Fi"
+  },
+  {
+    "key": "wifi_es",
+    "group": "features",
+    "valueEs": "Wi-Fi de alta velocidad",
+    "valueEn": "High-speed Wi-Fi"
+  }
+]

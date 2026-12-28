@@ -1,0 +1,12 @@
+{
+  "name": "villa-durmiente-cordelia-replica",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Réplica Flask de Villa Durmiente de Cordelia",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/tailwind.css -o ./static/css/app.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.1"
+  }
+}

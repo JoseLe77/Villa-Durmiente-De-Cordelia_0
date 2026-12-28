@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('login_title') }} | {{ tr('brand_name') }}{% endblock %}
+{% block main %}
+<section class="min-h-screen bg-sand text-earth flex items-center justify-center px-6 pt-24 pb-16">
+  <div class="w-full max-w-md bg-sand-light border border-earth/10 p-8 md:p-10 shadow-sm">
+    <div class="text-center mb-8">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-earth-clay block mb-2 font-medium">{{ tr('admin_badge') }}</span>
+      <h1 class="font-serif text-3xl text-forest font-light">{{ tr('login_title') }}</h1>
+      <p class="text-xs text-earth/60 font-light mt-2">{{ tr('login_subtitle') }}</p>
+    </div>
+
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label for="login-email" class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1">{{ tr('login_email') }}</label>
+        <input id="login-email" type="email" name="email" required autocomplete="username"
+               class="w-full bg-sand border border-earth/20 px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+      </div>
+      <div>
+        <label for="login-password" class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1">{{ tr('login_password') }}</label>
+        <input id="login-password" type="password" name="password" required autocomplete="current-password"
+               class="w-full bg-sand border border-earth/20 px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+      </div>
+
+      <p id="login-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2"></p>
+
+      <button type="submit" class="w-full py-3.5 bg-forest text-sand text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all disabled:opacity-60">{{ tr('login_button') }}</button>
+    </form>
+
+    <div class="mt-6 text-center">
+      <a href="/" class="text-[11px] uppercase tracking-widest text-earth/60 hover:text-forest block">{{ tr('login_back') }}</a>
+    </div>
+  </div>
+</section>
+<script id="login-data" type="application/json">{{ {'invalid': tr('login_error'), 'connection': tr('login_connection_error')}|tojson }}</script>
+<script src="/static/js/login.js"></script>
+{% endblock %}

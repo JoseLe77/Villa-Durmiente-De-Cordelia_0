@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('contacto_title') }} | {{ tr('brand_name') }}{% endblock %}
+{% block main %}
+<div class="bg-sand text-earth min-h-screen pt-32 pb-24 px-6 md:px-16">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-3 font-medium">{{ tr('contacto_kicker') }}</span>
+      <h1 class="font-serif text-4xl md:text-6xl text-forest font-light mb-6">{{ tr('contacto_title') }}</h1>
+      <p class="text-earth/80 font-light text-base md:text-lg leading-relaxed">{{ tr('contacto_desc') }}</p>
+    </div>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5 space-y-8">
+        <div class="bg-sand-light border border-earth/10 p-6 md:p-8">
+          <h3 class="font-serif text-xl text-forest font-light mb-2">{{ tr('contacto_datos_title') }}</h3>
+          <p class="text-xs text-earth/70 font-light mb-4">{{ tr('contacto_datos_desc') }}</p>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 mt-0.5 text-forest flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-earth/60 mb-0.5">{{ tr('contacto_email') }}</p>
+                <p class="text-sm font-light text-earth/80">{{ tr('contacto_email_value') }}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 mt-0.5 text-forest flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 000 6l1.27 1.27a2 2 0 01-.45 2.11 2 2 0 01-2.11.45 12.84 12.84 0 00-2.81.7A2 2 0 012 22v3a2 2 0 01-2-2v3a2 2 0 012 2h12a2 2 0 012-2v-3a2 2 0 01-2-2M12 14l9-5-9-5-9 5 9 5z" />
+              </svg>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-earth/60 mb-0.5">{{ tr('contacto_phone') }}</p>
+                <p class="text-sm font-light text-earth/80">{{ tr('contacto_phone_value') }}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 mt-0.5 text-forest flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-earth/60 mb-0.5">{{ tr('contacto_address') }}</p>
+                <p class="text-sm font-light text-earth/80">{{ tr('contacto_address_value') }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-sand-light border border-earth/10 p-6 md:p-8">
+          <h3 class="font-serif text-xl text-forest font-light mb-2">{{ tr('contacto_social_title') }}</h3>
+          <div class="flex gap-4">
+            {% if settings.instagramUrl %}
+            <a href="{{ settings.instagramUrl }}" target="_blank" rel="noopener" class="w-10 h-10 flex items-center justify-center rounded-full border border-earth/20 bg-sand hover:bg-earth/10 transition-all text-earth/70 hover:text-forest" aria-label="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
+            </a>
+            {% endif %}
+            {% if settings.facebookUrl %}
+            <a href="{{ settings.facebookUrl }}" target="_blank" rel="noopener" class="w-10 h-10 flex items-center justify-center rounded-full border border-earth/20 bg-sand hover:bg-earth/10 transition-all text-earth/70 hover:text-forest" aria-label="Facebook">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
+            </a>
+            {% endif %}
+            {% if settings.tiktokUrl %}
+            <a href="{{ settings.tiktokUrl }}" target="_blank" rel="noopener" class="w-10 h-10 flex items-center justify-center rounded-full border border-earth/20 bg-sand hover:bg-earth/10 transition-all text-earth/70 hover:text-forest" aria-label="TikTok">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z" /></svg>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="bg-sand-light border border-earth/10 p-6 md:p-8">
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-nombre">{{ tr('contacto_nombre') }}</label>
+                <input type="text" id="contact-nombre" name="nombre" required class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-email">{{ tr('contacto_email') }}</label>
+                <input type="email" id="contact-email" name="email" required class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-asunto">{{ tr('contacto_asunto') }}</label>
+              <input type="text" id="contact-asunto" name="asunto" class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-mensaje">{{ tr('contacto_mensaje') }}</label>
+              <textarea id="contact-mensaje" name="mensaje" rows="5" required class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest resize-y"></textarea>
+            </div>
+            <button type="submit" id="contact-submit" disabled class="w-full py-4 bg-forest text-sand text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all disabled:opacity-60">{{ tr('contacto_enviar') }}</button>
+          </form>
+          <p id="contact-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2 mt-3"></p>
+          <p id="contact-success" class="hidden text-xs text-green-700 bg-green-50 border border-green-200 px-3 py-2 mt-3">{{ tr('contacto_exito') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script id="contacto-data" type="application/json">{{ {'enviando': tr('contacto_enviando'), 'enviar': tr('contacto_enviar'), 'error': tr('contacto_error'), 'subject': tr('contacto_subject_default')}|tojson }}</script>
+<script src="/static/js/contacto.js"></script>
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}Panel de Administración | Villa Durmiente de Cordelia{% endblock %}
+{% block main %}
+<div class="max-w-6xl mx-auto px-8 py-16 pt-32">
+  <div class="flex items-center justify-between mb-10 pb-6 border-b border-earth/20">
+    <div>
+      <span class="text-[10px] uppercase tracking-[0.3em] text-earth-clay block mb-1 font-medium">{{ tr('admin_badge') }}</span>
+      <h1 class="font-serif text-3xl md:text-4xl text-forest font-light">{{ tr('admin_title') }}</h1>
+      <p class="text-xs text-earth/60 font-light mt-1">{{ user.name }} · {{ user.role }}</p>
+    </div>
+  </div>
+  <div class="flex flex-wrap border-b border-earth/20 mb-10 gap-x-8 gap-y-3 text-xs uppercase tracking-widest font-medium">
+    {% for t in ['dashboard','texts','bookings','appearance','reviews','pricing','media','ical','users','settings','payments','permissions','account','stats'] %}
+    <a href="/admin/{{ t }}" class="pb-4 {% if t == tab %}border-b-2 border-forest text-forest{% else %}text-earth/60{% endif %} transition-colors">{{ tr('tab_' ~ t) if tr('tab_' ~ t) else t }}</a>
+    {% endfor %}
+  </div>
+
+  {% if tab == 'dashboard' %}
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-surface p-6 rounded"><p class="text-3xl">{{ villas|length }}</p><p class="text-xs text-earth/60">{{ tr('dashboard_total') }}</p></div>
+    <div class="bg-surface p-6 rounded"><p class="text-3xl">{{ bookings|length }}</p><p class="text-xs text-earth/60">{{ tr('dashboard_total') }}</p></div>
+    <div class="bg-surface p-6 rounded"><p class="text-3xl">{{ reviews|length }}</p><p class="text-xs text-earth/60">{{ tr('dashboard_total') }}</p></div>
+  </div>
+  {% endif %}
+
+  {% if tab == 'bookings' %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left border-b border-earth/20"><th>Reserva</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr class="border-b border-earth/10"><td>{{ b.guest_name }}</td><td>{{ b.check_in }}</td><td>{{ b.check_out }}</td><td>{{ tr(b.status) if tr(b.status) else b.status }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if tab == 'users' %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left border-b border-earth/20"><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr class="border-b border-earth/10"><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.active }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if tab == 'appearance' %}
+  <form id="theme-form" class="bg-surface p-6 rounded space-y-2">
+    <label>Header: <input type="color" id="color-header" value="{{ theme.header }}" /></label>
+    <label>Footer: <input type="color" id="color-footer" value="{{ theme.footer }}" /></label>
+    <label>Body: <input type="color" id="color-body" value="{{ theme.body }}" /></label>
+    <label>Primary: <input type="color" id="color-primary" value="{{ theme.primary }}" /></label>
+    <label>Text: <input type="color" id="color-text" value="{{ theme.text }}" /></label>
+    <label>Accent: <input type="color" id="color-accent" value="{{ theme.accent }}" /></label>
+    <button type="submit" class="bg-forest text-sand px-4 py-2 rounded text-xs uppercase tracking-widest">Guardar</button>
+  </form>
+  {% endif %}
+
+  {% if tab == 'reviews' %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left border-b border-earth/20"><th>Autor</th><th>Valoración</th><th>Publicada</th></tr></thead>
+      <tbody>
+        {% for r in allReviews %}
+        <tr class="border-b border-earth/10"><td>{{ r.author }}</td><td>{{ r.rating }}</td><td>{{ r.published }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if tab == 'pricing' %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left border-b border-earth/20"><th>Nombre</th><th>Periodo</th><th>Precio base</th></tr></thead>
+      <tbody>
+        {% for r in rateRules %}
+        <tr class="border-b border-earth/10"><td>{{ r.name }}</td><td>{{ r.start_date }} → {{ r.end_date }}</td><td>{{ r.price_cents }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if tab == 'media' %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left border-b border-earth/20"><th>Archivo</th><th>Collection</th></tr></thead>
+      <tbody>
+        {% for m in media %}
+        <tr class="border-b border-earth/10"><td>{{ m.filename }}</td><td>{{ m.collection }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if tab == 'users' %}
+  <p>{{ tr('users_desc') }}</p>
+  {% endif %}
+
+  {% if tab == 'texts' %}
+  <div class="bg-surface p-6 rounded">
+    <h2 class="font-serif text-2xl mb-4">{{ tr('content_title') }}</h2>
+    <table class="w-full text-sm">
+      <thead><tr class="text-left border-b border-earth/20"><th>Clave</th><th>Valor ES</th><th>Valor EN</th></tr></thead>
+      <tbody>
+        {% for k, v in content.items() %}
+        <tr class="border-b border-earth/10">
+          <td>{{ k }}</td>
+          <td><input type="text" class="w-full bg-sand border border-earth/20 px-2 py-1 rounded text-sm" value="{{ v.es }}" data-key="{{ k }}" data-lang="es"></td>
+          <td><input type="text" class="w-full bg-sand border border-earth/20 px-2 py-1 rounded text-sm" value="{{ v.en }}" data-key="{{ k }}" data-lang="en"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="mt-4">
+      <button type="button" id="save-content-btn" class="bg-forest text-sand px-4 py-2 rounded text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all">Guardar cambios</button>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if tab == 'ical' %}
+  <div class="bg-surface p-6 rounded">
+    <h2 class="font-serif text-2xl mb-4">{{ tr('ical_title') }}</h2>
+    <ul>
+      {% for f in icalFeeds %}
+      <li>{{ f.platform }} {{ f.villa_id }} {{ f.last_status }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if tab == 'settings' %}
+  <div class="bg-surface p-6 rounded space-y-2">
+    <label>Email: <input type="email" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.email }}" disabled /></label>
+    <label>Teléfono: <input type="tel" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.phone }}" disabled /></label>
+    <label>Dirección ES: <input type="text" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.address_es }}" disabled /></label>
+    <hr class="my-2 border-earth/20">
+    <label>Instagram: <input type="url" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.instagram_url }}" disabled /></label>
+    <label>Facebook/TikTok: <input type="url" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.facebook_url }}" disabled /></label>
+    <label>WhatsApp: <input type="text" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.whatsapp_url }}" disabled /></label>
+    <label>Escapada Rural: <input type="text" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ settings.escapadarural_url }}" disabled /></label>
+  </div>
+  {% endif %}
+
+  {% if tab == 'payments' %}
+  <div class="bg-surface p-6 rounded space-y-1">
+    <p>Enabled: {{ paymentSettings.enabled if paymentSettings else 0 }}</p>
+    <p>Provider: {{ paymentSettings.provider if paymentSettings else 'stripe' }}</p>
+    <p>Deposit cents: {{ paymentSettings.security_deposit_cents if paymentSettings else 30000 }}</p>
+  </div>
+  {% endif %}
+
+  {% if tab == 'permissions' %}
+  <div class="bg-surface p-6 rounded">
+    <h2 class="font-serif text-2xl mb-4">{{ tr('permissions_title') }}</h2>
+    <ul>
+      {% for u in users %}
+      <li>{{ u.name }}:
+        {% if u.role == 'admin' %}
+          <span class="text-earth">admin</span>,
+          <span class="text-earth">bookings</span>,
+          <span class="text-earth">dashboard</span>,
+          <span class="text-earth">pricing</span>,
+          <span class="text-earth">reviews</span>,
+          <span class="text-earth">users</span>,
+          <span class="text-earth">stats</span>,
+          <span class="text-earth">settings</span>,
+          <span class="text-earth">ical</span>,
+          <span class="text-earth">media</span>,
+          <span class="text-earth">texts</span>,
+          <span class="text-earth">account</span>,
+          <span class="text-earth">payments</span>
+        {% elif u.role == 'owner' %}
+          <span class="text-earth/60">owner</span>,
+          <span class="text-earth/60">bookings</span>,
+          <span class="text-earth/60">pricing</span>,
+          <span class="text-earth/60">reviews</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if tab == 'account' %}
+  <div class="bg-surface p-6 rounded">
+    <h2 class="font-serif text-2xl mb-4">{{ tr('account_title') }}</h2>
+    <form class="space-y-4">
+      <div>
+        <label>Nombre: <input type="text" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ user.name }}" disabled /></label>
+      </div>
+      <div>
+        <label>Email: <input type="email" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" value="{{ user.email }}" disabled /></label>
+      </div>
+      <div>
+        <label>Rol: <span class="text-earth">{{ user.role }}</span></label>
+      </div>
+      <hr class="my-2 border-earth/20">
+      <div>
+        <label>Contraseña actual: <input type="password" class="w-full bg-sand border border-earth/20 px-3 py-2 rounded text-sm" placeholder="Dejar vacío para no cambiar" /></label>
+      </div>
+      <div>
+        <button type="button" class="bg-forest text-sand px-4 py-2 rounded text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all">Actualizar perfil</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if tab == 'stats' %}
+  <div class="bg-surface p-6 rounded space-y-1">
+    <p>{{ tr('dashboard_total') }}: {{ villas|length }}</p>
+    <p>{{ tr('dashboard_total') }}: {{ bookings|length }}</p>
+    <p>{{ tr('dashboard_total') }}: {{ reviews|length }}</p>
+  </div>
+  {% endif %}
+</div>
+<script src="/static/js/admin.js"></script>
+{% endblock %}

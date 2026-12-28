@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('home_meta_title') }}{% endblock %}
+{% block main %}
+<div class="bg-sand text-earth min-h-screen">
+  <!-- Hero Cinematográfico -->
+  <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60 z-10"></div>
+      <div id="hero-track" class="flex h-full transition-transform duration-1000 ease-in-out" style="width: {{ heroImages|length * 100 }}%; transform: translateX(-0%);">
+        {% for img in heroImages %}
+        <div class="h-full shrink-0" style="width: {{ 100 / (heroImages|length if heroImages else 1) }}%;">
+          <img src="{{ img.url }}"{% if img.variants %} srcset="{{ srcset(img) }}"{% endif %}{% if img.width %} width="{{ img.width }}"{% endif %}{% if img.height %} height="{{ img.height }}"{% endif %} alt="{{ tr('brand_name') }}" loading="eager" decoding="async" fetchpriority="high" sizes="100vw" class="w-full h-full object-cover filter brightness-90" />
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="relative z-20 text-center text-sand max-w-4xl px-6 mt-16">
+      <span class="text-xs md:text-sm uppercase tracking-[0.3em] font-light mb-4 block opacity-90">{{ tr('hero_subtitle') }}</span>
+      <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight mb-8"><span id="hero-title"></span><span id="hero-cursor" class="inline-block w-[2px] h-[0.9em] bg-current ml-2 align-middle animate-pulse"></span></h1>
+      <p class="font-sans text-base md:text-lg font-light tracking-wide max-w-xl mx-auto mb-10 opacity-90 leading-relaxed">{{ tr('hero_desc') }}</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="/reservas" class="px-8 py-4 bg-sand text-earth text-xs uppercase tracking-[0.2em] font-medium hover:bg-sand-dark transition-all duration-300 inline-block text-center">{{ tr('explore_cabins') }}</a>
+        <a href="/reservas" class="px-8 py-4 border border-sand text-sand text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-all duration-300 inline-block text-center">{{ tr('check_availability') }}</a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 text-sand animate-bounce opacity-75">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+    </div>
+  </section>
+
+  <!-- Sección Filosofía / Introducción -->
+  <section id="entorno" class="py-32 px-8 md:px-16 max-w-5xl mx-auto text-center">
+    <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-3 font-medium">{{ tr('philosophy_subtitle') }}</span>
+    <h2 class="font-serif text-3xl md:text-5xl font-light leading-tight mb-8 text-forest">{{ tr('home_philosophy_title') }}</h2>
+    <p class="font-sans text-earth/80 font-light text-base md:text-lg max-w-2xl mx-auto leading-relaxed">{{ tr('home_philosophy_desc') }}</p>
+  </section>
+
+  <!-- Preview de la Casita Nórdica {{ tr("cabins_page_kicker") }} -->
+  <section id="cabanas" class="py-24 px-8 md:px-16 bg-sand-dark/40 border-y border-earth/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-2">{{ tr('home_cabin_eyebrow') }}</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-forest font-light">{{ tr('home_cabin_title') }}</h2>
+        </div>
+        <a href="/reservas" class="text-xs uppercase tracking-widest text-earth hover:text-forest mt-4 md:mt-0 underline underline-offset-8">{{ tr('home_cabin_link') }} &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-sand-light border border-earth/10 p-6 md:p-12">
+        <div class="lg:col-span-7 relative h-[420px] overflow-hidden bg-earth/10">
+          {% if villa and villa.images %}
+          {% set image = villa.images[0] %}
+          <img src="{{ image.url }}"{% if image.variants %} srcset="{{ srcset(image) }}"{% endif %}{% if image.width %} width="{{ image.width }}"{% endif %}{% if image.height %} height="{{ image.height }}"{% endif %} alt="{{ tr('home_cabin_name') }}" loading="lazy" decoding="async" sizes="(max-width: 1024px) 100vw, 58vw" class="w-full h-full object-cover filter brightness-95" />
+          {% endif %}
+          <div class="absolute top-4 left-4 bg-forest text-sand text-[10px] uppercase tracking-widest px-3 py-1">{{ tr('home_cabin_badge') }}</div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-earth-clay block mb-2">{{ tr('home_cabin_kicker') }}</span>
+            <h3 class="font-serif text-3xl font-light text-forest mb-4">{{ tr('home_cabin_name') }}</h3>
+            <p class="text-earth/70 font-light text-sm leading-relaxed mb-6">{{ tr('home_cabin_desc') }}</p>
+            {% if villa and villa.webDiscountPercent and villa.webDiscountPercent > 0 %}
+            <div class="inline-flex items-center text-xs uppercase tracking-widest bg-forest/20 text-forest/60 px-2 py-0.5">{{ villa.webDiscountPercent }}% {{ tr('discount_short') }}</div>
+            {% endif %}
+            <div class="flex flex-wrap gap-2 mb-8">
+              {% for amenity in amenities[:4] %}
+              <span class="text-[11px] bg-earth/10 px-3 py-1 text-earth/80">{{ amenity.labelEn if lang == 'en' else amenity.labelEs }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <a href="/reservas" class="w-full py-4 bg-forest text-sand text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all text-center inline-block">{{ tr('home_book') }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- {{ tr("nav_galeria") }} -->
+  <section id="galeria" class="py-24 px-8 md:px-16 bg-sand">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-2">{{ tr('gallery_kicker') }}</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-forest font-light">{{ tr('gallery_title') }}</h2>
+        </div>
+        <a href="/galeria" class="text-xs uppercase tracking-widest text-earth hover:text-forest mt-4 md:mt-0 underline underline-offset-8">{{ tr('gallery_view_all') }} &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {% for image in gallery[:4] %}
+        <a href="/galeria" class="group relative block overflow-hidden bg-earth/10 aspect-[3/4]">
+          <img src="{{ image.url }}"{% if image.variants %} srcset="{{ srcset(image) }}"{% endif %}{% if image.width %} width="{{ image.width }}"{% endif %}{% if image.height %} height="{{ image.height }}"{% endif %} alt="{{ image.altEn if lang == 'en' else image.altEs }}" loading="lazy" decoding="async" sizes="(max-width: 768px) 50vw, 25vw" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <span class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- {{ tr("nav_resenas") }} -->
+  <section id="resenas" class="py-24 px-8 md:px-16 bg-sand-dark/40 border-y border-earth/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-2">{{ tr('reviews_home_kicker') }}</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-forest font-light">{{ tr('reviews_home_title') }}</h2>
+          <div class="flex items-center gap-3 mt-3">
+            <span class="inline-flex items-center gap-0.5 text-lg" aria-label="{{ average_stars }} / 5">{% for i in range(1, 6) %}<span class="{{ 'text-earth-clay' if i <= average_stars else 'text-earth/30' }}">★</span>{% endfor %}</span>
+            <span class="text-sm text-earth/70 font-light">{{ average_label }} · {{ review_count }} {{ tr('reviews_reviews') }}</span>
+          </div>
+        </div>
+        <a href="/resenas" class="text-xs uppercase tracking-widest text-earth hover:text-forest mt-4 md:mt-0 underline underline-offset-8">{{ tr('reviews_view_all') }} &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for review in topReviews %}
+        <article class="bg-sand-light border border-earth/10 p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] uppercase tracking-widest bg-forest/10 text-forest px-2.5 py-1">{{ tr('source_' ~ review.source) }}</span>
+            <span class="inline-flex items-center gap-0.5 text-xs" aria-label="{{ review.rating }} / 5">{% for i in range(1, 6) %}<span class="{{ 'text-earth-clay' if i <= review.rating else 'text-earth/30' }}">★</span>{% endfor %}</span>
+          </div>
+          <p class="text-sm text-earth/75 font-light leading-relaxed flex-1 mb-4">“{{ review.text }}”</p>
+          <p class="text-xs uppercase tracking-widest text-forest font-medium">{{ review.author }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiencia y Conexión -->
+  <section id="experiencia" class="py-32 px-8 md:px-16 max-w-5xl mx-auto text-center">
+    <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-3 font-medium">{{ tr('experience_eyebrow') }}</span>
+    <h2 class="font-serif text-3xl md:text-5xl font-light leading-tight mb-8 text-forest">{{ tr('experience_title') }}</h2>
+    <p class="font-sans text-earth/80 font-light text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-12">{{ tr('experience_desc') }}</p>
+    <a href="/reservas" class="inline-block px-8 py-4 bg-forest text-sand text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all duration-300">{{ tr('book_now') }}</a>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script id="home-data" type="application/json">{{ {'heroCount': heroImages|length, 'heroTitle': tr('hero_title')}|tojson }}</script>
+<script src="/static/js/home.js"></script>
+{% endblock %}
