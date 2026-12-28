@@ -81,6 +81,8 @@ ipython_config.py
 
 # pyenv
 .python-version
+.env
+.env.example
 
 # pipenv
 .Pipfile.lock
@@ -101,7 +103,3 @@ poetry.lock
 # IDE files
 .idea/
 .vscode/
-
-# Environments
-.env
-.env.example
