@@ -81,9 +81,18 @@
                 <input type="email" id="contact-email" name="email" required class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
               </div>
             </div>
-            <div>
-              <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-asunto">{{ tr('contacto_asunto') }}</label>
-              <input type="text" id="contact-asunto" name="asunto" class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-telefono">
+                  {{ tr('contacto_phone') }}
+                  <span class="normal-case tracking-normal text-earth/40">({{ 'opcional' if lang == 'es' else 'optional' }})</span>
+                </label>
+                <input type="tel" id="contact-telefono" name="telefono" autocomplete="tel" class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-asunto">{{ tr('contacto_asunto') }}</label>
+                <input type="text" id="contact-asunto" name="asunto" required class="w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest" />
+              </div>
             </div>
             <div>
               <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1" for="contact-mensaje">{{ tr('contacto_mensaje') }}</label>

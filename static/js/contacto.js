@@ -5,6 +5,7 @@
     if (!form) return;
     const nombre = document.getElementById('contact-nombre');
     const email = document.getElementById('contact-email');
+    const telefono = document.getElementById('contact-telefono');
     const asunto = document.getElementById('contact-asunto');
     const mensaje = document.getElementById('contact-mensaje');
     const submit = document.getElementById('contact-submit');
@@ -18,13 +19,13 @@
     let enviando = false;
 
     function valid() {
-      return Boolean(nombre.value.trim() && email.value.trim() && mensaje.value.trim());
+      return Boolean(nombre.value.trim() && email.value.trim() && asunto.value.trim() && mensaje.value.trim());
     }
     function update() {
       submit.disabled = enviando || !valid();
       submit.textContent = enviando ? labels.enviando : labels.enviar;
     }
-    [nombre, email, asunto, mensaje].forEach((el) => el.addEventListener('input', update));
+    [nombre, email, telefono, asunto, mensaje].forEach((el) => el.addEventListener('input', update));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -40,8 +41,8 @@
           body: JSON.stringify({
             name: nombre.value.trim(),
             email: email.value.trim(),
-            phone: '',
-            subject: asunto.value.trim() || labels.subject,
+            phone: telefono ? telefono.value.trim() : '',
+            subject: asunto.value.trim(),
             message: mensaje.value.trim(),
           }),
         });
@@ -53,6 +54,7 @@
         if (successEl) successEl.classList.remove('hidden');
         nombre.value = '';
         email.value = '';
+        if (telefono) telefono.value = '';
         asunto.value = '';
         mensaje.value = '';
       } catch (err) {

@@ -872,7 +872,8 @@ def api_contacto():
     import mailer
     try:
         delivered = mailer.send_contact_message(
-            name.strip(), email.strip(), phone.strip(), subject.strip(), message.strip()
+            name.strip(), email.strip(), phone.strip(), subject.strip(), message.strip(),
+            lang=get_language(),
         )
     except Exception:
         app.logger.exception("Error enviando mensaje de contacto por SMTP")

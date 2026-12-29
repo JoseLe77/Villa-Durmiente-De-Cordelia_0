@@ -1763,7 +1763,26 @@ def admin_stats_availability():
             WHERE email IS NOT NULL AND email <> '' AND {where}""",
         params,
     )["total"]
-    return jsonify({"byDay": by_day, "byMonth": by_month, "withEmail": with_email})
+    ranges = query(
+        f"""SELECT check_in AS checkIn, check_out AS checkOut,
+                   CAST(julianday(check_out) - julianday(check_in) AS INTEGER) AS nights,
+                   COUNT(*) AS total,
+                   MAX(queried_at) AS lastQueriedAt
+            FROM availability_queries
+            WHERE {where}
+            GROUP BY check_in, check_out
+            ORDER BY total DESC, lastQueriedAt DESC, check_in ASC
+            LIMIT 200""",
+        params,
+    )
+    for item in ranges:
+        item["nights"] = int(item.get("nights") or 0)
+    return jsonify({
+        "byDay": by_day,
+        "byMonth": by_month,
+        "withEmail": with_email,
+        "ranges": ranges,
+    })
 
 
 # ---------------------------------------------------------------- dashboard

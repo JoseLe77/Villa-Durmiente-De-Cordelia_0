@@ -492,9 +492,8 @@
     }
     const container = document.getElementById('admin-container');
     if (container) {
-      const wide = activeTab === 'pricing' || activeTab === 'dashboard';
-      container.classList.toggle('max-w-[96rem]', wide);
-      container.classList.toggle('max-w-6xl', !wide);
+      container.classList.add('max-w-[96rem]');
+      container.classList.remove('max-w-6xl');
     }
   }
 
@@ -1314,6 +1313,8 @@
 
     const tableRows = filtered.map((b) => {
       const source = b.source || '';
+      const isAirbnb = Boolean(b.isAirbnb) || source === 'airbnb'
+        || /airbnb/i.test(String(b.guestName || ''));
       const paymentStatus = b.paymentStatus || 'unpaid';
       const locked = source !== 'direct'
         || !['pending', 'confirmed'].includes(b.status)
@@ -1331,7 +1332,7 @@
             <div class="text-forest font-medium">${esc(b.guestName || '—')}</div>
             ${b.guestEmail ? `<div class="text-xs text-earth/60"><a class="hover:underline" href="mailto:${esc(b.guestEmail)}">${esc(b.guestEmail)}</a></div>` : ''}
             ${b.guestPhone ? `<div class="text-xs text-earth/60">${esc(b.guestPhone)}</div>` : ''}
-            <div class="text-xs text-earth/50">${esc(b.guests || 0)} ${esc(t('label_guests', 'huéspedes'))} · ${esc(b.rooms || 4)} hab.</div>
+            ${isAirbnb ? '' : `<div class="text-xs text-earth/50">${esc(b.guests || 0)} ${esc(t('label_guests', 'huéspedes'))} · ${esc(b.rooms || 4)} hab.</div>`}
           </td>
           <td class="p-3">
             <div>${esc(bookingsVillaName(b.villaId))}</div>
@@ -1342,26 +1343,29 @@
             <div class="text-xs text-earth/50">${esc(b.nights || 0)} ${esc(t('dashboard_nights', 'noches'))}</div>
           </td>
           <td class="p-3 whitespace-nowrap">
-            <div class="font-medium">${esc(money(b.totalCents))}</div>
-            ${(b.discountCents || 0) > 0 ? `<div class="text-xs text-earth/50">Subtotal: ${esc(money(b.subtotalCents))}</div>` : ''}
-            ${discText}
-            <div class="text-xs text-earth/50">Señal: ${esc(money(b.depositCents || 0))}</div>
-            <div class="mt-1">${paymentBadge(b.paymentStatus)}</div>
+            ${isAirbnb ? '<span class="text-earth/40">—</span>' : `
+              <div class="font-medium">${esc(money(b.totalCents))}</div>
+              ${(b.discountCents || 0) > 0 ? `<div class="text-xs text-earth/50">Subtotal: ${esc(money(b.subtotalCents))}</div>` : ''}
+              ${discText}
+              <div class="text-xs text-earth/50">Señal: ${esc(money(b.depositCents || 0))}</div>
+              <div class="mt-1">${paymentBadge(b.paymentStatus)}</div>`}
           </td>
           <td class="p-3">
-            <select data-change="booking-status" data-id="${esc(b.id)}" data-prev="${esc(b.status)}" aria-label="${esc(t('dashboard_status', 'Estado'))}" class="bg-sand border border-earth/20 px-2 py-1 text-xs focus:outline-none focus:border-forest">
-              ${optionTags([
-                ['pending', t('status_pending', 'Pendiente')],
-                ['confirmed', t('status_confirmed', 'Confirmada')],
-                ['cancelled', t('status_cancelled', 'Cancelada')],
-              ], b.status)}
-            </select>
+            ${isAirbnb ? statusBadge(b.status) : `
+              <select data-change="booking-status" data-id="${esc(b.id)}" data-prev="${esc(b.status)}" aria-label="${esc(t('dashboard_status', 'Estado'))}" class="bg-sand border border-earth/20 px-2 py-1 text-xs focus:outline-none focus:border-forest">
+                ${optionTags([
+                  ['pending', t('status_pending', 'Pendiente')],
+                  ['confirmed', t('status_confirmed', 'Confirmada')],
+                  ['cancelled', t('status_cancelled', 'Cancelada')],
+                ], b.status)}
+              </select>`}
           </td>
           <td class="p-3 text-right">
-            <div class="space-y-2">
-              <button type="button" data-action="booking-open-discount" data-id="${esc(b.id)}"${locked ? ' disabled' : ''} title="${esc(discountTitle)}" class="block ml-auto text-[10px] uppercase tracking-widest text-forest hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline">Descuento</button>
-              ${b.paymentStatus === 'paid' ? `<button type="button" data-action="booking-refund" data-id="${esc(b.id)}" class="text-[10px] uppercase tracking-widest text-red-700 hover:underline">Reembolsar</button>` : ''}
-            </div>
+            ${isAirbnb ? '<span class="text-earth/40">—</span>' : `
+              <div class="space-y-2">
+                <button type="button" data-action="booking-open-discount" data-id="${esc(b.id)}"${locked ? ' disabled' : ''} title="${esc(discountTitle)}" class="block ml-auto text-[10px] uppercase tracking-widest text-forest hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline">Descuento</button>
+                ${b.paymentStatus === 'paid' ? `<button type="button" data-action="booking-refund" data-id="${esc(b.id)}" class="text-[10px] uppercase tracking-widest text-red-700 hover:underline">Reembolsar</button>` : ''}
+              </div>`}
           </td>
         </tr>`;
     }).join('');
@@ -1370,11 +1374,59 @@
       <div class="space-y-6">
         ${pageHead(t('tab_bookings', 'Reservas'), 'Gestión de reservas, estados y descuentos.')}
 
-        <div class="flex items-center gap-2 flex-wrap text-[11px]">
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-forest/10 text-forest">${esc(counts.total)} total</span>
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-amber-100 text-amber-700">${esc(counts.pending)} ${esc(t('status_pending', 'pendientes'))}</span>
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-green-100 text-green-700">${esc(counts.confirmed)} ${esc(t('status_confirmed', 'confirmadas'))}</span>
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-red-100 text-red-700">${esc(counts.cancelled)} ${esc(t('status_cancelled', 'canceladas'))}</span>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="bg-forest/5 border border-forest/20 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-earth/50">${esc(t('stats_total', 'Total'))}</p>
+              <p class="font-serif text-3xl text-forest mt-2 leading-none">${esc(counts.total)}</p>
+              <p class="text-[11px] text-earth/60 mt-2">${esc(userLang === 'en' ? 'All bookings' : 'Todas las reservas')}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+              </svg>
+            </span>
+          </article>
+          <article class="bg-amber-50 border border-amber-200 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-amber-800">${esc(t('status_pending', 'Pendiente'))}</p>
+              <p class="font-serif text-3xl text-amber-800 mt-2 leading-none">${esc(counts.pending)}</p>
+              <p class="text-[11px] text-amber-700 mt-2">${esc(userLang === 'en' ? 'Awaiting confirmation' : 'Por confirmar')}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+          </article>
+          <article class="bg-green-50 border border-green-200 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-green-800">${esc(t('status_confirmed', 'Confirmada'))}</p>
+              <p class="font-serif text-3xl text-green-800 mt-2 leading-none">${esc(counts.confirmed)}</p>
+              <p class="text-[11px] text-green-700 mt-2">${esc(userLang === 'en' ? 'Confirmed stays' : 'Estancias confirmadas')}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+              </svg>
+            </span>
+          </article>
+          <article class="bg-red-50 border border-red-200 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-red-800">${esc(t('status_cancelled', 'Cancelada'))}</p>
+              <p class="font-serif text-3xl text-red-800 mt-2 leading-none">${esc(counts.cancelled)}</p>
+              <p class="text-[11px] text-red-700 mt-2">${esc(userLang === 'en' ? 'Cancelled bookings' : 'Reservas canceladas')}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m9 9 6 6m0-6-6 6" />
+              </svg>
+            </span>
+          </article>
         </div>
 
         ${discountBooking ? bookingDiscountForm(discountBooking) : ''}
@@ -3948,7 +4000,11 @@
     const availability = statsState.availability || {};
     const visitsByDay = Array.isArray(visits.byDay) ? visits.byDay : [];
     const queriesByDay = Array.isArray(availability.byDay) ? availability.byDay : [];
-    const fieldClass = 'bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest w-20';
+    const queriedRanges = Array.isArray(availability.ranges) ? availability.ranges : [];
+    const fieldBaseClass = 'bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest';
+    const yearFieldClass = `${fieldBaseClass} w-28`;
+    const monthFieldClass = `${fieldBaseClass} w-44`;
+    const statsStr = (es, en) => (userLang === 'en' ? en : es);
     const yearOptions = (selected) => STATS_YEARS.map((y) => `<option value="${y}"${Number(selected) === Number(y) ? ' selected' : ''}>${y}</option>`).join('');
     const monthOptions = (selected) => `<option value=""${!selected ? ' selected' : ''}>${esc(t('stats_all_months', 'Todos los meses'))}</option>`
       + STATS_MONTHS.map((m) => `<option value="${m.value}"${selected === m.value ? ' selected' : ''}>${m.label}</option>`).join('');
@@ -3959,6 +4015,16 @@
             <td class="text-right text-forest font-medium">${esc(item.total)}</td>
           </tr>`).join('')
       : `<tr><td colspan="2" class="py-6 text-center text-xs text-earth/50">${esc(t('no_data', 'No hay datos.'))}</td></tr>`;
+    const rangeRows = (rows) => rows.length
+      ? rows.map((item) => `
+          <tr class="border-b border-earth/10 py-3">
+            <td class="py-2 text-earth/80 whitespace-nowrap">${esc(fmtDate(item.checkIn))}</td>
+            <td class="py-2 text-earth/80 whitespace-nowrap">${esc(fmtDate(item.checkOut))}</td>
+            <td class="py-2 text-earth/70">${esc(item.nights)}</td>
+            <td class="py-2 text-right text-forest font-medium">${esc(item.total)}</td>
+            <td class="py-2 text-right text-earth/60 whitespace-nowrap">${esc(fmtDateTime(item.lastQueriedAt))}</td>
+          </tr>`).join('')
+      : `<tr><td colspan="5" class="py-6 text-center text-xs text-earth/50">${esc(t('no_data', 'No hay datos.'))}</td></tr>`;
 
     if (statsState.chart) {
       statsState.chart.destroy();
@@ -3978,18 +4044,18 @@
               <div>
                 <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1">${esc(t('stats_from', 'Desde'))}</label>
                 <div class="flex gap-2">
-                  <select data-change="stats-year-from" class="${fieldClass}" aria-label="${esc(t('stats_from', 'Desde'))} año">${yearOptions(statsState.yearFrom)}</select>
-                  <select data-change="stats-month-from" class="${fieldClass}" aria-label="${esc(t('stats_from', 'Desde'))} mes">${monthOptions(statsState.monthFrom)}</select>
+                  <select data-change="stats-year-from" class="${yearFieldClass}" aria-label="${esc(t('stats_from', 'Desde'))} año">${yearOptions(statsState.yearFrom)}</select>
+                  <select data-change="stats-month-from" class="${monthFieldClass}" aria-label="${esc(t('stats_from', 'Desde'))} mes">${monthOptions(statsState.monthFrom)}</select>
                 </div>
               </div>
             </div>
-            <div class="text-earth/40 text-xs">→</div>
+            <div class="flex h-[38px] items-center text-earth/40 text-xs" aria-hidden="true">→</div>
             <div class="flex items-end gap-2">
               <div>
                 <label class="block text-[10px] uppercase tracking-widest text-earth/60 mb-1">${esc(t('stats_to', 'Hasta'))}</label>
                 <div class="flex gap-2">
-                  <select data-change="stats-year-to" class="${fieldClass}" aria-label="${esc(t('stats_to', 'Hasta'))} año">${yearOptions(statsState.yearTo)}</select>
-                  <select data-change="stats-month-to" class="${fieldClass}" aria-label="${esc(t('stats_to', 'Hasta'))} mes">${monthOptions(statsState.monthTo)}</select>
+                  <select data-change="stats-year-to" class="${yearFieldClass}" aria-label="${esc(t('stats_to', 'Hasta'))} año">${yearOptions(statsState.yearTo)}</select>
+                  <select data-change="stats-month-to" class="${monthFieldClass}" aria-label="${esc(t('stats_to', 'Hasta'))} mes">${monthOptions(statsState.monthTo)}</select>
                 </div>
               </div>
             </div>
@@ -4045,6 +4111,25 @@
                 <tbody>${dayRows(queriesByDay)}</tbody>
               </table>
             </div>
+          </div>
+        </div>
+
+        <div class="bg-sand-light border border-earth/10 p-6 md:p-8">
+          <h3 class="font-serif text-xl text-forest font-light mb-1">${esc(statsStr('Días de reserva consultados', 'Requested stay dates'))}</h3>
+          <p class="text-xs text-earth/60 font-light mb-4">${esc(statsStr('Rangos de fechas consultados por los visitantes en el periodo seleccionado.', 'Date ranges queried by visitors in the selected period.'))}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm font-light">
+              <thead>
+                <tr class="border-b border-earth/10 text-[10px] uppercase tracking-widest text-earth/60">
+                  <th class="pb-3 text-left">${esc(t('label_checkin', 'Entrada'))}</th>
+                  <th class="pb-3 text-left">${esc(t('label_checkout', 'Salida'))}</th>
+                  <th class="pb-3 text-left">${esc(statsStr('Noches', 'Nights'))}</th>
+                  <th class="pb-3 text-right">${esc(t('stats_queries', 'Consultas'))}</th>
+                  <th class="pb-3 text-right">${esc(statsStr('Última consulta', 'Last inquiry'))}</th>
+                </tr>
+              </thead>
+              <tbody>${rangeRows(queriedRanges)}</tbody>
+            </table>
           </div>
         </div>
       </div>`;
