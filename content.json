@@ -3692,8 +3692,8 @@
   {
     "key": "villa_title",
     "group": "villa",
-    "valueEs": "Villa Completa (12-14 pax)",
-    "valueEn": "Full Villa (12-14 guests)"
+    "valueEs": "Villa Completa (12 pax)",
+    "valueEn": "Full Villa (12 guests)"
   },
   {
     "key": "whatsapp_contact",
