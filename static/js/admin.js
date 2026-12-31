@@ -1931,10 +1931,45 @@
            <button type="button" class="text-[10px] uppercase tracking-widest border border-earth/30 px-3 py-1.5 hover:bg-earth/10 transition-colors" data-action="review-import-open">${esc(t('reviews_import_btn', 'Importar CSV'))}</button>`
         )}
 
-        <div class="flex items-center gap-2 flex-wrap text-[11px]">
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-forest/10 text-forest">${esc(total)} reseñas</span>
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-green-100 text-green-700">${esc(publishedCount)} publicadas</span>
-          <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 bg-forest/10 text-forest">★ ${esc(average)} / 5</span>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <article class="bg-forest/5 border border-forest/20 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-earth/50">${esc(t('tab_reviews', 'Reseñas'))}</p>
+              <p class="font-serif text-3xl text-forest mt-2 leading-none">${esc(total)}</p>
+              <p class="text-[11px] text-earth/60 mt-2">${esc(t('reviews_list_title', 'Reseñas registradas'))}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 9h8M8 13h5" />
+              </svg>
+            </span>
+          </article>
+          <article class="bg-green-50 border border-green-200 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-green-800">${esc(userLang === 'en' ? 'Published' : 'Publicadas')}</p>
+              <p class="font-serif text-3xl text-green-800 mt-2 leading-none">${esc(publishedCount)}</p>
+              <p class="text-[11px] text-green-700 mt-2">${esc(userLang === 'en' ? 'Visible on the website' : 'Visibles en la web')}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+              </svg>
+            </span>
+          </article>
+          <article class="bg-amber-50 border border-amber-200 p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-amber-800">${esc(t('reviews_avg_label', 'Valoración media'))}</p>
+              <p class="font-serif text-3xl text-amber-800 mt-2 leading-none">★ ${esc(average)} / 5</p>
+              <p class="text-[11px] text-amber-700 mt-2">${esc(userLang === 'en' ? 'Based on all reviews' : 'Según todas las reseñas')}</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
+              </svg>
+            </span>
+          </article>
         </div>
 
         ${formHtml}
