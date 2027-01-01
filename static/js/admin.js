@@ -54,11 +54,11 @@
   const OWNER_PERMISSION_TABS = [
     ['dashboard', 'tab_dashboard'],
     ['bookings', 'tab_bookings'],
-    ['pricing', 'tab_pricing'],
     ['ical', 'tab_ical'],
+    ['pricing', 'tab_pricing'],
     ['reviews', 'tab_reviews'],
-    ['media', 'tab_media'],
     ['texts', 'tab_texts'],
+    ['media', 'tab_media'],
     ['appearance', 'tab_appearance'],
   ];
 
@@ -1325,6 +1325,14 @@
       const discText = (b.discountCents || 0) > 0
         ? `<div class="text-xs text-earth/50">Descuento: <span class="font-medium">-${esc(money(b.discountCents))}</span>${b.discountType === 'percentage' ? ` (${esc(b.discountValue)}%)` : ''}${b.discountReason ? ` · ${esc(b.discountReason)}` : ''}</div>`
         : '';
+      const webAndPromoText = [
+        (b.webDiscountCents || 0) > 0
+          ? `<div class="text-xs text-earth/50">${esc(userLang === 'en' ? 'Web discount' : 'Descuento web')}: -${esc(money(b.webDiscountCents))}${b.webDiscountPercent ? ` (${esc(b.webDiscountPercent)}%)` : ''}</div>`
+          : '',
+        b.promoCode
+          ? `<div class="text-xs text-earth/50">${esc(userLang === 'en' ? 'Code' : 'Código')}: <span class="font-mono text-forest">${esc(b.promoCode)}</span>${(b.promoDiscountCents || 0) > 0 ? ` · -${esc(money(b.promoDiscountCents))}` : ''}${b.promoDiscountType === 'percent' && b.promoDiscountValue ? ` (${esc(b.promoDiscountValue)}%)` : ''}</div>`
+          : '',
+      ].filter(Boolean).join('');
       return `
         <tr class="border-t border-earth/10">
           <td class="p-3 whitespace-nowrap"><span class="font-medium">#${esc(b.id)}</span><div class="text-xs text-earth/50">${esc(fmtDate(b.createdAt))}</div></td>
@@ -1346,6 +1354,7 @@
             ${isAirbnb ? '<span class="text-earth/40">—</span>' : `
               <div class="font-medium">${esc(money(b.totalCents))}</div>
               ${(b.discountCents || 0) > 0 ? `<div class="text-xs text-earth/50">Subtotal: ${esc(money(b.subtotalCents))}</div>` : ''}
+              ${webAndPromoText}
               ${discText}
               <div class="text-xs text-earth/50">Señal: ${esc(money(b.depositCents || 0))}</div>
               <div class="mt-1">${paymentBadge(b.paymentStatus)}</div>`}
@@ -3334,6 +3343,476 @@
   };
 
   TAB_RENDERERS.ical = renderIcal;
+
+  // ==========================================================================
+  // 8b. Marketing
+  // ==========================================================================
+
+  const marketingState = { data: null, templateLang: null };
+
+  const MARKETING_TEMPLATE_FIELDS = [
+    ['subject', 'Asunto', 'Subject', 'input'],
+    ['kicker', 'Antetítulo', 'Kicker', 'input'],
+    ['preheader', 'Texto de vista previa', 'Preheader', 'input'],
+    ['title', 'Título', 'Title', 'input'],
+    ['greeting', 'Saludo (con nombre)', 'Greeting (with name)', 'input'],
+    ['greeting_anonymous', 'Saludo (sin nombre)', 'Greeting (without name)', 'input'],
+    ['intro', 'Introducción', 'Intro', 'textarea'],
+    ['discount_label', 'Etiqueta del descuento', 'Discount label', 'input'],
+    ['discount_caption', 'Texto bajo el descuento', 'Discount caption', 'input'],
+    ['conditions', 'Condiciones de la promoción', 'Promotion conditions', 'textarea'],
+    ['code_label', 'Etiqueta del código', 'Code label', 'input'],
+    ['code_instructions', 'Instrucciones del código', 'Code instructions', 'textarea'],
+    ['contact_intro', 'Texto de contacto', 'Contact intro', 'input'],
+    ['signoff', 'Despedida', 'Sign-off', 'input'],
+    ['team', 'Firma', 'Team signature', 'input'],
+  ];
+
+  function marketingText(es, en) {
+    return userLang === 'en' ? en : es;
+  }
+
+  function marketingDiscountLabel(type, value) {
+    if (type === 'euros') return money(Number(value) || 0);
+    return `${Number(value) || 0}%`;
+  }
+
+  function marketingParseEmails(value) {
+    return String(value || '')
+      .split(/[\s,;]+/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  function marketingValidEmail(email) {
+    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(email || ''));
+  }
+
+  function marketingGuestRows(guests) {
+    if (!guests.length) {
+      return `<tr><td colspan="5" class="py-8 text-center text-xs text-earth/50">${esc(marketingText('No hay huéspedes con correo electrónico en las reservas.', 'No guests with an email address in bookings.'))}</td></tr>`;
+    }
+    return guests.map((g) => {
+      const search = `${g.name || ''} ${g.email || ''}`.toLowerCase();
+      const promoText = g.promotionsCount
+        ? marketingText(`${g.promotionsCount} envío(s) · ${fmtDate(g.lastPromotedAt)}`, `${g.promotionsCount} sent · ${fmtDate(g.lastPromotedAt)}`)
+        : '—';
+      return `
+        <tr class="border-t border-earth/10" data-marketing-guest-row data-search="${esc(search)}">
+          <td class="py-3 pl-3 pr-2 align-top w-8">
+            <input type="checkbox" name="marketingGuest" value="${esc(g.email)}" data-change="marketing-recipient" class="mt-0.5 h-4 w-4 accent-forest" aria-label="${esc(g.email)}" />
+          </td>
+          <td class="py-3 pr-3">
+            <div class="text-sm text-forest">${esc(g.name || marketingText('Sin nombre', 'No name'))}</div>
+            <div class="text-[11px] text-earth/55 break-all">${esc(g.email)}</div>
+          </td>
+          <td class="py-3 pr-3 text-xs text-earth/70 whitespace-nowrap">${esc(g.bookingsCount)}</td>
+          <td class="py-3 pr-3 text-xs text-earth/70 whitespace-nowrap">${esc(g.lastCheckIn ? fmtDate(g.lastCheckIn) : '—')}</td>
+          <td class="py-3 pr-3 text-xs text-earth/70 whitespace-nowrap">${esc(promoText)}</td>
+        </tr>`;
+    }).join('');
+  }
+
+  function marketingTemplateFieldsHtml(tpl) {
+    const values = tpl || {};
+    const labelClass = 'block text-[10px] uppercase tracking-widest text-earth/60 mb-1';
+    const fieldClass = 'w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest';
+    return MARKETING_TEMPLATE_FIELDS.map(([key, labelEs, labelEn, kind]) => {
+      const label = marketingText(labelEs, labelEn);
+      const value = values[key] || '';
+      if (kind === 'textarea') {
+        return `
+          <label class="block md:col-span-2 ${labelClass}">
+            ${esc(label)}
+            <textarea class="${fieldClass} min-h-[84px] mt-1 normal-case tracking-normal" name="${esc(key)}" data-template-field required>${esc(value)}</textarea>
+          </label>`;
+      }
+      return `
+        <label class="block ${labelClass}">
+          ${esc(label)}
+          <input type="text" class="${fieldClass} mt-1 normal-case tracking-normal" name="${esc(key)}" data-template-field value="${esc(value)}" required />
+        </label>`;
+    }).join('');
+  }
+
+  function marketingTemplateSectionHtml(data) {
+    const templates = data.emailTemplates || {};
+    const lang = marketingState.templateLang || (userLang === 'en' ? 'en' : 'es');
+    marketingState.templateLang = lang;
+    const tpl = templates[lang] || templates.es || {};
+    return `
+      <form class="bg-sand-light p-6 md:p-8 border border-earth/10 space-y-5" data-form="marketing-template">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-xl text-forest font-light mb-1">${esc(marketingText('Texto del correo', 'Email text'))}</h3>
+            <p class="text-xs text-earth/60 font-light">${esc(marketingText(
+              'Personaliza el contenido del correo promocional. Puedes usar los marcadores {name}, {discount}, {brand} y {code}; el código es único para cada destinatario.',
+              'Customise the promotional email content. You can use the placeholders {name}, {discount}, {brand} and {code}; the code is unique for each recipient.',
+            ))}</p>
+          </div>
+          <label class="block text-[10px] uppercase tracking-widest text-earth/60 shrink-0">
+            ${esc(marketingText('Idioma del correo', 'Email language'))}
+            <select name="lang" data-change="marketing-template-lang" class="mt-1 w-full sm:w-44 bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest">
+              <option value="es"${lang === 'es' ? ' selected' : ''}>Español</option>
+              <option value="en"${lang === 'en' ? ' selected' : ''}>English</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${marketingTemplateFieldsHtml(tpl)}
+        </div>
+        <div class="flex justify-end border-t border-earth/10 pt-5">
+          <button type="submit" class="px-5 py-2 bg-forest text-sand text-[10px] uppercase tracking-widest hover:bg-forest-light transition-all disabled:opacity-60 disabled:cursor-not-allowed">${esc(marketingText('Guardar texto del correo', 'Save email text'))}</button>
+        </div>
+      </form>`;
+  }
+
+  function marketingHistoryRows(promotions) {
+    if (!promotions.length) {
+      return `<tr><td colspan="6" class="py-8 text-center text-xs text-earth/50">${esc(marketingText('Aún no se ha enviado ninguna promoción.', 'No promotions sent yet.'))}</td></tr>`;
+    }
+    return promotions.map((p) => `
+      <tr class="border-t border-earth/10">
+        <td class="py-3 pr-3 text-xs text-earth/70 whitespace-nowrap">${esc(fmtDateTime(p.sentAt))}</td>
+        <td class="py-3 pr-3">
+          <div class="text-sm text-forest">${esc(p.name || '—')}</div>
+          <div class="text-[11px] text-earth/55 break-all">${esc(p.email)}</div>
+        </td>
+        <td class="py-3 pr-3 text-xs text-earth/80 whitespace-nowrap">
+          ${p.promoCode ? `<code class="font-mono text-[11px] tracking-wider text-forest">${esc(p.promoCode)}</code>` : '—'}
+          ${p.promoCode ? (p.usedAt
+            ? `<div class="text-[10px] text-earth/50 mt-1">${esc(marketingText(`Usado ${fmtDateTime(p.usedAt)}`, `Used ${fmtDateTime(p.usedAt)}`))}</div>`
+            : `<div class="text-[10px] text-green-700 mt-1">${esc(marketingText('Sin usar', 'Unused'))}</div>`) : ''}
+        </td>
+        <td class="py-3 pr-3 text-xs text-earth/80 whitespace-nowrap">${esc(marketingDiscountLabel(p.discountType, p.discountValue))}</td>
+        <td class="py-3 pr-3 text-xs text-earth/70 whitespace-nowrap">${esc(p.source === 'booking' ? marketingText('Huésped', 'Guest') : marketingText('Manual', 'Manual'))}</td>
+        <td class="py-3 pr-3 text-xs">
+          ${badge(p.status === 'sent' ? marketingText('Enviado', 'Sent') : marketingText('Fallido', 'Failed'), p.status === 'sent' ? 'ok' : 'error')}
+          ${p.error ? `<div class="text-[10px] text-red-700 mt-1 max-w-[240px] break-words">${esc(p.error)}</div>` : ''}
+        </td>
+      </tr>`).join('');
+  }
+
+  function marketingHtml() {
+    const data = marketingState.data || {};
+    const guests = Array.isArray(data.guests) ? data.guests : [];
+    const promotions = Array.isArray(data.promotions) ? data.promotions : [];
+    const stats = data.stats || {};
+    const fieldClass = 'w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest';
+    const labelClass = 'block text-[10px] uppercase tracking-widest text-earth/60 mb-1';
+    return `
+      <div class="space-y-6">
+        ${pageHead(
+          marketingText('Marketing', 'Marketing'),
+          marketingText('Envía promociones con descuento a huéspedes y contactos.', 'Send discount promotions to guests and contacts.'),
+        )}
+        ${!data.smtpConfigured ? alertBox(
+          marketingText('El servidor SMTP no está configurado. Configura el correo antes de enviar promociones.', 'The SMTP server is not configured. Set up email before sending promotions.'),
+          'warn',
+        ) : ''}
+
+        ${marketingTemplateSectionHtml(data)}
+
+        <form class="bg-sand-light p-6 md:p-8 border border-earth/10 space-y-6" data-form="marketing-send">
+          <div>
+            <h3 class="font-serif text-xl text-forest font-light mb-1">${esc(marketingText('Crear promoción', 'Create promotion'))}</h3>
+            <p class="text-xs text-earth/60 font-light">${esc(marketingText('Elige el descuento y los destinatarios. Se enviará un correo individualizado a cada correo marcado con su propio código de un solo uso.', 'Choose the discount and recipients. An individual email will be sent to each ticked address with its own single-use code.'))}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="${labelClass}">${esc(marketingText('Tipo de descuento', 'Discount type'))}</label>
+              <select class="${fieldClass}" name="discountType" data-change="marketing-discount-type">
+                <option value="percent">${esc(marketingText('Porcentaje (%)', 'Percentage (%)'))}</option>
+                <option value="euros">${esc(marketingText('Importe fijo (€)', 'Fixed amount (€)'))}</option>
+              </select>
+            </div>
+            <div>
+              <label class="${labelClass}">${esc(marketingText('Valor del descuento', 'Discount value'))}</label>
+              <div class="flex items-center gap-2">
+                <input type="number" class="${fieldClass}" id="marketing-discount-value" name="discountValue" min="1" max="100" step="1" required placeholder="10" data-input="marketing-discount-value" />
+                <span id="marketing-discount-unit" class="text-sm text-earth/70 w-5 shrink-0">%</span>
+              </div>
+            </div>
+            <div class="flex items-end">
+              <p id="marketing-discount-preview" class="text-sm text-forest font-light py-2">${esc(marketingText('Descuento: —', 'Discount: —'))}</p>
+            </div>
+          </div>
+
+          <div class="border-t border-earth/10 pt-5 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div>
+                <h4 class="font-serif text-lg text-forest font-light">${esc(marketingText('Huéspedes que ya han reservado', 'Guests who have already booked'))}</h4>
+                <p class="text-[11px] text-earth/55 font-light">${esc(marketingText('Marca los correos a los que quieres enviar la promoción.', 'Tick the emails you want to send the promotion to.'))}</p>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <input type="search" class="${fieldClass} sm:w-56" data-input="marketing-search" placeholder="${esc(marketingText('Buscar huésped o correo…', 'Search guest or email…'))}" aria-label="${esc(marketingText('Buscar destinatario', 'Search recipient'))}" />
+                <label class="inline-flex items-center gap-2 text-xs text-earth/75 font-light cursor-pointer whitespace-nowrap">
+                  <input type="checkbox" id="marketing-select-all" data-change="marketing-select-all" class="h-4 w-4 accent-forest" />
+                  ${esc(marketingText('Seleccionar todos', 'Select all'))}
+                </label>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[380px] overflow-y-auto border border-earth/10">
+              <table class="w-full text-left text-sm font-light">
+                <thead class="sticky top-0 bg-sand-light z-10">
+                  <tr class="border-b border-earth/10 text-[10px] uppercase tracking-widest text-earth/60">
+                    <th class="py-2 pl-3 pr-2 w-8"></th>
+                    <th class="py-2 pr-3">${esc(marketingText('Huésped', 'Guest'))}</th>
+                    <th class="py-2 pr-3 whitespace-nowrap">${esc(marketingText('Reservas', 'Bookings'))}</th>
+                    <th class="py-2 pr-3 whitespace-nowrap">${esc(marketingText('Última entrada', 'Last check-in'))}</th>
+                    <th class="py-2 pr-3 whitespace-nowrap">${esc(marketingText('Promociones', 'Promotions'))}</th>
+                  </tr>
+                </thead>
+                <tbody>${marketingGuestRows(guests)}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="border-t border-earth/10 pt-5">
+            <label class="${labelClass}">${esc(marketingText('Correos indicados manualmente', 'Manually entered emails'))}</label>
+            <textarea class="${fieldClass} min-h-[92px]" name="manualEmails" data-input="marketing-manual" placeholder="${esc(marketingText('correo1@ejemplo.com, correo2@ejemplo.com', 'email1@example.com, email2@example.com'))}"></textarea>
+            <p class="text-[11px] text-earth/50 font-light mt-1">${esc(marketingText('Separa varios correos con comas, punto y coma o saltos de línea. Se añadirán a los huéspedes marcados.', 'Separate multiple emails with commas, semicolons or line breaks. They will be added to the ticked guests.'))}</p>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-t border-earth/10 pt-5">
+            <p class="text-xs text-earth/70 font-light" id="marketing-summary"></p>
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button type="button" class="px-4 py-2 border border-earth/30 text-[10px] uppercase tracking-widest hover:bg-earth/10 transition-colors" data-action="marketing-reset">${esc(marketingText('Limpiar', 'Clear'))}</button>
+              <button type="submit" class="px-5 py-2 bg-forest text-sand text-[10px] uppercase tracking-widest hover:bg-forest-light transition-all disabled:opacity-60 disabled:cursor-not-allowed">${esc(marketingText('Enviar promoción', 'Send promotion'))}</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="bg-sand-light p-6 md:p-8 border border-earth/10">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-xl text-forest font-light mb-1">${esc(marketingText('Historial de promociones enviadas', 'Sent promotion history'))}</h3>
+              <p class="text-xs text-earth/60 font-light">${esc(marketingText('Registro de a quién se le ha enviado cada promoción y su código de un solo uso.', 'Log of who each promotion has been sent to and its single-use code.'))}</p>
+            </div>
+            <p class="text-[10px] uppercase tracking-widest text-earth/50 whitespace-nowrap">${esc(marketingText(
+              `${Number(stats.guestCount) || 0} huésped(es) · ${Number(stats.promotionCount) || 0} registro(s)`,
+              `${Number(stats.guestCount) || 0} guest(s) · ${Number(stats.promotionCount) || 0} record(s)`,
+            ))}</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="border-b border-earth/10 text-[10px] uppercase tracking-widest text-earth/60">
+                  <th class="pb-3 pr-3 whitespace-nowrap">${esc(marketingText('Fecha', 'Date'))}</th>
+                  <th class="pb-3 pr-3">${esc(marketingText('Destinatario', 'Recipient'))}</th>
+                  <th class="pb-3 pr-3 whitespace-nowrap">${esc(marketingText('Código', 'Code'))}</th>
+                  <th class="pb-3 pr-3 whitespace-nowrap">${esc(marketingText('Descuento', 'Discount'))}</th>
+                  <th class="pb-3 pr-3 whitespace-nowrap">${esc(marketingText('Origen', 'Source'))}</th>
+                  <th class="pb-3 pr-3 whitespace-nowrap">${esc(marketingText('Estado', 'Status'))}</th>
+                </tr>
+              </thead>
+              <tbody>${marketingHistoryRows(promotions)}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function updateMarketingSummary() {
+    const form = contentEl.querySelector('form[data-form="marketing-send"]');
+    if (!form) return;
+    const guestCount = form.querySelectorAll('input[name="marketingGuest"]:checked').length;
+    const manualEmails = marketingParseEmails(form.elements.manualEmails.value);
+    const uniqueManual = Array.from(new Set(manualEmails.map((e) => e.toLowerCase()))).length;
+    const summaryEl = form.querySelector('#marketing-summary');
+    if (summaryEl) {
+      summaryEl.textContent = marketingText(
+        `${guestCount} huésped(es) seleccionado(s) · ${uniqueManual} correo(s) manual(es) · Total: ${guestCount + uniqueManual} destinatario(s)`,
+        `${guestCount} guest(s) selected · ${uniqueManual} manual email(s) · Total: ${guestCount + uniqueManual} recipient(s)`,
+      );
+    }
+    const type = form.elements.discountType.value;
+    const raw = (form.elements.discountValue.value || '').trim();
+    const previewEl = form.querySelector('#marketing-discount-preview');
+    if (previewEl) {
+      let valueText = '—';
+      if (raw) {
+        if (type === 'euros') {
+          const cents = parseEuro(raw);
+          valueText = Number.isFinite(cents) ? money(cents) : '—';
+        } else {
+          const num = Number(raw);
+          valueText = Number.isFinite(num) ? `${num}%` : '—';
+        }
+      }
+      previewEl.textContent = marketingText(`Descuento: ${valueText}`, `Discount: ${valueText}`);
+    }
+    const selectAll = form.querySelector('#marketing-select-all');
+    if (selectAll) {
+      const boxes = Array.from(form.querySelectorAll('input[name="marketingGuest"]'));
+      const checked = boxes.filter((cb) => cb.checked).length;
+      selectAll.checked = boxes.length > 0 && checked === boxes.length;
+      selectAll.indeterminate = checked > 0 && checked < boxes.length;
+    }
+  }
+
+  function paintMarketing() {
+    contentEl.innerHTML = marketingHtml();
+    updateMarketingSummary();
+  }
+
+  async function renderMarketing(token) {
+    const data = await api('GET', '/api/admin/marketing');
+    if (!currentTabToken(token, 'marketing')) return;
+    marketingState.data = data || {};
+    if (!marketingState.templateLang) {
+      marketingState.templateLang = userLang === 'en' ? 'en' : 'es';
+    }
+    paintMarketing();
+  }
+
+  changeHandlers['marketing-template-lang'] = (el) => {
+    const form = el.closest('form');
+    if (!form) return;
+    const templates = (marketingState.data && marketingState.data.emailTemplates) || {};
+    const tpl = templates[el.value] || {};
+    marketingState.templateLang = el.value;
+    form.querySelectorAll('[data-template-field]').forEach((field) => {
+      field.value = tpl[field.name] || '';
+    });
+  };
+
+  forms['marketing-template'] = async (form, event) => {
+    const submitBtn = event && event.submitter ? event.submitter : form.querySelector('button[type="submit"]');
+    const lang = form.elements.lang.value;
+    const template = {};
+    form.querySelectorAll('[data-template-field]').forEach((field) => {
+      template[field.name] = field.value.trim();
+    });
+    await withBusy(submitBtn, async () => {
+      await api('PUT', '/api/admin/marketing/email-template', { lang, template });
+      marketingState.templateLang = lang;
+      toast(marketingText('Texto del correo guardado.', 'Email text saved.'));
+      await renderTab('marketing');
+    });
+  };
+
+  changeHandlers['marketing-discount-type'] = (el) => {
+    const form = el.closest('form');
+    if (!form) return;
+    const input = form.querySelector('#marketing-discount-value');
+    const unit = form.querySelector('#marketing-discount-unit');
+    if (!input) return;
+    if (el.value === 'euros') {
+      input.min = '1';
+      input.max = '10000';
+      input.step = '0.01';
+      input.placeholder = '50';
+      if (unit) unit.textContent = '€';
+    } else {
+      input.min = '1';
+      input.max = '100';
+      input.step = '1';
+      input.placeholder = '10';
+      if (unit) unit.textContent = '%';
+    }
+    updateMarketingSummary();
+  };
+
+  inputHandlers['marketing-discount-value'] = () => updateMarketingSummary();
+  inputHandlers['marketing-manual'] = () => updateMarketingSummary();
+  inputHandlers['marketing-search'] = (el) => {
+    const q = (el.value || '').trim().toLowerCase();
+    contentEl.querySelectorAll('[data-marketing-guest-row]').forEach((row) => {
+      row.classList.toggle('hidden', Boolean(q) && !row.dataset.search.includes(q));
+    });
+  };
+  changeHandlers['marketing-recipient'] = () => updateMarketingSummary();
+  changeHandlers['marketing-select-all'] = (el) => {
+    const form = el.closest('form');
+    if (!form) return;
+    form.querySelectorAll('input[name="marketingGuest"]').forEach((cb) => {
+      cb.checked = el.checked;
+    });
+    updateMarketingSummary();
+  };
+
+  actions['marketing-reset'] = () => paintMarketing();
+
+  forms['marketing-send'] = async (form, event) => {
+    const submitBtn = event && event.submitter ? event.submitter : form.querySelector('button[type="submit"]');
+    const type = form.elements.discountType.value;
+    const rawValue = (form.elements.discountValue.value || '').trim();
+    let discountValue;
+    if (type === 'percent') {
+      if (!/^\d+$/.test(rawValue)) {
+        throw new Error(marketingText('El porcentaje debe ser un número entero entre 1 y 100.', 'Percentage must be a whole number between 1 and 100.'));
+      }
+      discountValue = Number.parseInt(rawValue, 10);
+      if (discountValue < 1 || discountValue > 100) {
+        throw new Error(marketingText('El porcentaje debe estar entre 1 y 100.', 'Percentage must be between 1 and 100.'));
+      }
+    } else {
+      discountValue = parseEuro(rawValue);
+      if (!Number.isFinite(discountValue) || discountValue < 1 || discountValue > 1000000) {
+        throw new Error(marketingText('El importe debe ser mayor que 0 y como máximo 10000 €.', 'Amount must be greater than 0 and at most 10000 €.'));
+      }
+    }
+    const bookingEmails = Array.from(form.querySelectorAll('input[name="marketingGuest"]:checked'))
+      .map((cb) => cb.value);
+    const manualRaw = marketingParseEmails(form.elements.manualEmails.value);
+    const manualEmails = [];
+    const invalid = [];
+    const seenManual = new Set();
+    manualRaw.forEach((email) => {
+      if (!marketingValidEmail(email)) {
+        invalid.push(email);
+        return;
+      }
+      const key = email.toLowerCase();
+      if (!seenManual.has(key)) {
+        seenManual.add(key);
+        manualEmails.push(email);
+      }
+    });
+    if (invalid.length) {
+      throw new Error(marketingText(`Correos no válidos: ${invalid.join(', ')}`, `Invalid emails: ${invalid.join(', ')}`));
+    }
+    const uniqueKeys = new Set([
+      ...bookingEmails.map((e) => e.toLowerCase()),
+      ...manualEmails.map((e) => e.toLowerCase()),
+    ]);
+    if (!uniqueKeys.size) {
+      throw new Error(marketingText('Selecciona al menos un huésped o indica algún correo.', 'Select at least one guest or enter an email.'));
+    }
+    const label = type === 'euros' ? money(discountValue) : `${discountValue}%`;
+    const confirmMsg = marketingText(
+      `¿Enviar un descuento de ${label} a ${uniqueKeys.size} destinatario(s)? Cada uno recibirá su propio código de un solo uso.`,
+      `Send a ${label} discount to ${uniqueKeys.size} recipient(s)? Each will receive their own single-use code.`,
+    );
+    if (!window.confirm(confirmMsg)) return;
+    await withBusy(submitBtn, async () => {
+      const result = await api('POST', '/api/admin/marketing/send', {
+        discountType: type,
+        discountValue,
+        bookingEmails,
+        manualEmails,
+        lang: userLang,
+      });
+      const sent = Number(result && result.sent) || 0;
+      const failed = Number(result && result.failed) || 0;
+      if (failed > 0) {
+        toast(marketingText(
+          `Promoción enviada a ${sent} destinatario(s); ${failed} fallido(s).`,
+          `Promotion sent to ${sent} recipient(s); ${failed} failed.`,
+        ), 'warn');
+      } else {
+        toast(marketingText(
+          `Promoción enviada a ${sent} destinatario(s).`,
+          `Promotion sent to ${sent} recipient(s).`,
+        ));
+      }
+      await renderTab('marketing');
+    });
+  };
+
+  TAB_RENDERERS.marketing = renderMarketing;
 
   // ==========================================================================
   // 9. Usuarios y asignación de villas

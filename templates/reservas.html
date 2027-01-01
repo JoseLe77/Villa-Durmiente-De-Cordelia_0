@@ -178,6 +178,11 @@
               <select id="modal-children" class="w-full bg-sand-light border border-earth/20 px-2 py-2 text-xs focus:outline-none"></select>
             </div>
           </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-earth/70 mb-1" for="modal-promo-code">{{ ('Código de promoción' if lang == 'es' else 'Promotion code') }}</label>
+            <input type="text" id="modal-promo-code" maxlength="60" autocomplete="off" spellcheck="false" placeholder="{{ ('Ej. VD-AB12-CD34' if lang == 'es' else 'e.g. VD-AB12-CD34') }}" class="w-full bg-sand-light border border-earth/20 px-4 py-2.5 uppercase tracking-widest text-sm focus:outline-none focus:border-forest" />
+            <p class="text-[10px] text-earth/50 font-light mt-1">{{ ('Opcional. Un solo uso y asignado al correo de la reserva.' if lang == 'es' else 'Optional. Single use and assigned to the booking email address.') }}</p>
+          </div>
           <div id="modal-checking" class="hidden p-3 bg-forest/10 border border-forest/20 text-forest text-xs text-center font-light" role="status" aria-live="polite">{{ tr('availability_checking') }}</div>
           <div id="modal-busy" class="hidden p-3 bg-red-50 border border-red-200 text-red-700 text-xs text-center font-light" role="alert" aria-live="assertive">{{ tr('availability_busy') }}</div>
           <div id="modal-error" class="hidden p-3 bg-red-50 border border-red-200 text-red-700 text-xs text-center font-light" role="alert" aria-live="assertive"></div>
@@ -188,6 +193,7 @@
           </div>
           <div id="modal-quote-wrap" class="hidden space-y-4">
             <p id="modal-quote-text" class="text-sm text-earth/60"></p>
+            <div id="modal-promo-lines" class="hidden space-y-1 text-xs text-earth/70"></div>
             <p id="modal-deposit-text" class="text-xs text-earth/60"></p>
           </div>
           <p id="modal-booking-error" role="alert" aria-live="assertive" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2"></p>
@@ -273,6 +279,12 @@
     "calendar_select_checkout": {{ tr('calendar_select_checkout')|tojson }},
     "calendar_range_selected": {{ tr('calendar_range_selected')|tojson }},
     "calendar_invalid_range": {{ tr('calendar_invalid_range')|tojson }},
+    "promo_code_invalid": {{ ('El código promocional no es válido.' if lang == 'es' else 'The promotion code is not valid.')|tojson }},
+    "promo_code_used": {{ ('Este código promocional ya se ha utilizado.' if lang == 'es' else 'This promotion code has already been used.')|tojson }},
+    "promo_code_email_mismatch": {{ ('Este código promocional está asignado a otro correo electrónico.' if lang == 'es' else 'This promotion code is assigned to another email address.')|tojson }},
+    "promo_email_required": {{ ('Indica tu correo electrónico para aplicar el código promocional.' if lang == 'es' else 'Enter your email address to apply the promotion code.')|tojson }},
+    "web_discount_label": {{ ('Descuento web' if lang == 'es' else 'Web discount')|tojson }},
+    "promo_discount_label": {{ ('Código promocional' if lang == 'es' else 'Promotion code')|tojson }},
     "loading": {{ tr('loading')|tojson }},
     "connection_error": {{ tr('connection_error')|tojson }}
   }

@@ -41,6 +41,10 @@ def validate_public_booking(data):
                          required=False, default="")
     if notes is None:
         notes = ""
+    promo_code = check_string(details, data, "promoCode", max_len=60, trim=True,
+                              required=False, default="")
+    if promo_code is None:
+        promo_code = ""
     if (is_int(guests) and is_int(adults) and is_int(children)
             and adults + children != guests):
         add_error(details, "guests", "Guests must equal adults + children")
@@ -59,12 +63,22 @@ def validate_public_booking(data):
         "checkIn": check_in,
         "checkOut": check_out,
         "notes": notes,
+        "promoCode": promo_code,
     }
 
 
 def _delete_unpaid_booking(booking_id):
     conn = get_db()
     try:
+        try:
+            conn.execute(
+                """UPDATE marketing_promotions
+                   SET used_at = NULL, used_booking_id = NULL
+                   WHERE used_booking_id = ?""",
+                (booking_id,),
+            )
+        except Exception:
+            pass
         conn.execute("DELETE FROM bookings WHERE id = ? AND payment_status = 'unpaid'", (booking_id,))
         conn.commit()
     finally:
@@ -90,6 +104,9 @@ def create_booking(data):
             datetime.now(timezone.utc) + timedelta(minutes=hold_minutes)
         ).strftime("%Y-%m-%d %H:%M:%S")
 
+    import marketing
+
+    marketing.ensure_schema()
     conn = get_db()
     try:
         # Bloquea escrituras para que dos reservas simultáneas no pasen ambas
@@ -100,7 +117,12 @@ def create_booking(data):
         check_out = data["checkOut"]
         guests = data["guests"]
         rooms = data["rooms"]
-        result = quote(villa_id, check_in, check_out, guests, rooms, conn=conn)
+        promo_code = (data.get("promoCode") or "").strip()
+        result = quote(
+            villa_id, check_in, check_out, guests, rooms, conn=conn,
+            promo_code=promo_code or None,
+            guest_email=data["guestEmail"] if promo_code else None,
+        )
         if not result["available"]:
             raise HttpError(409, "Las fechas ya no están disponibles.", "not_available")
         if result["nights"] < result["minNights"]:
@@ -117,18 +139,30 @@ def create_booking(data):
                 guest_phone, guests, adults, children, rooms, check_in, check_out,
                 nights, total_cents, deposit_cents, subtotal_cents, discount_type,
                 discount_value, discount_cents, status, source, notes, payment_status,
-                hold_expires_at)
+                hold_expires_at, base_subtotal_cents, web_discount_percent,
+                web_discount_cents, promo_code, promo_discount_type,
+                promo_discount_value, promo_discount_cents)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                       'none', 0, 0, 'pending', 'direct', ?, 'unpaid', ?)""",
+                       'none', 0, 0, 'pending', 'direct', ?, 'unpaid', ?,
+                       ?, ?, ?, ?, ?, ?, ?)""",
             (
                 villa_id, guest_name, data["guestFirstName"], data["guestLastName"],
                 data["guestEmail"], data["guestPhone"], guests,
                 data["adults"], data["children"], rooms, check_in, check_out,
                 result["nights"], result["totalCents"], result["depositCents"],
                 result["totalCents"], data["notes"], hold_expires_at,
+                result.get("baseSubtotalCents"), result.get("webDiscountPercent", 0),
+                result.get("webDiscountCents", 0), result.get("promoCode"),
+                result.get("promoDiscountType"),
+                result.get("promoDiscountValue") or 0,
+                result.get("promoDiscountCents") or 0,
             ),
         )
         booking_id = cur.lastrowid
+        if result.get("promoCode"):
+            marketing.consume_promo_code(
+                conn, result["promoCode"], data["guestEmail"], booking_id
+            )
         conn.commit()
         row = dict(conn.execute("SELECT * FROM bookings WHERE id = ?", (booking_id,)).fetchone())
     except Exception:
@@ -232,6 +266,13 @@ def serialize_booking_admin(row):
         "discountReason": row.get("discount_reason") if row.get("discount_reason") is not None else "",
         "discountAppliedBy": row.get("discount_applied_by"),
         "discountAppliedAt": row.get("discount_applied_at"),
+        "baseSubtotalCents": row.get("base_subtotal_cents"),
+        "webDiscountPercent": row.get("web_discount_percent") or 0,
+        "webDiscountCents": row.get("web_discount_cents") or 0,
+        "promoCode": row.get("promo_code") or None,
+        "promoDiscountType": row.get("promo_discount_type") or None,
+        "promoDiscountValue": row.get("promo_discount_value") or 0,
+        "promoDiscountCents": row.get("promo_discount_cents") or 0,
         "depositCents": row.get("deposit_cents"),
         "status": row["status"],
         "source": row["source"],

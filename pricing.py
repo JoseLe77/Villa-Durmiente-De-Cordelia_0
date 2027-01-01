@@ -134,9 +134,15 @@ def price_nights(villa, rules, nights, rooms=4):
     return {"totalCents": total_cents, "minNights": min_nights, "breakdown": breakdown}
 
 
-def quote(villa_id, check_in, check_out, guests=1, rooms=4, conn=None):
+def quote(
+    villa_id, check_in, check_out, guests=1, rooms=4, conn=None,
+    promo_code=None, guest_email=None,
+):
     owns_conn = conn is None
     if owns_conn:
+        import marketing
+
+        marketing.ensure_schema()
         conn = get_db()
     try:
         row = conn.execute("SELECT * FROM villas WHERE id = ?", (villa_id,)).fetchone()
@@ -166,8 +172,43 @@ def quote(villa_id, check_in, check_out, guests=1, rooms=4, conn=None):
         priced = price_nights(villa, rules, nights, normalized_rooms)
         deposit_percent = villa["deposit_percent"] if villa.get("deposit_percent") is not None else 20
         web_discount_percent = villa["web_discount_percent"] if villa.get("web_discount_percent") is not None else 0
-        discount_cents = js_round(priced["totalCents"] * web_discount_percent / 100)
-        discounted_total = priced["totalCents"] - discount_cents
+        base_subtotal_cents = priced["totalCents"]
+        web_discount_cents = js_round(base_subtotal_cents * web_discount_percent / 100)
+
+        normalized_promo_code = None
+        promo_row = None
+        promo_discount_cents = 0
+        promo_discount_type = None
+        promo_discount_value = 0
+        if promo_code:
+            import marketing
+
+            promo_row = marketing.lookup_promo_code(conn, promo_code, guest_email)
+            if promo_row is not None:
+                normalized_promo_code = marketing.normalize_code(promo_code)
+                promo_discount_type = promo_row.get("discount_type")
+                promo_discount_value = int(promo_row.get("discount_value") or 0)
+                if promo_discount_type == "percent":
+                    combined_percent = min(
+                        100, (web_discount_percent or 0) + promo_discount_value
+                    )
+                    total_discount_cents = js_round(
+                        base_subtotal_cents * combined_percent / 100
+                    )
+                    web_discount_cents = min(web_discount_cents, total_discount_cents)
+                    promo_discount_cents = max(
+                        0, total_discount_cents - web_discount_cents
+                    )
+                else:
+                    after_web = max(
+                        0, base_subtotal_cents - web_discount_cents
+                    )
+                    promo_discount_cents = min(
+                        promo_discount_value, after_web
+                    )
+
+        total_discount_cents = web_discount_cents + promo_discount_cents
+        discounted_total = max(0, base_subtotal_cents - total_discount_cents)
         deposit_cents = js_round(discounted_total * deposit_percent / 100)
         return {
             "villaId": villa_id,
@@ -179,6 +220,15 @@ def quote(villa_id, check_in, check_out, guests=1, rooms=4, conn=None):
             "depositPercent": deposit_percent,
             "depositCents": deposit_cents,
             "minNights": priced["minNights"],
+            "baseSubtotalCents": base_subtotal_cents,
+            "webDiscountPercent": web_discount_percent,
+            "webDiscountCents": web_discount_cents,
+            "promoCode": normalized_promo_code,
+            "promoDiscountType": promo_discount_type,
+            "promoDiscountValue": promo_discount_value,
+            "promoDiscountCents": promo_discount_cents,
+            "promoApplied": bool(promo_row),
+            "discountCents": total_discount_cents,
             "totalCents": discounted_total,
             "averageCents": js_round(discounted_total / len(nights)) if nights else 0,
             "available": is_available(conn, villa_id, check_in, check_out),

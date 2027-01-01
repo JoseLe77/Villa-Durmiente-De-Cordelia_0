@@ -37,6 +37,7 @@
     bookingModalOpen: false,
     booking: false,
     bookingError: '',
+    promoCode: '',
     bookingSuccess: false,
     bookingReference: null,
     paymentNotice: '',
@@ -148,6 +149,8 @@
   const modalFirstName = el('modal-first-name');
   const modalLastName = el('modal-last-name');
   const modalEmail = el('modal-email');
+  const modalPromoCode = el('modal-promo-code');
+  const modalPromoLines = el('modal-promo-lines');
   const modalPhone = el('modal-phone');
   const modalCheckin = el('modal-checkin');
   const modalCheckout = el('modal-checkout');
@@ -303,11 +306,29 @@
       const q = state.quote;
       if (quoteWrap) quoteWrap.classList.remove('hidden');
       if (quoteText) quoteText.textContent = q.nights + ' ' + t('pricing_quote_nights') + ' · ' + t('pricing_quote_total') + ': ' + euros(q.totalCents);
+      if (modalPromoLines) {
+        modalPromoLines.innerHTML = '';
+        const lines = [];
+        if ((q.webDiscountPercent || 0) > 0 || (q.webDiscountCents || 0) > 0) {
+          lines.push(t('web_discount_label') + ' (' + (q.webDiscountPercent || 0) + '%): -' + euros(q.webDiscountCents || 0));
+        }
+        if (q.promoApplied) {
+          const detail = q.promoDiscountType === 'percent' ? ' (' + (q.promoDiscountValue || 0) + '%)' : '';
+          lines.push(t('promo_discount_label') + (q.promoCode ? ' ' + q.promoCode : '') + detail + ': -' + euros(q.promoDiscountCents || 0));
+        }
+        lines.forEach((line) => {
+          const p = document.createElement('p');
+          p.textContent = line;
+          modalPromoLines.appendChild(p);
+        });
+        modalPromoLines.classList.toggle('hidden', lines.length === 0);
+      }
       if (depositText) depositText.textContent = t('deposit_payment_note')
         .replace('{percent}', q.depositPercent)
         .replace('{amount}', euros(q.depositCents));
     } else if (quoteWrap) {
       quoteWrap.classList.add('hidden');
+      if (modalPromoLines) modalPromoLines.classList.add('hidden');
     }
     const errorEl = el('modal-booking-error');
     if (errorEl) {
@@ -562,6 +583,10 @@
     if (api && api.code === 'invalid_guests') return t('error_invalid_guests');
     if (api && (api.code === 'invalid_range' || api.code === 'invalid_date')) return t('error_invalid_range');
     if (api && api.code === 'not_available') return t('availability_busy');
+    if (api && api.code === 'promo_code_invalid') return t('promo_code_invalid');
+    if (api && api.code === 'promo_code_used') return t('promo_code_used');
+    if (api && api.code === 'promo_code_email_mismatch') return t('promo_code_email_mismatch');
+    if (api && api.code === 'promo_email_required') return t('promo_email_required');
     if (api && api.code === 'validation_error') return t('error_invalid_data');
     if (api && api.error) return api.error;
     return t('availability_error');
@@ -581,6 +606,12 @@
         guests: String(state.adults + state.children),
         rooms: String(state.rooms),
       });
+      const promoCode = (modalPromoCode ? modalPromoCode.value.trim() : state.promoCode) || '';
+      const guestEmail = modalEmail ? modalEmail.value.trim() : '';
+      if (promoCode && guestEmail) {
+        params.set('promoCode', promoCode);
+        params.set('guestEmail', guestEmail);
+      }
       const res = await fetch('/api/villas/' + villa.id + '/quote?' + params.toString());
       let payload = null;
       try { payload = await res.json(); } catch (e) { payload = null; }
@@ -669,6 +700,7 @@
     state.bookingModalOpen = true;
     lastFocused = document.activeElement;
     renderModalControls();
+    if (modalPromoCode) modalPromoCode.value = state.promoCode || '';
     renderAvailability();
     renderSearchControls();
     setTimeout(() => {
@@ -698,23 +730,27 @@
     state.bookingError = '';
     renderModalState();
     try {
+      const promoCode = modalPromoCode ? modalPromoCode.value.trim().toUpperCase() : '';
+      state.promoCode = promoCode;
+      const bookingBody = {
+        villaId: villa.id,
+        guestFirstName: modalFirstName.value.trim(),
+        guestLastName: modalLastName.value.trim(),
+        guestEmail: modalEmail.value.trim(),
+        guestPhone: modalPhone.value.trim(),
+        guests: state.adults + state.children,
+        rooms: state.rooms,
+        adults: state.adults,
+        children: state.children,
+        checkIn: state.checkIn,
+        checkOut: state.checkOut,
+        notes: modalNotes.value.trim(),
+      };
+      if (promoCode) bookingBody.promoCode = promoCode;
       const res = await fetch('/api/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          villaId: villa.id,
-          guestFirstName: modalFirstName.value.trim(),
-          guestLastName: modalLastName.value.trim(),
-          guestEmail: modalEmail.value.trim(),
-          guestPhone: modalPhone.value.trim(),
-          guests: state.adults + state.children,
-          rooms: state.rooms,
-          adults: state.adults,
-          children: state.children,
-          checkIn: state.checkIn,
-          checkOut: state.checkOut,
-          notes: modalNotes.value.trim(),
-        }),
+        body: JSON.stringify(bookingBody),
       });
       let payload = null;
       try { payload = await res.json(); } catch (e) { payload = null; }
@@ -730,6 +766,8 @@
       state.bookingSuccess = true;
       state.bookingReference = payload.id;
       state.bookingModalOpen = false;
+      state.promoCode = '';
+      if (modalPromoCode) modalPromoCode.value = '';
       state.availabilityState = 'ok';
       renderAvailability();
       await loadCalendar();
@@ -856,6 +894,30 @@
     });
     const confirmBtn = el('modal-confirm-btn');
     if (confirmBtn) confirmBtn.addEventListener('click', () => { void confirmBooking(); });
+
+    if (modalPromoCode) {
+      modalPromoCode.addEventListener('input', () => {
+        state.promoCode = modalPromoCode.value.trim();
+      });
+      modalPromoCode.addEventListener('change', () => {
+        state.promoCode = modalPromoCode.value.trim().toUpperCase();
+        modalPromoCode.value = state.promoCode;
+        const email = modalEmail ? modalEmail.value.trim() : '';
+        if ((state.promoCode && email) || (state.quote && state.quote.promoApplied)) {
+          void searchAvailability();
+        } else {
+          renderModalState();
+        }
+      });
+    }
+    if (modalEmail) {
+      modalEmail.addEventListener('change', () => {
+        const code = modalPromoCode ? modalPromoCode.value.trim() : '';
+        if (code || (state.quote && state.quote.promoApplied)) {
+          void searchAvailability();
+        }
+      });
+    }
 
     [modalCheckin, modalCheckout].forEach((input) => {
       if (!input) return;

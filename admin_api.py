@@ -18,6 +18,8 @@ from flask import g, jsonify, request
 import auth
 import config
 import ical_scheduler
+import mailer
+import marketing
 import villa_data
 from access import (
     assert_booking_access, assert_ical_feed_access, assert_villa_access, scoped_villa_ids,
@@ -1847,6 +1849,183 @@ def admin_stats_availability():
     })
 
 
+# ---------------------------------------------------------------- marketing
+
+def _marketing_email_list(value, path, details):
+    """Normaliza una lista de emails (lista o texto separado por comas/saltos)."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        raw_items = re.split(r"[\s,;]+", value)
+    elif isinstance(value, list):
+        raw_items = value
+    else:
+        add_error(details, path, "Expected array or string")
+        return []
+    emails = []
+    seen = set()
+    for index, item in enumerate(raw_items):
+        if isinstance(item, str) and not item.strip():
+            continue
+        if not isinstance(item, str):
+            add_error(details, f"{path}.{index}", "Expected string")
+            continue
+        email = item.strip()
+        if len(email) > 254 or not EMAIL_RE.match(email):
+            add_error(details, f"{path}.{index}", "Invalid email")
+            continue
+        key = email.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        emails.append(email)
+    return emails
+
+
+def admin_marketing_get():
+    data = marketing.get_marketing_data()
+    data["smtpConfigured"] = bool(mailer.smtp_configured())
+    data["emailTemplates"] = marketing.get_email_templates()
+    return jsonify(data)
+
+
+def admin_marketing_template_put():
+    user = current_user()
+    data = json_body(request)
+    details = []
+    lang = check_string(
+        details, data, "lang", required=True, enum=("es", "en")
+    )
+    template = data.get("template")
+    if not isinstance(template, dict):
+        add_error(details, "template", "Expected object")
+    if details:
+        validation_error(details)
+    before = marketing.get_email_template(lang)
+    saved = marketing.save_email_template(
+        lang, template, user_id=user["id"] if user else None
+    )
+    _audit_current(
+        "update", "marketing_email_template", lang, before, saved
+    )
+    return jsonify({
+        "ok": True,
+        "lang": lang,
+        "template": saved,
+        "emailTemplates": marketing.get_email_templates(),
+    })
+
+
+def admin_marketing_send():
+    user = current_user()
+    data = json_body(request)
+    details = []
+    discount_type = check_string(
+        details, data, "discountType", required=True, enum=("percent", "euros")
+    )
+    max_value = 100 if discount_type == "percent" else 1000000
+    discount_value = check_int(
+        details, data, "discountValue", min_value=1,
+        max_value=max_value if discount_type in ("percent", "euros") else None,
+    )
+    booking_emails = _marketing_email_list(
+        data.get("bookingEmails"), "bookingEmails", details
+    )
+    manual_emails = _marketing_email_list(
+        data.get("manualEmails"), "manualEmails", details
+    )
+    lang = check_string(
+        details, data, "lang", required=False, default="es", enum=("es", "en")
+    ) or "es"
+    if details:
+        validation_error(details)
+
+    guest_map = {
+        (g.get("email") or "").lower(): g
+        for g in marketing.list_guests()
+    }
+    recipients = []
+    seen = set()
+    for email in booking_emails:
+        key = email.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        guest = guest_map.get(key)
+        if guest:
+            recipients.append({
+                "email": guest["email"],
+                "name": guest.get("name") or "",
+                "source": "booking",
+            })
+        else:
+            recipients.append({"email": email, "name": "", "source": "manual"})
+    for email in manual_emails:
+        key = email.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        recipients.append({"email": email, "name": "", "source": "manual"})
+
+    if not recipients:
+        validation_error([{
+            "path": "recipients",
+            "message": "Selecciona al menos un destinatario o indica algún correo.",
+        }])
+    if len(recipients) > marketing.MAX_RECIPIENTS:
+        validation_error([{
+            "path": "recipients",
+            "message": f"Máximo {marketing.MAX_RECIPIENTS} destinatarios por envío.",
+        }])
+    if not mailer.smtp_configured():
+        raise HttpError(
+            503,
+            "El servidor SMTP no está configurado. Configura el correo antes de enviar promociones.",
+            "smtp_not_configured",
+        )
+
+    batch_id = uuid.uuid4().hex
+    discount_label = marketing.discount_label(discount_type, discount_value)
+    codes = marketing.generate_codes(len(recipients))
+    for recipient, code in zip(recipients, codes):
+        recipient["promoCode"] = code
+    email_template = marketing.get_email_template(lang)
+    try:
+        results = mailer.send_promotion_emails(
+            recipients, discount_type, discount_value, lang=lang,
+            text=email_template,
+        )
+    except Exception as exc:
+        message = str(exc) or "No se pudo conectar con el servidor de correo."
+        results = [
+            {"email": r["email"], "ok": False, "error": message}
+            for r in recipients
+        ]
+
+    promotions = marketing.record_promotions(
+        batch_id, recipients, discount_type, discount_value, results,
+        created_by=user["id"] if user else None,
+    )
+    sent = sum(1 for p in promotions if p.get("status") == "sent")
+    failed = len(promotions) - sent
+    summary = {
+        "batchId": batch_id,
+        "total": len(recipients),
+        "sent": sent,
+        "failed": failed,
+        "discountType": discount_type,
+        "discountValue": discount_value,
+    }
+    _audit_current("send", "marketing_promotion", batch_id, None, summary)
+    return jsonify({
+        "ok": True,
+        **summary,
+        "discountLabel": discount_label,
+        "promotions": promotions,
+        "results": results,
+    })
+
+
 # ---------------------------------------------------------------- dashboard
 
 def api_dashboard():
@@ -1908,6 +2087,9 @@ def register_admin_routes(app):
         ("/api/admin/ical/<int:feed_id>", "PUT", admin_ical_put),
         ("/api/admin/ical/<int:feed_id>/sync", "POST", admin_ical_sync),
         ("/api/admin/ical/<int:feed_id>", "DELETE", admin_ical_delete),
+        ("/api/admin/marketing", "GET", admin_marketing_get),
+        ("/api/admin/marketing/send", "POST", admin_marketing_send),
+        ("/api/admin/marketing/email-template", "PUT", admin_marketing_template_put),
         ("/api/admin/bookings", "GET", admin_bookings_get),
         ("/api/admin/bookings/<int:booking_id>/discount", "PATCH", admin_booking_discount),
         ("/api/admin/bookings/<int:booking_id>/status", "PATCH", admin_booking_status),

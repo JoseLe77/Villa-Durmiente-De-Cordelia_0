@@ -178,7 +178,23 @@ app.jinja_env.globals.update(
     t=tr,
     role_label=role_label,
     roleLabel=role_label,
-    tab_labels={"dashboard": "Dashboard", "texts": "Textos", "bookings": "Reservas", "appearance": "Apariencia", "reviews": "Reseñas", "ical": "iCal", "users": "Usuarios", "pricing": "Precios", "media": "Multimedia", "settings": "Ajustes", "payments": "Pagos", "permissions": "Permisos", "account": "Cuenta", "stats": "Estadísticas"},
+    tab_labels={
+        "dashboard": "Resumen",
+        "bookings": "Reservas",
+        "ical": "Calendarios",
+        "stats": "Estadísticas",
+        "pricing": "Precios",
+        "payments": "Pagos",
+        "reviews": "Reseñas",
+        "texts": "Textos",
+        "media": "Multimedia",
+        "appearance": "Apariencia",
+        "marketing": "Marketing",
+        "users": "Usuarios",
+        "permissions": "Permisos",
+        "settings": "Ajustes",
+        "account": "Mi cuenta",
+    },
     euros=format_euros,
     date_label=format_date_label,
     date_range=format_date_range,
@@ -317,6 +333,7 @@ ADMIN_ONLY_PREFIXES = (
     "/api/admin/content/reset",
     "/api/admin/stats",
     "/api/admin/ical/scheduler",
+    "/api/admin/marketing",
 )
 
 ADMIN_PERMISSION_PREFIXES = (
@@ -455,8 +472,21 @@ def admin_login_redirect():
 
 
 ADMIN_TAB_ORDER = [
-    "dashboard", "texts", "bookings", "appearance", "reviews", "pricing", "media",
-    "ical", "users", "settings", "payments", "permissions", "account", "stats",
+    "dashboard",
+    "bookings",
+    "ical",
+    "stats",
+    "pricing",
+    "payments",
+    "reviews",
+    "texts",
+    "media",
+    "appearance",
+    "marketing",
+    "users",
+    "permissions",
+    "settings",
+    "account",
 ]
 
 
@@ -624,9 +654,28 @@ def api_quote(villa_id):
         details.append({"path": "rooms", "message": "Expected number"})
     if rooms < 1 or rooms > 4:
         details.append({"path": "rooms", "message": "Number must be between 1 and 4"})
+    promo_code = request.args.get("promoCode") or request.args.get("promo_code") or ""
+    guest_email = (
+        request.args.get("guestEmail")
+        or request.args.get("guest_email")
+        or request.args.get("email")
+        or ""
+    )
+    if not isinstance(promo_code, str):
+        promo_code = ""
+    if not isinstance(guest_email, str):
+        guest_email = ""
+    promo_code = promo_code.strip()
+    guest_email = guest_email.strip()
+    if guest_email and not EMAIL_RE.match(guest_email):
+        details.append({"path": "guestEmail", "message": "Invalid email"})
     if details:
         raise validation_error(details)
-    q = quote(villa_id, check_in, check_out, guests, rooms)
+    q = quote(
+        villa_id, check_in, check_out, guests, rooms,
+        promo_code=promo_code or None,
+        guest_email=guest_email or None,
+    )
     return jsonify(q)
 
 

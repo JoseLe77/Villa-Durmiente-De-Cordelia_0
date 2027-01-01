@@ -49,7 +49,7 @@
         data-admin-tab="{{ tab }}"
         class="pb-4 transition-colors {% if active_tab == tab %}border-b-2 border-forest text-forest{% else %}text-earth/60{% endif %}"
       >
-        {{ tr('tab_' ~ tab) }}
+        {% if tab == 'marketing' %}Marketing{% else %}{{ tr('tab_' ~ tab) }}{% endif %}
       </button>
       {% endfor %}
     </div>

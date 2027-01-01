@@ -125,6 +125,13 @@ def expire_stale_checkouts():
                )"""
         )
         changed = cur.rowcount
+        expired_rows = conn.execute(
+            """SELECT id FROM bookings
+               WHERE status = 'pending' AND payment_status = 'unpaid'
+                 AND hold_expires_at IS NOT NULL
+                 AND hold_expires_at < datetime('now')"""
+        ).fetchall()
+        expired_ids = [row["id"] for row in expired_rows]
         cur = conn.execute(
             """UPDATE bookings SET status = 'cancelled', payment_status = 'expired',
                  hold_expires_at = NULL, updated_at = datetime('now')
@@ -133,6 +140,17 @@ def expire_stale_checkouts():
                  AND hold_expires_at < datetime('now')"""
         )
         changed = max(changed, cur.rowcount)
+        if expired_ids:
+            try:
+                placeholders = ", ".join("?" for _ in expired_ids)
+                conn.execute(
+                    f"""UPDATE marketing_promotions
+                       SET used_at = NULL, used_booking_id = NULL
+                       WHERE used_booking_id IN ({placeholders})""",
+                    expired_ids,
+                )
+            except Exception:
+                pass
         conn.commit()
         return changed
     finally:
