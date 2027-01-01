@@ -88,6 +88,7 @@ def _seed_content():
                     data[key] = {
                         "es": block.get("valueEs", ""),
                         "en": block.get("valueEn", ""),
+                        "group": block.get("group") or "",
                     }
     except Exception:
         data = {}
@@ -465,15 +466,26 @@ def content_admin_rows():
     rows = query(
         "SELECT key, value_es, value_en, group_name FROM content_blocks ORDER BY key"
     )
-    return [
-        {
+    by_key = {
+        r["key"]: {
             "key": r["key"],
             "valueEs": r["value_es"],
             "valueEn": r["value_en"],
             "group": r["group_name"],
         }
         for r in rows
-    ]
+    }
+    # Incluye claves nuevas del seed aún no persistidas en la DB para que sean
+    # editables desde Admin > Textos sin requerir migración manual.
+    for key, entry in _seed_content().items():
+        if key not in by_key:
+            by_key[key] = {
+                "key": key,
+                "valueEs": entry.get("es", ""),
+                "valueEn": entry.get("en", ""),
+                "group": entry.get("group", ""),
+            }
+    return [by_key[key] for key in sorted(by_key)]
 
 
 def content_dictionary():

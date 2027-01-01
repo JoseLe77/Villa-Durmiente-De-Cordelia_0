@@ -7,6 +7,23 @@
       <span class="text-xs uppercase tracking-[0.25em] text-earth-clay block mb-3 font-medium">{{ tr('cabins_page_kicker') }}</span>
       <h1 class="font-serif text-4xl md:text-6xl text-forest font-light mb-6">{{ tr('cabins_page_title') }}</h1>
       <p class="text-earth/80 font-light text-base leading-relaxed">{{ tr('cabins_page_desc') }}</p>
+      {% if villa and villa.webDiscountPercent and villa.webDiscountPercent > 0 %}
+      {% set discount_title = tr('home_discount_title').replace('{percent}', villa.webDiscountPercent|string) %}
+      <div class="inline-flex items-center gap-3 md:gap-4 bg-forest/70 backdrop-blur-sm border border-sand/25 rounded-sm px-5 py-3 md:px-6 mt-8 text-left">
+        <svg class="w-5 h-5 text-earth-taupe shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="8" cy="15" r="4" />
+          <path d="m11 12 9-9M17 6l2 2M14 9l2 2" />
+        </svg>
+        <div>
+          <p class="text-xs md:text-sm uppercase tracking-[0.18em] font-medium text-sand">{{ discount_title }}</p>
+          <p class="text-[11px] md:text-xs text-sand/80 font-light mt-1">{{ tr('home_discount_desc') }}</p>
+        </div>
+        <svg class="w-5 h-5 text-earth-taupe shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M12 21V8" />
+          <path d="M12 9c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5ZM12 9c0-2-1.5-3.5-3.5-3.5 0 2 1.5 3.5 3.5 3.5ZM12 13c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5ZM12 13c0-2-1.5-3.5-3.5-3.5 0 2 1.5 3.5 3.5 3.5ZM12 17c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5ZM12 17c0-2-1.5-3.5-3.5-3.5 0 2 1.5 3.5 3.5 3.5Z" />
+        </svg>
+      </div>
+      {% endif %}
     </div>
 
     {% if villa %}
@@ -91,14 +108,15 @@
         </div>
         <div class="lg:col-span-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] uppercase tracking-widest bg-forest/10 text-forest px-2.5 py-1">{{ tr('villa_badge') }}</span>
+            <h3 id="villa-name" class="font-serif text-3xl font-light text-forest mb-3"></h3>
+            <div class="flex items-center justify-between gap-3 mb-2">
               <span id="villa-price-label" class="font-serif text-2xl font-medium text-forest whitespace-nowrap"></span>
               {% if villa.webDiscountPercent and villa.webDiscountPercent > 0 %}
-              <span class="ml-2 text-[10px] uppercase tracking-widest bg-forest/20 text-forest/60 px-2 py-0.5">{{ villa.webDiscountPercent }}% {{ tr('discount_short') }}</span>
+              <span class="text-[10px] uppercase tracking-widest bg-forest/20 text-forest/60 px-2 py-0.5">{{ villa.webDiscountPercent }}% {{ tr('discount_short') }}</span>
               {% endif %}
             </div>
-            <h3 id="villa-name" class="font-serif text-3xl font-light text-forest mb-4"></h3>
+            <p id="villa-capacity" class="text-xs uppercase tracking-widest text-earth/60 mb-2"></p>
+            <span class="inline-block text-[10px] uppercase tracking-widest bg-forest/10 text-forest px-2.5 py-1 mb-4">{{ tr('villa_badge') }}</span>
             <p class="text-earth/70 font-light text-sm leading-relaxed mb-6">{{ tr('villa_desc') }}</p>
             <div id="villa-amenities" class="grid grid-cols-2 gap-2 mb-8 text-xs text-earth/80"></div>
           </div>
@@ -179,7 +197,7 @@
           <p>{{ tr('booking_children_note') }}</p>
           <p>{{ tr('booking_min_nights') }}</p>
           <p>{{ tr('booking_restrictions') }}</p>
-          <p>{{ tr('booking_electricity') }}</p>
+          <p class="whitespace-pre-line">{{ tr('booking_electricity') }}</p>
         </div>
 
         <button type="button" id="modal-confirm-btn" class="w-full py-4 bg-forest text-sand text-xs uppercase tracking-[0.2em] font-medium hover:bg-forest-light transition-all disabled:opacity-60">{{ tr('confirm_booking') }}</button>

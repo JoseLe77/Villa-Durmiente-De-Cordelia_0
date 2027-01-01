@@ -316,6 +316,7 @@ ADMIN_ONLY_PREFIXES = (
     "/api/admin/owner-permissions",
     "/api/admin/content/reset",
     "/api/admin/stats",
+    "/api/admin/ical/scheduler",
 )
 
 ADMIN_PERMISSION_PREFIXES = (
@@ -872,7 +873,8 @@ def api_contacto():
     import mailer
     try:
         delivered = mailer.send_contact_message(
-            name.strip(), email.strip(), phone.strip(), subject.strip(), message.strip()
+            name.strip(), email.strip(), phone.strip(), subject.strip(), message.strip(),
+            lang=get_language(),
         )
     except Exception:
         app.logger.exception("Error enviando mensaje de contacto por SMTP")
@@ -905,6 +907,7 @@ def uploads(path):
 from admin_api import register_admin_routes
 from bookings import create_booking, set_booking_status, apply_discount, refund_booking
 from villa_data import query
+import ical_scheduler
 
 
 # ---------------- iCal público (exportación) ----------------
@@ -972,6 +975,12 @@ def api_ical_export_public(token):
 
 
 register_admin_routes(app)
+
+
+@app.before_request
+def _ensure_ical_scheduler():
+    if not app.config.get("TESTING"):
+        ical_scheduler.start_scheduler()
 
 
 # ---------------- API pública: reservas y reseñas ----------------
@@ -1138,4 +1147,5 @@ def api_availability_queries():
 
 
 if __name__ == "__main__":
+    ical_scheduler.start_scheduler()
     app.run(host=config.HOST, port=config.PORT, debug=config.DEBUG)

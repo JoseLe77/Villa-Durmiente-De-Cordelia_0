@@ -184,6 +184,27 @@ def get_booking(booking_id):
     return query_one("SELECT * FROM bookings WHERE id = ?", (booking_id,))
 
 
+def is_airbnb_booking(row):
+    """Devuelve True si la reserva procede de Airbnb (directa o vía iCal)."""
+    if not row:
+        return False
+    source = str(row.get("source") or "").strip().lower()
+    if source == "airbnb":
+        return True
+    for key in ("notes", "ical_uid", "guest_name"):
+        if "airbnb" in str(row.get(key) or "").lower():
+            return True
+    feed_id = row.get("ical_feed_id")
+    if feed_id:
+        try:
+            feed = query_one("SELECT platform FROM ical_feeds WHERE id = ?", (feed_id,))
+            if feed and "airbnb" in str(feed.get("platform") or "").lower():
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def serialize_booking_admin(row):
     subtotal = row.get("subtotal_cents")
     if subtotal is None:
@@ -214,6 +235,7 @@ def serialize_booking_admin(row):
         "depositCents": row.get("deposit_cents"),
         "status": row["status"],
         "source": row["source"],
+        "isAirbnb": is_airbnb_booking(row),
         "paymentStatus": row["payment_status"],
         "paidAt": row.get("paid_at"),
         "holdExpiresAt": row.get("hold_expires_at"),
@@ -391,6 +413,12 @@ def apply_booking_discount(booking_id, user_id, input_data):
 def set_booking_status(booking_id, status, user_id, before=None):
     if before is None:
         before = get_booking(booking_id)
+    if is_airbnb_booking(before):
+        raise HttpError(
+            409,
+            "Las reservas de Airbnb no permiten cambiar el estado manualmente.",
+            "airbnb_booking_locked",
+        )
     conn = get_db()
     try:
         conn.execute(

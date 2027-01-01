@@ -6,6 +6,7 @@ import re
 import secrets
 import socket
 import sqlite3
+import threading
 import unicodedata
 import uuid
 from datetime import date, datetime, timezone
@@ -16,6 +17,7 @@ from flask import g, jsonify, request
 
 import auth
 import config
+import ical_scheduler
 import villa_data
 from access import (
     assert_booking_access, assert_ical_feed_access, assert_villa_access, scoped_villa_ids,
@@ -30,9 +32,9 @@ from common import (
 )
 from dashboard import get_dashboard
 from google_sync import (
-    enqueue_all_google_sync, enqueue_google_sync, get_google_public_settings,
-    get_google_settings, is_google_webhook_url, kick_google_sync, record_google_status,
-    test_google_connection, update_google_settings,
+    build_booking_payload, call_google, enqueue_all_google_sync,
+    get_google_public_settings, get_google_settings, is_google_webhook_url,
+    kick_google_sync, record_google_status, test_google_connection, update_google_settings,
 )
 from payments import (
     get_admin_payment_settings, get_payment_settings, refund_booking_deposit,
@@ -1496,9 +1498,11 @@ def _nights_between_days(start, end):
         return 1
 
 
-def admin_ical_sync(feed_id):
-    user = current_user()
-    feed = assert_ical_feed_access(user, feed_id)
+_ICAL_SYNC_LOCK = threading.Lock()
+
+
+def _sync_ical_feed_core(feed):
+    feed_id = feed["id"]
     if not feed.get("url"):
         raise HttpError(400, "La URL del calendario es obligatoria.", "ical_url_required")
     try:
@@ -1538,7 +1542,6 @@ def admin_ical_sync(feed_id):
                     current["summary"] = value
         seen_uids = set()
         conn = get_db()
-        delete_jobs = []
         try:
             for ev in events:
                 seen_uids.add(ev["uid"])
@@ -1562,32 +1565,47 @@ def admin_ical_sync(feed_id):
                     ),
                 )
             existing = conn.execute(
-                """SELECT id, ical_uid, google_event_id FROM bookings
+                """SELECT id, ical_uid, google_event_id, check_in, check_out FROM bookings
                    WHERE villa_id = ? AND source = 'ical' AND ical_feed_id = ?""",
                 (feed["villa_id"], feed["id"]),
             ).fetchall()
-            for row in existing:
-                if row["ical_uid"] and row["ical_uid"] not in seen_uids:
-                    if row["google_event_id"]:
-                        delete_jobs.append(row["id"])
-                    conn.execute("DELETE FROM bookings WHERE id = ?", (row["id"],))
+            stale = [
+                dict(row) for row in existing
+                if row["ical_uid"] and row["ical_uid"] not in seen_uids
+            ]
+            # Google Calendar no admite trabajos de borrado huérfanos (FK a bookings):
+            # si el evento estaba sincronizado, se intenta borrar antes de eliminar la reserva.
+            google_settings = None
+            for row in stale:
+                if row.get("google_event_id"):
+                    if google_settings is None:
+                        google_settings = get_google_settings()
+                    if (google_settings.get("enabled")
+                            and google_settings.get("webhookUrl")
+                            and google_settings.get("webhookSecret")):
+                        try:
+                            call_google(
+                                google_settings,
+                                build_booking_payload(
+                                    row, google_settings["calendarId"], "delete"
+                                ),
+                            )
+                        except Exception:
+                            pass
+                conn.execute("DELETE FROM bookings WHERE id = ?", (row["id"],))
             conn.execute(
                 "UPDATE ical_feeds SET last_sync_at = datetime('now'), last_status = 'ok' WHERE id = ?",
                 (feed_id,),
             )
             conn.commit()
-            for booking_id in delete_jobs:
-                enqueue_google_sync(booking_id, "delete")
-            if delete_jobs:
-                kick_google_sync()
         finally:
             conn.close()
-        return jsonify({
+        return {
             "ok": True,
             "imported": len(events),
             "lastSyncAt": iso_now(),
             "lastStatus": "ok",
-        })
+        }
     except Exception as exc:
         conn = get_db()
         try:
@@ -1599,6 +1617,50 @@ def admin_ical_sync(feed_id):
             raise
         message = str(exc) or "Error al sincronizar iCal."
         raise HttpError(502, message, "ical_sync_failed")
+
+
+def sync_ical_feed_by_id(feed_id):
+    """Sincroniza un feed sin contexto de usuario (usado por el scheduler)."""
+    feed = query_one("SELECT * FROM ical_feeds WHERE id = ?", (feed_id,))
+    if not feed:
+        raise HttpError(404, "Calendario no encontrado.", "ical_not_found")
+    with _ICAL_SYNC_LOCK:
+        return _sync_ical_feed_core(feed)
+
+
+def admin_ical_sync(feed_id):
+    user = current_user()
+    feed = assert_ical_feed_access(user, feed_id)
+    with _ICAL_SYNC_LOCK:
+        result = _sync_ical_feed_core(feed)
+    return jsonify(result)
+
+
+def admin_ical_scheduler_get():
+    return jsonify(ical_scheduler.get_scheduler_public_settings())
+
+
+def admin_ical_scheduler_put():
+    data = json_body(request)
+    details = []
+    enabled = check_bool(details, data, "enabled")
+    interval = check_int(
+        details, data, "intervalMinutes",
+        min_value=ical_scheduler.MIN_INTERVAL_MINUTES,
+        max_value=ical_scheduler.MAX_INTERVAL_MINUTES,
+    )
+    if details:
+        validation_error(details)
+    before = ical_scheduler.get_scheduler_public_settings()
+    ical_scheduler.update_scheduler_settings(enabled, interval)
+    after = ical_scheduler.get_scheduler_public_settings()
+    _audit_current("update", "ical_scheduler", 1, before, after)
+    return jsonify(after)
+
+
+def admin_ical_scheduler_run():
+    result = ical_scheduler.run_due_syncs(force=True)
+    return jsonify(result)
 
 
 def admin_ical_delete(feed_id):
@@ -1763,7 +1825,26 @@ def admin_stats_availability():
             WHERE email IS NOT NULL AND email <> '' AND {where}""",
         params,
     )["total"]
-    return jsonify({"byDay": by_day, "byMonth": by_month, "withEmail": with_email})
+    ranges = query(
+        f"""SELECT check_in AS checkIn, check_out AS checkOut,
+                   CAST(julianday(check_out) - julianday(check_in) AS INTEGER) AS nights,
+                   COUNT(*) AS total,
+                   MAX(queried_at) AS lastQueriedAt
+            FROM availability_queries
+            WHERE {where}
+            GROUP BY check_in, check_out
+            ORDER BY total DESC, lastQueriedAt DESC, check_in ASC
+            LIMIT 200""",
+        params,
+    )
+    for item in ranges:
+        item["nights"] = int(item.get("nights") or 0)
+    return jsonify({
+        "byDay": by_day,
+        "byMonth": by_month,
+        "withEmail": with_email,
+        "ranges": ranges,
+    })
 
 
 # ---------------------------------------------------------------- dashboard
@@ -1821,6 +1902,9 @@ def register_admin_routes(app):
         ("/api/admin/pricing/rules/<int:rule_id>", "DELETE", admin_pricing_rule_delete),
         ("/api/admin/ical", "GET", admin_ical_get),
         ("/api/admin/ical", "POST", admin_ical_post),
+        ("/api/admin/ical/scheduler", "GET", admin_ical_scheduler_get),
+        ("/api/admin/ical/scheduler", "PUT", admin_ical_scheduler_put),
+        ("/api/admin/ical/scheduler/run", "POST", admin_ical_scheduler_run),
         ("/api/admin/ical/<int:feed_id>", "PUT", admin_ical_put),
         ("/api/admin/ical/<int:feed_id>/sync", "POST", admin_ical_sync),
         ("/api/admin/ical/<int:feed_id>", "DELETE", admin_ical_delete),

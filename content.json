@@ -1272,6 +1272,18 @@
     "valueEn": "The Nordic House"
   },
   {
+    "key": "home_discount_desc",
+    "group": "home",
+    "valueEs": "Descuento aplicado automáticamente al reservar desde la web",
+    "valueEn": "Discount automatically applied when booking on our website"
+  },
+  {
+    "key": "home_discount_title",
+    "group": "home",
+    "valueEs": "{percent}% de descuento en tu reserva directa",
+    "valueEn": "{percent}% off your direct booking"
+  },
+  {
     "key": "home_meta_title",
     "group": "home",
     "valueEs": "Villa Durmiente de Cordelia | Casa rural en Toledo",
@@ -3680,8 +3692,8 @@
   {
     "key": "villa_title",
     "group": "villa",
-    "valueEs": "Villa Completa (12-14 pax)",
-    "valueEn": "Full Villa (12-14 guests)"
+    "valueEs": "Villa Completa (12 pax)",
+    "valueEn": "Full Villa (12 guests)"
   },
   {
     "key": "whatsapp_contact",
