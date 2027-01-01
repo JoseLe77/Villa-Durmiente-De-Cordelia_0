@@ -106,10 +106,16 @@
     }
   }
 
-  function villaName() {
+  function villaTitle() {
     const rooms = state.rooms;
-    const label = rooms === 4 ? t('rates_whole_house_short') : t('rates_room_' + rooms);
-    return label + ' (' + t('rates_up_to') + ' ' + roomMaxGuests(rooms) + ' ' + t('rates_guests') + ')';
+    return rooms === 4 ? t('rates_whole_house_short') : t('rates_room_' + rooms);
+  }
+  function villaCapacity() {
+    const rooms = state.rooms;
+    return '(' + t('rates_up_to') + ' ' + roomMaxGuests(rooms) + ' ' + t('rates_guests') + ')';
+  }
+  function villaName() {
+    return villaTitle() + ' ' + villaCapacity();
   }
   function priceLabel() {
     const price = state.quote ? state.quote.averageCents : ((villa && villa.basePriceCents) || 0);
@@ -226,9 +232,11 @@
   function renderVillaInfo() {
     if (!villa) return;
     const nameEl = el('villa-name');
+    const capacityEl = el('villa-capacity');
     const priceEl = el('villa-price-label');
     const amenitiesEl = el('villa-amenities');
-    if (nameEl) nameEl.textContent = villaName();
+    if (nameEl) nameEl.textContent = villaTitle();
+    if (capacityEl) capacityEl.textContent = villaCapacity();
     if (priceEl) priceEl.textContent = priceLabel();
     if (amenitiesEl) {
       amenitiesEl.innerHTML = '';

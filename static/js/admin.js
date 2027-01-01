@@ -2865,9 +2865,14 @@
     feeds: [],
     villas: [],
     google: null,
+    scheduler: null,
     showFeedForm: false,
     editingFeedId: null,
   };
+
+  function icalText(es, en) {
+    return userLang === 'en' ? en : es;
+  }
 
   function icalVillaName(villaId) {
     const v = (icalState.villas || []).find((item) => Number(item.id) === Number(villaId));
@@ -3015,6 +3020,82 @@
       </form>`;
   }
 
+  function icalSchedulerStatusInfo(s) {
+    if (!s || !s.enabled) {
+      return { label: icalText('Desactivado', 'Disabled'), cls: 'bg-earth/10 text-earth/70' };
+    }
+    if (s.lastStatus === 'ok') {
+      return { label: icalText('Activo · OK', 'Active · OK'), cls: 'bg-green-100 text-green-800' };
+    }
+    if (s.lastStatus === 'partial') {
+      return { label: icalText('Activo · Con errores', 'Active · With errors'), cls: 'bg-amber-100 text-amber-800' };
+    }
+    if (s.lastStatus === 'error') {
+      return { label: icalText('Activo · Error', 'Active · Error'), cls: 'bg-red-100 text-red-800' };
+    }
+    return { label: icalText('Activo · Pendiente', 'Active · Pending'), cls: 'bg-forest/10 text-forest' };
+  }
+
+  function icalSchedulerSectionHtml() {
+    if (!isAdmin()) return '';
+    const s = icalState.scheduler;
+    if (!s) return '';
+    const fieldClass = 'w-full bg-sand border border-earth/20 px-3 py-2 text-sm focus:outline-none focus:border-forest';
+    const labelClass = 'block text-[10px] uppercase tracking-widest text-earth/60 mb-1';
+    const status = icalSchedulerStatusInfo(s);
+    const noFeeds = !s.feedCount;
+    return `
+      <form class="bg-sand-light p-6 md:p-8 border border-earth/10 space-y-5" data-form="ical-scheduler">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-2xl text-forest font-light mb-1">${esc(icalText('Sincronización automática iCal', 'Automatic iCal sync'))}</h2>
+            <p class="text-xs text-earth/70 font-light">${esc(icalText('Sincroniza periódicamente los calendarios externos que tienen URL.', 'Periodically syncs external calendars that have a URL.'))}</p>
+          </div>
+          <span class="inline-flex items-center text-[10px] uppercase tracking-widest px-3 py-1.5 font-medium whitespace-nowrap ${status.cls}">${esc(status.label)}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div class="md:col-span-2">
+            <label class="${labelClass}">${esc(icalText('Intervalo de sincronización (minutos)', 'Sync interval (minutes)'))}</label>
+            <input type="number" class="${fieldClass}" name="intervalMinutes" min="${esc(s.minIntervalMinutes || 5)}" max="${esc(s.maxIntervalMinutes || 10080)}" step="1" required value="${esc(s.intervalMinutes || 60)}" />
+            <p class="text-[10px] text-earth/50 font-light mt-1">${esc(icalText('Mínimo 5 minutos · Máximo 10080 minutos (7 días).', 'Minimum 5 minutes · Maximum 10080 minutes (7 days).'))}</p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-earth/80 font-light cursor-pointer md:pb-2">
+            <input type="checkbox" name="enabled" class="accent-forest"${s.enabled ? ' checked' : ''} />
+            ${esc(icalText('Activar sincronización automática', 'Enable automatic sync'))}
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 border-t border-earth/10 pt-4 text-[11px] text-earth/70">
+          <div>
+            <span class="block text-[9px] uppercase tracking-widest text-earth/45 mb-1">${esc(icalText('Estado', 'Status'))}</span>
+            ${esc(status.label)}
+          </div>
+          <div>
+            <span class="block text-[9px] uppercase tracking-widest text-earth/45 mb-1">${esc(icalText('Última ejecución', 'Last run'))}</span>
+            ${esc(s.lastRunAt ? fmtDateTime(s.lastRunAt) : t('no_data', 'Sin datos'))}
+          </div>
+          <div>
+            <span class="block text-[9px] uppercase tracking-widest text-earth/45 mb-1">${esc(icalText('Próxima ejecución', 'Next run'))}</span>
+            ${esc(s.nextRunAt ? fmtDateTime(s.nextRunAt) : '—')}
+          </div>
+          <div>
+            <span class="block text-[9px] uppercase tracking-widest text-earth/45 mb-1">${esc(icalText('Calendarios con URL', 'Calendars with URL'))}</span>
+            ${esc(s.feedCount !== undefined ? s.feedCount : 0)}
+          </div>
+        </div>
+
+        <p class="text-[11px] text-earth/60 font-light leading-relaxed">${esc(icalText('Se sincronizan solo los calendarios con URL externa. El botón «Sincronizar ahora» de cada calendario sigue disponible para forzarlo manualmente.', 'Only calendars with an external URL are synced. Each calendar keeps its own “Sync now” button for a manual sync.'))}</p>
+
+        ${s.lastError ? `<p class="text-[11px] text-red-700 bg-red-50 border border-red-200 px-3 py-2">${esc(s.lastError)}</p>` : ''}
+
+        <div class="flex flex-wrap gap-2 justify-end">
+          <button type="button" class="px-4 py-2 border border-earth/30 text-[10px] uppercase tracking-widest hover:bg-earth/10 disabled:opacity-60 disabled:cursor-not-allowed" data-action="ical-scheduler-run"${noFeeds ? ' disabled' : ''}>${esc(icalText('Sincronizar todos ahora', 'Sync all now'))}</button>
+          <button type="submit" class="px-5 py-2 bg-forest text-sand text-[10px] uppercase tracking-widest hover:bg-forest-light transition-all disabled:opacity-60 disabled:cursor-not-allowed">${esc(t('save_changes', 'Guardar cambios'))}</button>
+        </div>
+      </form>`;
+  }
+
   function paintIcal() {
     if (!contentEl) return;
     const feeds = icalState.feeds || [];
@@ -3061,6 +3142,8 @@
 
         ${pageHead(t('ical_title', 'Calendarios externos iCal'), t('ical_desc', 'Importa calendarios externos vía iCal y exporta la disponibilidad de la villa.'))}
 
+        ${icalSchedulerSectionHtml()}
+
         ${!icalState.villas.length && isAdmin() ? `<div class="bg-sand-light p-6 border border-earth/10 text-xs text-earth/60">${esc(t('pricing_no_villa', 'No hay villas disponibles.'))}</div>` : icalFeedFormHtml(editingFeed)}
 
         <div class="space-y-4">${feedCards}</div>
@@ -3071,13 +3154,18 @@
     const feeds = await api('GET', '/api/admin/ical');
     const villas = await api('GET', '/api/owner/villas');
     let google = null;
+    let scheduler = null;
     if (isAdmin()) {
-      google = await api('GET', '/api/admin/google-calendar');
+      [google, scheduler] = await Promise.all([
+        api('GET', '/api/admin/google-calendar'),
+        api('GET', '/api/admin/ical/scheduler'),
+      ]);
     }
     if (!currentTabToken(token, 'ical')) return;
     icalState.feeds = Array.isArray(feeds) ? feeds : [];
     icalState.villas = Array.isArray(villas) ? villas : [];
     icalState.google = google;
+    icalState.scheduler = scheduler;
     paintIcal();
   }
 
@@ -3115,6 +3203,38 @@
       const result = await api('POST', `/api/admin/ical/${encodeURIComponent(id)}/sync`);
       const imported = result && result.imported !== undefined ? result.imported : 0;
       toast(`Sincronización completada: ${imported} eventos procesados.`);
+      await renderTab('ical');
+    });
+  };
+
+  actions['ical-scheduler-run'] = async (btn) => {
+    await withBusy(btn, async () => {
+      const result = await api('POST', '/api/admin/ical/scheduler/run');
+      const synced = result && result.synced !== undefined ? result.synced : 0;
+      const failed = result && result.failed !== undefined ? result.failed : 0;
+      const imported = result && result.imported !== undefined ? result.imported : 0;
+      if (failed > 0) {
+        toast(icalText(`Sincronización completada: ${synced} OK, ${failed} con error.`, `Sync finished: ${synced} OK, ${failed} failed.`), 'warn');
+      } else {
+        toast(icalText(`Sincronización completada: ${synced} calendario(s), ${imported} eventos procesados.`, `Sync finished: ${synced} calendar(s), ${imported} events processed.`));
+      }
+      await renderTab('ical');
+    });
+  };
+
+  forms['ical-scheduler'] = async (form, event) => {
+    const submitBtn = event && event.submitter ? event.submitter : form.querySelector('button[type="submit"]');
+    const interval = Number.parseInt(form.elements.intervalMinutes.value, 10);
+    if (!Number.isInteger(interval) || interval < 5 || interval > 10080) {
+      throw new Error(icalText('El intervalo debe estar entre 5 y 10080 minutos.', 'Interval must be between 5 and 10080 minutes.'));
+    }
+    const payload = {
+      enabled: Boolean(form.elements.enabled.checked),
+      intervalMinutes: interval,
+    };
+    await withBusy(submitBtn, async () => {
+      await api('PUT', '/api/admin/ical/scheduler', payload);
+      toast(t('saved_ok', 'Cambios guardados.'));
       await renderTab('ical');
     });
   };

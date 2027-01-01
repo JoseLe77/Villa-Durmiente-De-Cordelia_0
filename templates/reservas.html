@@ -108,14 +108,15 @@
         </div>
         <div class="lg:col-span-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] uppercase tracking-widest bg-forest/10 text-forest px-2.5 py-1">{{ tr('villa_badge') }}</span>
+            <h3 id="villa-name" class="font-serif text-3xl font-light text-forest mb-3"></h3>
+            <div class="flex items-center justify-between gap-3 mb-2">
               <span id="villa-price-label" class="font-serif text-2xl font-medium text-forest whitespace-nowrap"></span>
               {% if villa.webDiscountPercent and villa.webDiscountPercent > 0 %}
-              <span class="ml-2 text-[10px] uppercase tracking-widest bg-forest/20 text-forest/60 px-2 py-0.5">{{ villa.webDiscountPercent }}% {{ tr('discount_short') }}</span>
+              <span class="text-[10px] uppercase tracking-widest bg-forest/20 text-forest/60 px-2 py-0.5">{{ villa.webDiscountPercent }}% {{ tr('discount_short') }}</span>
               {% endif %}
             </div>
-            <h3 id="villa-name" class="font-serif text-3xl font-light text-forest mb-4"></h3>
+            <p id="villa-capacity" class="text-xs uppercase tracking-widest text-earth/60 mb-2"></p>
+            <span class="inline-block text-[10px] uppercase tracking-widest bg-forest/10 text-forest px-2.5 py-1 mb-4">{{ tr('villa_badge') }}</span>
             <p class="text-earth/70 font-light text-sm leading-relaxed mb-6">{{ tr('villa_desc') }}</p>
             <div id="villa-amenities" class="grid grid-cols-2 gap-2 mb-8 text-xs text-earth/80"></div>
           </div>
